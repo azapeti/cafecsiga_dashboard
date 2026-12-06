@@ -1,0 +1,189 @@
+product_id,main_group,category,subcategory,name_hu,name_en,variant,volume_ml,price_huf,is_food,is_alcohol,temp_class,note
+1,Alkohol,Long drink,Szódával,Vodka limonádé,Vodka lemonade,400 ml,400,2600,0,1,cold,
+2,Alkohol,Long drink,Szódával,Vodka szóda,Vodka soda,400 ml,400,2200,0,1,cold,
+3,Alkohol,Long drink,Szódával,Mojito,Mojito,400 ml,400,2200,0,1,cold,
+4,Alkohol,Long drink,Szódával,Ume Fröccs,Ume spritzer,400 ml,400,2200,0,1,cold,
+5,Alkohol,Long drink,Szódával,Peach Fizz,Peach Fizz,400 ml,400,2400,0,1,cold,
+6,Alkohol,Long drink,Szódával,Tubi Szóda,Tubi soda,400 ml,400,2400,0,1,cold,
+7,Alkohol,Long drink,Proseccoval,Mimosa,Mimosa,400 ml,400,2400,0,1,cold,
+8,Alkohol,Long drink,Proseccoval,Licsi Spritz,Lychee Spritz,400 ml,400,2800,0,1,cold,
+9,Alkohol,Long drink,Proseccoval,Aperol Spritz,Aperol Spritz,400 ml,400,2800,0,1,cold,
+10,Alkohol,Long drink,Tonikkal,Beefeater Gin Tonic,Beefeater Gin Tonic,400 ml,400,2300,0,1,cold,
+11,Alkohol,Long drink,Tonikkal,Tanqueray Gin Tonic,Tanqueray Gin Tonic,400 ml,400,2400,0,1,cold,
+12,Alkohol,Long drink,Tonikkal,Malfy Rosa Gin Tonic,Malfy Rosa Gin Tonic,400 ml,400,2600,0,1,cold,
+13,Alkohol,Long drink,Tonikkal,Harahorn Gin Tonic,Harahorn Gin Tonic,400 ml,400,2800,0,1,cold,
+14,Alkohol,Long drink,Tonikkal,Becherovka Tonic,Becherovka Tonic,400 ml,400,2200,0,1,cold,
+15,Alkohol,Long drink,Gyömbérrel,Moscow Mule,Moscow Mule,400 ml,400,2600,0,1,cold,
+16,Alkohol,Long drink,Colával,Cuba Libre,Cuba Libre,400 ml,400,2400,0,1,cold,
+17,Alkohol,Long drink,Klasszikus,Negroni,Negroni,300 ml,300,2400,0,1,neutral,
+18,Alkohol,Vodka,,Koskenkorva,Koskenkorva,50 ml,50,1550,0,1,neutral,
+19,Alkohol,Vodka,,Koskenkorva,Koskenkorva,30 ml,30,990,0,1,neutral,
+20,Alkohol,Gin,,Beefeater,Beefeater,50 ml,50,1450,0,1,neutral,Anglia
+21,Alkohol,Gin,,Beefeater,Beefeater,30 ml,30,890,0,1,neutral,Anglia
+22,Alkohol,Gin,,Tanqueray,Tanqueray,50 ml,50,1550,0,1,neutral,Anglia
+23,Alkohol,Gin,,Tanqueray,Tanqueray,30 ml,30,990,0,1,neutral,Anglia
+24,Alkohol,Gin,,Malfy Grapefruit,Malfy Grapefruit,50 ml,50,1850,0,1,neutral,Olaszország
+25,Alkohol,Gin,,Malfy Grapefruit,Malfy Grapefruit,30 ml,30,1190,0,1,neutral,Olaszország
+26,Alkohol,Gin,,Harahorn,Harahorn,50 ml,50,1950,0,1,neutral,Norvégia
+27,Alkohol,Gin,,Harahorn,Harahorn,30 ml,30,1290,0,1,neutral,Norvégia
+28,Alkohol,"Tequila, mezcal",,Olmeca Silver,Olmeca Silver,50 ml,50,1850,0,1,neutral,
+29,Alkohol,"Tequila, mezcal",,Olmeca Silver,Olmeca Silver,30 ml,30,1190,0,1,neutral,
+30,Alkohol,"Tequila, mezcal",,Olmeca Gold,Olmeca Gold,50 ml,50,1850,0,1,neutral,
+31,Alkohol,"Tequila, mezcal",,Olmeca Gold,Olmeca Gold,30 ml,30,1190,0,1,neutral,
+32,Alkohol,"Tequila, mezcal",,Del Maguey Vida,Del Maguey Vida,50 ml,50,2250,0,1,neutral,
+33,Alkohol,"Tequila, mezcal",,Del Maguey Vida,Del Maguey Vida,30 ml,30,1490,0,1,neutral,
+34,Alkohol,Rum,,Havana Club 3y,Havana Club 3y,50 ml,50,1450,0,1,neutral,Kuba
+35,Alkohol,Rum,,Havana Club 3y,Havana Club 3y,30 ml,30,890,0,1,neutral,Kuba
+36,Alkohol,Rum,,Kraken Black Spiced,Kraken Black Spiced,50 ml,50,1750,0,1,neutral,Trinidad és Tobago
+37,Alkohol,Rum,,Kraken Black Spiced,Kraken Black Spiced,30 ml,30,1090,0,1,neutral,Trinidad és Tobago
+38,Alkohol,Rum,,Abuelo 7y,Abuelo 7y,50 ml,50,1850,0,1,neutral,Panama
+39,Alkohol,Rum,,Abuelo 7y,Abuelo 7y,30 ml,30,1190,0,1,neutral,Panama
+40,Alkohol,Rum,,Angostura 7y,Angostura 7y,50 ml,50,1950,0,1,neutral,Trinidad és Tobago
+41,Alkohol,Rum,,Angostura 7y,Angostura 7y,30 ml,30,1290,0,1,neutral,Trinidad és Tobago
+42,Alkohol,Rum,,Planteray 5y,Planteray 5y,50 ml,50,1950,0,1,neutral,Barbados
+43,Alkohol,Rum,,Planteray 5y,Planteray 5y,30 ml,30,1290,0,1,neutral,Barbados
+44,Alkohol,Rum,,Pampero Aniversario,Pampero Aniversario,50 ml,50,2250,0,1,neutral,Venezuela
+45,Alkohol,Rum,,Pampero Aniversario,Pampero Aniversario,30 ml,30,1490,0,1,neutral,Venezuela
+46,Alkohol,Rum,,Diplomatico 12y,Diplomatico 12y,50 ml,50,2250,0,1,neutral,Venezuela
+47,Alkohol,Rum,,Diplomatico 12y,Diplomatico 12y,30 ml,30,1490,0,1,neutral,Venezuela
+48,Alkohol,Rum,,Dictador 12y,Dictador 12y,50 ml,50,2250,0,1,neutral,Kolumbia
+49,Alkohol,Rum,,Dictador 12y,Dictador 12y,30 ml,30,1490,0,1,neutral,Kolumbia
+50,Alkohol,Rum,,Canerock,Canerock,50 ml,50,2250,0,1,neutral,Jamaica
+51,Alkohol,Rum,,Canerock,Canerock,30 ml,30,1490,0,1,neutral,Jamaica
+52,Alkohol,Rum,,Don Papa Baroko,Don Papa Baroko,50 ml,50,2250,0,1,neutral,Fülöp-szigetek
+53,Alkohol,Rum,,Don Papa Baroko,Don Papa Baroko,30 ml,30,1490,0,1,neutral,Fülöp-szigetek
+54,Alkohol,Rum,,Malteco 15y,Malteco 15y,50 ml,50,2550,0,1,neutral,Guatemala
+55,Alkohol,Rum,,Malteco 15y,Malteco 15y,30 ml,30,1590,0,1,neutral,Guatemala
+56,Alkohol,Keserű,,Becherovka,Becherovka,50 ml,50,1350,0,1,neutral,
+57,Alkohol,Keserű,,Becherovka,Becherovka,30 ml,30,890,0,1,neutral,
+58,Alkohol,Keserű,,Jägermeister,Jägermeister,50 ml,50,1550,0,1,neutral,
+59,Alkohol,Keserű,,Jägermeister,Jägermeister,30 ml,30,990,0,1,neutral,
+60,Alkohol,Keserű,,Unicum,Unicum,50 ml,50,1550,0,1,neutral,
+61,Alkohol,Keserű,,Unicum,Unicum,30 ml,30,990,0,1,neutral,
+62,Alkohol,Keserű,,Unicum Barista,Unicum Barista,50 ml,50,1550,0,1,neutral,
+63,Alkohol,Keserű,,Unicum Barista,Unicum Barista,30 ml,30,990,0,1,neutral,
+64,Alkohol,Keserű,,Unicum Orange,Unicum Orange,50 ml,50,1550,0,1,neutral,
+65,Alkohol,Keserű,,Unicum Orange,Unicum Orange,30 ml,30,990,0,1,neutral,
+66,Alkohol,Keserű,,Fernet Branca,Fernet Branca,50 ml,50,1750,0,1,neutral,
+67,Alkohol,Keserű,,Fernet Branca,Fernet Branca,30 ml,30,1090,0,1,neutral,
+68,Alkohol,Keserű,,Tubi 60,Tubi 60,50 ml,50,1950,0,1,neutral,
+69,Alkohol,Keserű,,Tubi 60,Tubi 60,30 ml,30,1290,0,1,neutral,
+70,Alkohol,Keserű,,Campari,Campari,100 ml,100,1950,0,1,neutral,jéggel
+71,Alkohol,Vermut,,Martini Bianco / Rosso / Extra Dry,Martini Bianco / Rosso / Extra Dry,100 ml,100,1450,0,1,neutral,Olaszország
+72,Alkohol,Vermut,,Dubonnet Rouge,Dubonnet Rouge,100 ml,100,1750,0,1,neutral,Franciaország; jéggel
+73,Alkohol,Vermut,,Noilly Prat Dry,Noilly Prat Dry,100 ml,100,2250,0,1,neutral,Franciaország; jéggel
+74,Alkohol,Whiskey,,Jameson,Jameson,50 ml,50,1750,0,1,neutral,Írország
+75,Alkohol,Whiskey,,Jameson,Jameson,30 ml,30,1090,0,1,neutral,Írország
+76,Alkohol,Whiskey,,Jack Daniel's,Jack Daniel's,50 ml,50,1750,0,1,neutral,Tennessee
+77,Alkohol,Whiskey,,Jack Daniel's,Jack Daniel's,30 ml,30,1090,0,1,neutral,Tennessee
+78,Alkohol,Whiskey,,Buffalo Trace Bourbon,Buffalo Trace Bourbon,50 ml,50,1850,0,1,neutral,Kentucky
+79,Alkohol,Whiskey,,Buffalo Trace Bourbon,Buffalo Trace Bourbon,30 ml,30,1190,0,1,neutral,Kentucky
+80,Alkohol,Whiskey,,Teeling Small Batch,Teeling Small Batch,50 ml,50,1950,0,1,neutral,Írország
+81,Alkohol,Whiskey,,Teeling Small Batch,Teeling Small Batch,30 ml,30,1290,0,1,neutral,Írország
+82,Alkohol,Whiskey,,Monkey Shoulder,Monkey Shoulder,50 ml,50,2250,0,1,neutral,Skócia
+83,Alkohol,Whiskey,,Monkey Shoulder,Monkey Shoulder,30 ml,30,1490,0,1,neutral,Skócia
+84,Alkohol,Whiskey,,Nikka Days,Nikka Days,50 ml,50,2250,0,1,neutral,Japán
+85,Alkohol,Whiskey,,Nikka Days,Nikka Days,30 ml,30,1490,0,1,neutral,Japán
+86,Alkohol,Whiskey,,Caol Ila 12y,Caol Ila 12y,50 ml,50,2750,0,1,neutral,Islay
+87,Alkohol,Whiskey,,Caol Ila 12y,Caol Ila 12y,30 ml,30,1690,0,1,neutral,Islay
+88,Alkohol,Pálinka,Nobilis,Nobilis Szilva,Nobilis Plum,50 ml,50,2550,0,1,neutral,
+89,Alkohol,Pálinka,Nobilis,Nobilis Szilva,Nobilis Plum,30 ml,30,1590,0,1,neutral,
+90,Alkohol,Pálinka,Nobilis,Nobilis Birs,Nobilis Quince,50 ml,50,2750,0,1,neutral,
+91,Alkohol,Pálinka,Nobilis,Nobilis Birs,Nobilis Quince,30 ml,30,1690,0,1,neutral,
+92,Alkohol,Pálinka,Nobilis,Nobilis Barack,Nobilis Peach,50 ml,50,2750,0,1,neutral,
+93,Alkohol,Pálinka,Nobilis,Nobilis Barack,Nobilis Peach,30 ml,30,1690,0,1,neutral,
+94,Alkohol,"Likőr, párlat",,Baileys,Whiskey cream liqueur,50 ml,50,1550,0,1,neutral,
+95,Alkohol,"Likőr, párlat",,Baileys,Whiskey cream liqueur,30 ml,30,990,0,1,neutral,
+96,Alkohol,"Likőr, párlat",,Disaronno,Amaretto liqueur,50 ml,50,1550,0,1,neutral,
+97,Alkohol,"Likőr, párlat",,Disaronno,Amaretto liqueur,30 ml,30,990,0,1,neutral,
+98,Alkohol,"Likőr, párlat",,Sambuca,Star anise liqueur,50 ml,50,1550,0,1,neutral,
+99,Alkohol,"Likőr, párlat",,Sambuca,Star anise liqueur,30 ml,30,990,0,1,neutral,
+100,Alkohol,"Likőr, párlat",,Kwai Feh,Lychee liqueur,50 ml,50,1550,0,1,neutral,
+101,Alkohol,"Likőr, párlat",,Kwai Feh,Lychee liqueur,30 ml,30,990,0,1,neutral,
+102,Alkohol,"Likőr, párlat",,De Kuyper Peachtree,Peach liqueur,50 ml,50,1550,0,1,neutral,
+103,Alkohol,"Likőr, párlat",,De Kuyper Peachtree,Peach liqueur,30 ml,30,990,0,1,neutral,
+104,Alkohol,"Likőr, párlat",,Torres,Brandy,50 ml,50,1550,0,1,neutral,
+105,Alkohol,"Likőr, párlat",,Torres,Brandy,30 ml,30,990,0,1,neutral,
+106,Alkohol,"Likőr, párlat",,Pâpidoux,Apple brandy,50 ml,50,1750,0,1,neutral,
+107,Alkohol,"Likőr, párlat",,Pâpidoux,Apple brandy,30 ml,30,1090,0,1,neutral,
+108,Alkohol,"Likőr, párlat",,Cointreau,Orange liqueur,50 ml,50,1750,0,1,neutral,
+109,Alkohol,"Likőr, párlat",,Cointreau,Orange liqueur,30 ml,30,1090,0,1,neutral,
+110,Alkohol,"Likőr, párlat",,Unicum Riserva,Herb liqueur,50 ml,50,1950,0,1,neutral,
+111,Alkohol,"Likőr, párlat",,Unicum Riserva,Herb liqueur,30 ml,30,1290,0,1,neutral,
+112,Alkohol,"Likőr, párlat",,Opyyum Max 50% alk.,Poppy seed liqueur,50 ml,50,1950,0,1,neutral,
+113,Alkohol,"Likőr, párlat",,Opyyum Max 50% alk.,Poppy seed liqueur,30 ml,30,1290,0,1,neutral,
+114,Alkohol,"Likőr, párlat",,Choya Umesu,Grape wine with Japanese plum extract,100 ml,100,1750,0,1,neutral,
+115,Alkohol,Sör,Csapolt,Dreher Gold,Dreher Gold,500 ml,500,1290,0,1,cold,
+116,Alkohol,Sör,Csapolt,Dreher Gold,Dreher Gold,300 ml,300,850,0,1,cold,
+117,Alkohol,Sör,Csapolt,Pilsner Urquell,Pilsner Urquell,500 ml,500,1590,0,1,cold,
+118,Alkohol,Sör,Csapolt,Pilsner Urquell,Pilsner Urquell,300 ml,300,1050,0,1,cold,
+119,Alkohol,Sör,Csapolt,Schneider Weisse,Schneider Weisse (wheat beer),500 ml,500,1790,0,1,cold,búza
+120,Alkohol,Sör,Csapolt,Schneider Weisse,Schneider Weisse (wheat beer),300 ml,300,1150,0,1,cold,búza
+121,Alkohol,Sör,Üveges,Pécsi Session IPA,Pécsi Session IPA,330 ml,330,1290,0,1,cold,
+122,Alkohol,Sör,Üveges,Mort Subite,Mort Subite (sour cherry beer),250 ml,250,1590,0,1,cold,meggysör
+123,Alkohol,Sör,Üveges,Teachers Édes Alma Cider,Teachers Sweet Apple Cider,330 ml,330,1490,0,1,cold,
+124,Alkohol,Meleg ital (alkoholos),,Rumos gyömbéres limonádé,Hot ginger lemonade with rum,,0,2250,0,1,hot,
+125,Alkohol,Meleg ital (alkoholos),,Tea & Rum,Tea & Rum,,0,1590,0,1,hot,
+126,Kávé,Kávé,,Espresso,Espresso,szimpla,0,690,0,0,hot,
+127,Kávé,Kávé,,Espresso,Espresso,dupla,0,990,0,0,hot,
+128,Kávé,Kávé,,Hosszú kávé,Long coffee,szimpla,0,790,0,0,hot,
+129,Kávé,Kávé,,Hosszú kávé,Long coffee,dupla,0,1090,0,0,hot,
+130,Kávé,Kávé,,Americano,Americano,szimpla,0,890,0,0,hot,
+131,Kávé,Kávé,,Americano,Americano,dupla,0,1190,0,0,hot,
+132,Kávé,Kávé,,Cortado,Cortado,szimpla,0,890,0,0,hot,
+133,Kávé,Kávé,,Cortado,Cortado,dupla,0,1190,0,0,hot,
+134,Kávé,Kávé,,Cappuccino,Cappuccino,szimpla,0,890,0,0,hot,
+135,Kávé,Kávé,,Cappuccino,Cappuccino,dupla,0,1190,0,0,hot,
+136,Kávé,Kávé,,Tejeskávé,Latte,szimpla,0,990,0,0,hot,
+137,Kávé,Kávé,,Tejeskávé,Latte,dupla,0,1290,0,0,hot,
+138,Kávé,Kávé,,Flat white,Flat white,dupla,0,1190,0,0,hot,
+139,Kávé,Extra,,Alpro This is not M!lk zabital,Oat milk,,0,250,0,0,neutral,
+140,Kávé,Extra,,Tejszínhab,Whipped cream,szimpla,0,250,0,0,neutral,
+141,Kávé,Extra,,Tejszínhab,Whipped cream,dupla,0,500,0,0,neutral,
+142,Egyéb ital,Meleg ital,,Forró gyömbéres limonádé,Hot ginger lemonade,,0,1450,0,0,hot,
+143,Egyéb ital,Meleg ital,,Chai latte,Chai latte,,0,1090,0,0,hot,
+144,Egyéb ital,Meleg ital,,Dirty chai,Dirty chai,,0,1390,0,0,hot,
+145,Egyéb ital,Meleg ital,,Forró csokoládé,Hot chocolate,,0,1090,0,0,hot,
+146,Egyéb ital,Meleg ital,,Tea,Tea (black),fekete,0,750,0,0,hot,
+147,Egyéb ital,Meleg ital,,Tea,Tea (green),zöld,0,750,0,0,hot,
+148,Egyéb ital,Meleg ital,,Tea,Tea (herb),gyógy,0,750,0,0,hot,
+149,Egyéb ital,Meleg ital,,Tea,Tea (fruit),gyümölcs,0,750,0,0,hot,
+150,Egyéb ital,Egészségedre,,Frissen facsart narancslé,Fresh orange juice,300 ml,300,1990,0,0,cold,
+151,Egyéb ital,Egészségedre,,Házi kombucha,Homemade kombucha,200 ml,200,1390,0,0,cold,
+152,Egyéb ital,Egészségedre,,Kombucha spritz,Kombucha spritz,400 ml,400,1690,0,0,cold,
+153,Egyéb ital,Egészségedre,,Házi vízikefir,Homemade water kefir,200 ml,200,1390,0,0,cold,jéggel
+154,Egyéb ital,Egészségedre,,Málnás vízikefir,Raspberry water kefir,200 ml,200,1490,0,0,cold,jéggel
+155,Egyéb ital,Egészségedre,,Rebarbarás verjus spritz,Rhubarb verjus spritz,500 ml,500,1690,0,0,cold,
+156,Egyéb ital,Limonádé,,Sima,Plain,500 ml,500,1390,0,0,cold,
+157,Egyéb ital,Limonádé,,Mentás,Mint,500 ml,500,1390,0,0,cold,
+158,Egyéb ital,Limonádé,,Erdei gyümölcsös,Forest fruit,500 ml,500,1390,0,0,cold,
+159,Egyéb ital,Sör (alkoholmentes),Üveges,Dreher 24 alkoholmentes,Dreher 24 alcohol free,500 ml,500,1290,0,0,cold,
+160,Egyéb ital,Üdítő,,Citromos jeges tea,Lemon ice tea,500 ml,500,990,0,0,cold,
+161,Egyéb ital,Üdítő,,Bodza szörp,Elderflower syrup,500 ml,500,990,0,0,cold,
+162,Egyéb ital,Üdítő,,Szóda,Fizzy water,100 ml,100,100,0,0,cold,
+163,Egyéb ital,Üdítő,,"Alma-, narancslé","Apple, orange juice",100 ml,100,400,0,0,cold,
+164,Egyéb ital,Üdítő,,Theodora ásványvíz,Mineral water,330 ml,330,790,0,0,cold,
+165,Egyéb ital,Üdítő,,Coca Cola,Coca Cola,250 ml,250,890,0,0,cold,
+166,Egyéb ital,Üdítő,,Schweppes Tonic,Schweppes Tonic,250 ml,250,890,0,0,cold,
+167,Egyéb ital,Üdítő,,Gyömbérsör,Ginger beer,330 ml,330,1290,0,0,cold,
+168,Egyéb ital,Üdítő,,Club Mate,Club Mate,330 ml,330,1190,0,0,cold,
+169,Egyéb ital,Üdítő,,Mate Cola,Mate Cola,330 ml,330,1190,0,0,cold,
+170,Étel,Reggeli,,Klubszendvics New York stílusban (bacon),"NY club sandwich: bacon, mayonnaise, lettuce, tomato, cheese",,0,3790,1,0,neutral,
+171,Étel,Reggeli,,Klubszendvics New York stílusban (avokádókrém),"NY club sandwich: avocado cream, salad, tomato, cheese",,0,3690,1,0,neutral,
+172,Étel,Reggeli,,Gluténmentes granola mézes joghurttal,"Gluten free granola with honey yogurt, fresh and dried fruits",,0,2990,1,0,neutral,
+173,Étel,"Szendvics, előétel",,Vega szendvics,Vegetarian sandwich,,0,3390,1,0,neutral,
+174,Étel,"Szendvics, előétel",,Csirkés szendvics,Chicken sandwich,,0,3390,1,0,neutral,
+175,Étel,"Szendvics, előétel",,Labneh pirított toast kenyérrel,Labneh with toasted bread and salad,,0,3190,1,0,neutral,
+176,Étel,"Szendvics, előétel",,Padlizsánkrém pirított toast kenyérrel,Eggplant cream with toasted bread and salad,,0,3190,1,0,neutral,
+177,Étel,Leves,,Gulyásleves,Beef goulash soup,,0,3990,1,0,hot,
+178,Étel,Főétel,,Grillezett gomolya,Grilled ewe cheese with toasted seeds and salad,,0,4290,1,0,neutral,
+179,Étel,Főétel,,Grillezett csirkemell,Grilled chicken breast with toasted seeds and salad,,0,4390,1,0,neutral,
+180,Étel,Főétel,,Muhammara grillezett ceruzababbal,"Muhammara with grilled green beans, olives and pita",,0,5990,1,0,neutral,
+181,Étel,Wrap,,Csirkés wrap,Chicken wrap with salad and cocktail sauce,,0,4690,1,0,neutral,
+182,Étel,Wrap,,Tépett malacos wrap,Pulled pork wrap with salad and cocktail sauce,,0,4990,1,0,neutral,
+183,Étel,Wrap,,Vega wrap,"Vegetarian wrap, pea protein ragout",,0,4490,1,0,neutral,
+184,Étel,Desszert,,Mákos-citromos torta,Poppy seed cake with lemon,,0,2590,1,0,neutral,
+185,Étel,Desszert,,Vegán mandulás-kókuszos epertorta,Vegan strawberry cake with almond and coconut,,0,2190,1,0,neutral,
+186,Étel,Desszert,,Pekándiós fehércsokoládé-torta,White chocolate cake with pecans,,0,1790,1,0,neutral,
+187,Étel,Leves,,Napi leves,Soup of the day,csésze,0,1090,1,0,hot,
+188,Étel,Leves,,Napi leves,Soup of the day,tál,0,1490,1,0,hot,

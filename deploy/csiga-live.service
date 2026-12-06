@@ -1,0 +1,13 @@
+[Unit]
+Description=Cafe Csiga szintetikus forgalom (live)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/Documents/csiga-dashboard
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m generator.live
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

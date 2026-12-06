@@ -1,0 +1,126 @@
+product_id,name,variant,stock_item,ml_per_unit
+1,Vodka limonádé,400 ml,"Koskenkorva (0,7 l)",40
+2,Vodka szóda,400 ml,"Koskenkorva (0,7 l)",40
+3,Mojito,400 ml,"Havana Club 3y (0,7 l)",40
+4,Ume Fröccs,400 ml,"Choya Umesu (0,7 l)",40
+5,Peach Fizz,400 ml,"De Kuyper Peachtree (0,7 l)",40
+6,Tubi Szóda,400 ml,"Tubi 60 (0,7 l)",40
+7,Mimosa,400 ml,"Prosecco (0,75 l)",100
+8,Licsi Spritz,400 ml,"Kwai Feh (0,7 l)",40
+9,Aperol Spritz,400 ml,Aperol (1 l),60
+10,Beefeater Gin Tonic,400 ml,"Beefeater (0,7 l)",40
+11,Tanqueray Gin Tonic,400 ml,"Tanqueray (0,7 l)",40
+12,Malfy Rosa Gin Tonic,400 ml,"Malfy Rosa (0,7 l)",40
+13,Harahorn Gin Tonic,400 ml,"Harahorn (0,7 l)",40
+14,Becherovka Tonic,400 ml,"Becherovka (0,7 l)",40
+15,Moscow Mule,400 ml,"Koskenkorva (0,7 l)",40
+16,Cuba Libre,400 ml,"Havana Club 3y (0,7 l)",40
+17,Negroni,300 ml,"Beefeater (0,7 l)",30
+18,Koskenkorva,50 ml,"Koskenkorva (0,7 l)",50
+19,Koskenkorva,30 ml,"Koskenkorva (0,7 l)",30
+20,Beefeater,50 ml,"Beefeater (0,7 l)",50
+21,Beefeater,30 ml,"Beefeater (0,7 l)",30
+22,Tanqueray,50 ml,"Tanqueray (0,7 l)",50
+23,Tanqueray,30 ml,"Tanqueray (0,7 l)",30
+24,Malfy Grapefruit,50 ml,"Malfy Grapefruit (0,7 l)",50
+25,Malfy Grapefruit,30 ml,"Malfy Grapefruit (0,7 l)",30
+26,Harahorn,50 ml,"Harahorn (0,7 l)",50
+27,Harahorn,30 ml,"Harahorn (0,7 l)",30
+28,Olmeca Silver,50 ml,"Olmeca Silver (0,7 l)",50
+29,Olmeca Silver,30 ml,"Olmeca Silver (0,7 l)",30
+30,Olmeca Gold,50 ml,"Olmeca Gold (0,7 l)",50
+31,Olmeca Gold,30 ml,"Olmeca Gold (0,7 l)",30
+32,Del Maguey Vida,50 ml,"Del Maguey Vida (0,7 l)",50
+33,Del Maguey Vida,30 ml,"Del Maguey Vida (0,7 l)",30
+34,Havana Club 3y,50 ml,"Havana Club 3y (0,7 l)",50
+35,Havana Club 3y,30 ml,"Havana Club 3y (0,7 l)",30
+36,Kraken Black Spiced,50 ml,"Kraken Black Spiced (0,7 l)",50
+37,Kraken Black Spiced,30 ml,"Kraken Black Spiced (0,7 l)",30
+38,Abuelo 7y,50 ml,"Abuelo 7y (0,7 l)",50
+39,Abuelo 7y,30 ml,"Abuelo 7y (0,7 l)",30
+40,Angostura 7y,50 ml,"Angostura 7y (0,7 l)",50
+41,Angostura 7y,30 ml,"Angostura 7y (0,7 l)",30
+42,Planteray 5y,50 ml,"Planteray 5y (0,7 l)",50
+43,Planteray 5y,30 ml,"Planteray 5y (0,7 l)",30
+44,Pampero Aniversario,50 ml,"Pampero Aniversario (0,7 l)",50
+45,Pampero Aniversario,30 ml,"Pampero Aniversario (0,7 l)",30
+46,Diplomatico 12y,50 ml,"Diplomatico 12y (0,7 l)",50
+47,Diplomatico 12y,30 ml,"Diplomatico 12y (0,7 l)",30
+48,Dictador 12y,50 ml,"Dictador 12y (0,7 l)",50
+49,Dictador 12y,30 ml,"Dictador 12y (0,7 l)",30
+50,Canerock,50 ml,"Canerock (0,7 l)",50
+51,Canerock,30 ml,"Canerock (0,7 l)",30
+52,Don Papa Baroko,50 ml,"Don Papa Baroko (0,7 l)",50
+53,Don Papa Baroko,30 ml,"Don Papa Baroko (0,7 l)",30
+54,Malteco 15y,50 ml,"Malteco 15y (0,7 l)",50
+55,Malteco 15y,30 ml,"Malteco 15y (0,7 l)",30
+56,Becherovka,50 ml,"Becherovka (0,7 l)",50
+57,Becherovka,30 ml,"Becherovka (0,7 l)",30
+58,Jägermeister,50 ml,"Jägermeister (0,7 l)",50
+59,Jägermeister,30 ml,"Jägermeister (0,7 l)",30
+60,Unicum,50 ml,"Unicum (0,7 l)",50
+61,Unicum,30 ml,"Unicum (0,7 l)",30
+62,Unicum Barista,50 ml,"Unicum Barista (0,7 l)",50
+63,Unicum Barista,30 ml,"Unicum Barista (0,7 l)",30
+64,Unicum Orange,50 ml,"Unicum Orange (0,7 l)",50
+65,Unicum Orange,30 ml,"Unicum Orange (0,7 l)",30
+66,Fernet Branca,50 ml,"Fernet Branca (0,7 l)",50
+67,Fernet Branca,30 ml,"Fernet Branca (0,7 l)",30
+68,Tubi 60,50 ml,"Tubi 60 (0,7 l)",50
+69,Tubi 60,30 ml,"Tubi 60 (0,7 l)",30
+70,Campari,100 ml,Campari (1 l),100
+71,Martini Bianco / Rosso / Extra Dry,100 ml,Martini Bianco / Rosso / Extra Dry (1 l),100
+72,Dubonnet Rouge,100 ml,"Dubonnet Rouge (0,75 l)",100
+73,Noilly Prat Dry,100 ml,"Noilly Prat Dry (0,75 l)",100
+74,Jameson,50 ml,"Jameson (0,7 l)",50
+75,Jameson,30 ml,"Jameson (0,7 l)",30
+76,Jack Daniel's,50 ml,"Jack Daniel's (0,7 l)",50
+77,Jack Daniel's,30 ml,"Jack Daniel's (0,7 l)",30
+78,Buffalo Trace Bourbon,50 ml,"Buffalo Trace Bourbon (0,7 l)",50
+79,Buffalo Trace Bourbon,30 ml,"Buffalo Trace Bourbon (0,7 l)",30
+80,Teeling Small Batch,50 ml,"Teeling Small Batch (0,7 l)",50
+81,Teeling Small Batch,30 ml,"Teeling Small Batch (0,7 l)",30
+82,Monkey Shoulder,50 ml,"Monkey Shoulder (0,7 l)",50
+83,Monkey Shoulder,30 ml,"Monkey Shoulder (0,7 l)",30
+84,Nikka Days,50 ml,"Nikka Days (0,7 l)",50
+85,Nikka Days,30 ml,"Nikka Days (0,7 l)",30
+86,Caol Ila 12y,50 ml,"Caol Ila 12y (0,7 l)",50
+87,Caol Ila 12y,30 ml,"Caol Ila 12y (0,7 l)",30
+88,Nobilis Szilva,50 ml,"Nobilis Szilva (0,7 l)",50
+89,Nobilis Szilva,30 ml,"Nobilis Szilva (0,7 l)",30
+90,Nobilis Birs,50 ml,"Nobilis Birs (0,7 l)",50
+91,Nobilis Birs,30 ml,"Nobilis Birs (0,7 l)",30
+92,Nobilis Barack,50 ml,"Nobilis Barack (0,7 l)",50
+93,Nobilis Barack,30 ml,"Nobilis Barack (0,7 l)",30
+94,Baileys,50 ml,"Baileys (0,7 l)",50
+95,Baileys,30 ml,"Baileys (0,7 l)",30
+96,Disaronno,50 ml,"Disaronno (0,7 l)",50
+97,Disaronno,30 ml,"Disaronno (0,7 l)",30
+98,Sambuca,50 ml,"Sambuca (0,7 l)",50
+99,Sambuca,30 ml,"Sambuca (0,7 l)",30
+100,Kwai Feh,50 ml,"Kwai Feh (0,7 l)",50
+101,Kwai Feh,30 ml,"Kwai Feh (0,7 l)",30
+102,De Kuyper Peachtree,50 ml,"De Kuyper Peachtree (0,7 l)",50
+103,De Kuyper Peachtree,30 ml,"De Kuyper Peachtree (0,7 l)",30
+104,Torres,50 ml,"Torres (0,7 l)",50
+105,Torres,30 ml,"Torres (0,7 l)",30
+106,Pâpidoux,50 ml,"Pâpidoux (0,7 l)",50
+107,Pâpidoux,30 ml,"Pâpidoux (0,7 l)",30
+108,Cointreau,50 ml,"Cointreau (0,7 l)",50
+109,Cointreau,30 ml,"Cointreau (0,7 l)",30
+110,Unicum Riserva,50 ml,"Unicum Riserva (0,7 l)",50
+111,Unicum Riserva,30 ml,"Unicum Riserva (0,7 l)",30
+112,Opyyum Max 50% alk.,50 ml,"Opyyum Max 50% alk. (0,7 l)",50
+113,Opyyum Max 50% alk.,30 ml,"Opyyum Max 50% alk. (0,7 l)",30
+114,Choya Umesu,100 ml,"Choya Umesu (0,7 l)",100
+115,Dreher Gold,500 ml,Dreher Gold hordó (30 l),500
+116,Dreher Gold,300 ml,Dreher Gold hordó (30 l),300
+117,Pilsner Urquell,500 ml,Pilsner Urquell hordó (30 l),500
+118,Pilsner Urquell,300 ml,Pilsner Urquell hordó (30 l),300
+119,Schneider Weisse,500 ml,Schneider Weisse hordó (30 l),500
+120,Schneider Weisse,300 ml,Schneider Weisse hordó (30 l),300
+121,Pécsi Session IPA,330 ml,Pécsi Session IPA (üveg 330 ml),330
+122,Mort Subite,250 ml,Mort Subite (üveg 250 ml),250
+123,Teachers Édes Alma Cider,330 ml,Teachers Édes Alma Cider (üveg 330 ml),330
+124,Rumos gyömbéres limonádé,,"Havana Club 3y (0,7 l)",40
+125,Tea & Rum,,"Havana Club 3y (0,7 l)",40

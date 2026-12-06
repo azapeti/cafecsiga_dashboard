@@ -1,0 +1,61 @@
+stock_item,category,container_ml,container_label,full_containers,reorder_pct,lead_time_days
+"Koskenkorva (0,7 l)",Vodka,700,"palack 0,7 l",13,,2
+"Beefeater (0,7 l)",Gin,700,"palack 0,7 l",4,,2
+"Tanqueray (0,7 l)",Gin,700,"palack 0,7 l",5,,2
+"Malfy Grapefruit (0,7 l)",Gin,700,"palack 0,7 l",2,,2
+"Harahorn (0,7 l)",Gin,700,"palack 0,7 l",2,,3
+"Olmeca Silver (0,7 l)","Tequila, mezcal",700,"palack 0,7 l",2,,2
+"Olmeca Gold (0,7 l)","Tequila, mezcal",700,"palack 0,7 l",2,,2
+"Del Maguey Vida (0,7 l)","Tequila, mezcal",700,"palack 0,7 l",2,,3
+"Havana Club 3y (0,7 l)",Rum,700,"palack 0,7 l",6,,2
+"Kraken Black Spiced (0,7 l)",Rum,700,"palack 0,7 l",2,,2
+"Abuelo 7y (0,7 l)",Rum,700,"palack 0,7 l",2,,2
+"Angostura 7y (0,7 l)",Rum,700,"palack 0,7 l",2,,2
+"Planteray 5y (0,7 l)",Rum,700,"palack 0,7 l",2,,2
+"Pampero Aniversario (0,7 l)",Rum,700,"palack 0,7 l",2,,2
+"Diplomatico 12y (0,7 l)",Rum,700,"palack 0,7 l",2,,2
+"Dictador 12y (0,7 l)",Rum,700,"palack 0,7 l",2,,2
+"Canerock (0,7 l)",Rum,700,"palack 0,7 l",2,,3
+"Don Papa Baroko (0,7 l)",Rum,700,"palack 0,7 l",2,,3
+"Malteco 15y (0,7 l)",Rum,700,"palack 0,7 l",2,,3
+"Becherovka (0,7 l)",Keserű,700,"palack 0,7 l",5,,2
+"Jägermeister (0,7 l)",Keserű,700,"palack 0,7 l",2,,2
+"Unicum (0,7 l)",Keserű,700,"palack 0,7 l",2,,2
+"Unicum Barista (0,7 l)",Keserű,700,"palack 0,7 l",2,,2
+"Unicum Orange (0,7 l)",Keserű,700,"palack 0,7 l",2,,2
+"Fernet Branca (0,7 l)",Keserű,700,"palack 0,7 l",2,,2
+"Tubi 60 (0,7 l)",Keserű,700,"palack 0,7 l",3,,2
+Campari (1 l),Keserű,1000,palack 1 l,3,,2
+Martini Bianco / Rosso / Extra Dry (1 l),Vermut,1000,palack 1 l,2,,2
+"Dubonnet Rouge (0,75 l)",Vermut,750,"palack 0,75 l",2,,3
+"Noilly Prat Dry (0,75 l)",Vermut,750,"palack 0,75 l",3,,3
+"Jameson (0,7 l)",Whiskey,700,"palack 0,7 l",2,,2
+"Jack Daniel's (0,7 l)",Whiskey,700,"palack 0,7 l",2,,2
+"Buffalo Trace Bourbon (0,7 l)",Whiskey,700,"palack 0,7 l",2,,2
+"Teeling Small Batch (0,7 l)",Whiskey,700,"palack 0,7 l",2,,2
+"Monkey Shoulder (0,7 l)",Whiskey,700,"palack 0,7 l",3,,2
+"Nikka Days (0,7 l)",Whiskey,700,"palack 0,7 l",2,,3
+"Caol Ila 12y (0,7 l)",Whiskey,700,"palack 0,7 l",2,,3
+"Nobilis Szilva (0,7 l)",Pálinka,700,"palack 0,7 l",2,,2
+"Nobilis Birs (0,7 l)",Pálinka,700,"palack 0,7 l",2,,2
+"Nobilis Barack (0,7 l)",Pálinka,700,"palack 0,7 l",2,,2
+"Baileys (0,7 l)","Likőr, párlat",700,"palack 0,7 l",2,,2
+"Disaronno (0,7 l)","Likőr, párlat",700,"palack 0,7 l",2,,2
+"Sambuca (0,7 l)","Likőr, párlat",700,"palack 0,7 l",2,,2
+"Kwai Feh (0,7 l)","Likőr, párlat",700,"palack 0,7 l",4,,2
+"De Kuyper Peachtree (0,7 l)","Likőr, párlat",700,"palack 0,7 l",3,,2
+"Torres (0,7 l)","Likőr, párlat",700,"palack 0,7 l",2,,2
+"Pâpidoux (0,7 l)","Likőr, párlat",700,"palack 0,7 l",2,,3
+"Cointreau (0,7 l)","Likőr, párlat",700,"palack 0,7 l",2,,2
+"Unicum Riserva (0,7 l)","Likőr, párlat",700,"palack 0,7 l",2,,2
+"Opyyum Max 50% alk. (0,7 l)","Likőr, párlat",700,"palack 0,7 l",2,,3
+"Choya Umesu (0,7 l)","Likőr, párlat",700,"palack 0,7 l",5,,2
+Dreher Gold hordó (30 l),Sör,30000,hordó 30 l,1,,1
+Pilsner Urquell hordó (30 l),Sör,30000,hordó 30 l,1,,1
+Schneider Weisse hordó (30 l),Sör,30000,hordó 30 l,3,,1
+Pécsi Session IPA (üveg 330 ml),Sör,330,üveg 330 ml,128,,2
+Mort Subite (üveg 250 ml),Sör,250,üveg 250 ml,150,,2
+Teachers Édes Alma Cider (üveg 330 ml),Sör,330,üveg 330 ml,179,,2
+"Prosecco (0,75 l)","Bor, habzóbor",750,"palack 0,75 l",4,,2
+Aperol (1 l),Keserű,1000,palack 1 l,3,,2
+"Malfy Rosa (0,7 l)",Gin,700,"palack 0,7 l",3,,3
