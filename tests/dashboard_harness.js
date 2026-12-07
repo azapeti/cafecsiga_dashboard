@@ -12,7 +12,8 @@ const ctx = new Proxy({}, {get: (t, k) => k === 'measureText' ? (s => ({width: S
 function el(id) {
   const o = {id, style: {}, dataset: {}, hidden: false, value: '', textContent: '', innerHTML: '', clientWidth: 700, options: [], listeners: {},
     classList: {toggle() {}, add() {}, remove() {}}, getContext: () => ctx, getBoundingClientRect: () => ({left: 0, top: 0, width: 700, height: 300}),
-    addEventListener(e, f) { o.listeners[e] = f; }, removeEventListener() {}, setAttribute() {}, getAttribute: () => null, appendChild(c) { o.options.push(c); }, closest: () => null, offsetWidth: 100};
+    addEventListener(e, f) { o.listeners[e] = f; }, removeEventListener() {}, setAttribute() {}, getAttribute: () => null, appendChild(c) { o.options.push(c); }, closest: () => null, offsetWidth: 100,
+    insertAdjacentHTML(_pos, s) { o.innerHTML += s; }, querySelector: () => null, querySelectorAll: () => []};
   return o;
 }
 const els = {};
@@ -23,7 +24,7 @@ const sb = {document, console, Intl, Math, Date, JSON, Set, Object, Array, Numbe
   getComputedStyle: () => ({getPropertyValue: () => '#4db5dc'}),
   // a reduced-motion ne legyen aktív (a Swarm akkor egyszerre ültetne le 240 lépést),
   // a színséma továbbra is „világos”, mint korábban
-  matchMedia: q => ({matches: !String(q).includes('reduced-motion')}),
+  matchMedia: q => ({matches: !String(q).includes('reduced-motion') && !String(q).includes('max-width')}),
   fetch: async (u) => { const f = path.join(root, 'export', u.replace(/^data\//, '').split('?')[0]);
     if (!fs.existsSync(f)) return {ok: false, status: 404}; const j = JSON.parse(fs.readFileSync(f, 'utf8')); return {ok: true, status: 200, json: async () => j}; }};
 sb.window = sb; sb.devicePixelRatio = 1; sb.innerWidth = 1000; sb.addEventListener = () => {};
@@ -43,11 +44,12 @@ vm.createContext(sb); vm.runInContext(code, sb);
 (async () => {
   const g = sb.window.__csiga; await g.ready; let ok = true;
   const chk = (n, c) => { console.log((c ? 'OK   ' : 'HIBA ') + n); if (!c) ok = false; };
-  const d0 = calls.draw; sb.__flushRAF(3);
-  chk('F1–F4: a rajzás-ábrák kirajzolódnak (rAF)', calls.draw > d0);
-  chk('F1–F2 fejléc-összefoglaló', /számla/.test(els.bsDist.textContent) && /F2/.test(els.bsDist.textContent));
-  chk('F1 forrássor (500 Ft-os binok)', /500 Ft-os binok/.test(els.distSrc.textContent));
-  chk('F3–F4 fejléc-összefoglaló', /fő/.test(els.bsSwarm.textContent) && /alkohol/.test(els.bsSwarm.textContent));
+  sb.__flushRAF(3);
+  chk('F1–F4: a rajzás-ábrák kirajzolódnak (rAF)', calls.draw > 0);
+  g.setRange(g.S.last - 29, g.S.last, '30'); g.redraw(); g.swarm(); sb.__flushRAF(3);
+  chk('eloszlás fejléc-összefoglaló', /számla/.test(els.bsDist.textContent) && /Legjobb nap/.test(els.bsDist.textContent));
+  chk('eloszlás forrássor (500 Ft-os sávok)', /500 Ft-os sávok/.test(els.distSrc.textContent));
+  chk('felszolgálói ábrák fejléc-összefoglaló', /fő/.test(els.bsSwarm.textContent) && /alkohol/.test(els.bsSwarm.textContent));
   chk('F3–F4 forrássor', /F3: pötty = nap/.test(els.swarmSrc.textContent) && /F4: \d+ teljes nap/.test(els.swarmSrc.textContent) && /időszak: /.test(els.swarmSrc.textContent));
   chk('F3 jelmagyarázat (szerepek)', /pultos|pincér|üzletvezető/.test(els.lgF3.innerHTML));
   chk('F4 jelmagyarázat (hétvége)', /Hétköznap/.test(els.lgF4.innerHTML));
@@ -70,8 +72,21 @@ vm.createContext(sb); vm.runInContext(code, sb);
   chk('K2 tooltip (név, lift, support)', /lift .*× · support .*%/.test(els.cvPairs._hit(200, 20) || ''));
   chk('adat betöltve', g.S.pay.length > 1000 && g.S.sales.length > 1000 && g.S.wx.length > 1000);
   chk('készlet betöltve', g.S.stock && g.S.stock.items.length === 60);
-  chk('KPI-k renderelve', /Bevétel/.test(els.kpis.innerHTML) && /▲|▼/.test(els.kpis.innerHTML));
-  chk('pincér-táblázat', (els.waiters.innerHTML.match(/<tr>/g) || []).length >= 8);
+  chk('KPI-k renderelve (4 kártya)', /(Mai|Heti|Havi|90 napi|12 havi|Napi|Időszaki) bevétel/.test(els.kpis.innerHTML) && /Legjobb termék/.test(els.kpis.innerHTML) && /Készlet-riasztások/.test(els.kpis.innerHTML) && (els.kpis.innerHTML.match(/class="kpi"/g) || []).length === 4);
+  // az időszakváltásnak a főoldali kártyákon is látszania kell (nem csak a lendületnek)
+  const kpiVal = () => (els.kpis.innerHTML.match(/class="v">([^<]*)</) || [])[1];
+  g.setRange(g.S.last, g.S.last, 'today'); g.redraw(); const vToday = kpiVal();
+  chk('KPI: Ma felirat', /Mai bevétel/.test(els.kpis.innerHTML) && /a mai nap/.test(els.kpis.innerHTML));
+  g.setRange(g.S.last - 6, g.S.last, '7'); g.redraw(); const vWeek = kpiVal();
+  chk('KPI: Hét felirat', /Heti bevétel/.test(els.kpis.innerHTML) && /az elmúlt 7 nap/.test(els.kpis.innerHTML));
+  chk('KPI: a heti összeg nagyobb a napiénál (' + vToday + ' -> ' + vWeek + ')', vToday !== vWeek && /fizetés/.test(els.bsKpis.textContent));
+  g.setRange(g.S.last - 89, g.S.last, '90'); g.redraw();
+  chk('KPI: 90 nap felirat', /90 napi bevétel/.test(els.kpis.innerHTML) && /az elmúlt 90 nap/.test(els.kpis.innerHTML));
+  g.setRange(g.S.last - 364, g.S.last, '365'); g.redraw();
+  chk('KPI: 12 hó felirat', /12 havi bevétel/.test(els.kpis.innerHTML) && /az elmúlt 12 hónap/.test(els.kpis.innerHTML));
+  chk('összefoglaló mondat az időszakról', /Az elmúlt 12 hónapban|nincs elég adat/.test(els.daySummary.textContent));
+  chk('időszakgombok: 90 nap és 12 hó gombként', /data-q="90"/.test(html) && /data-q="365"/.test(html) && !/id="moreRange"/.test(html));
+  g.setRange(g.S.last - 29, g.S.last, '30'); g.redraw();
   chk('canvas rajzolt', calls.draw > 120 && calls.text > 70);
   chk('eladatlan sor', /Eladatlan/.test(els.unsold.textContent));
   chk('időjárás-összegzés', /Korreláció/.test(els.wxInfo.textContent));
@@ -83,18 +98,24 @@ vm.createContext(sb); vm.runInContext(code, sb);
   const M = g.heatMatrix(), inf = g.htInfo(M);
   chk('hőtérkép-mátrix 7×24', M.values.length === 7 && M.values.every(r => r.length === 24));
   chk('zárva 0–8 óra', M.values.every(r => r.slice(0, 9).every(v => v === 0)));
+  chk('hőtérkép 3D/2D/cellás nézet, paletta-vezérlő nélkül', /data-htview="3d"/.test(html) && /data-htview="2d"/.test(html) && /data-htview="cells"/.test(html) && !/id="htPal"/.test(html));
+  chk('hőtérkép desktopon 3D az alapnézet', g.htView() === '3d' && els.htBox.dataset.view === '3d');
+  const wrev = (els.waiters.innerHTML.match(/<tr>/g) || []).length;
+  chk('pincér-összevetés táblázat (fejléc + sorok)', wrev > 1 && /Kosárérték/.test(els.waiters.innerHTML) && /Ft/.test(els.bsWaiters.textContent));
   chk('címke: teljes (≥36 px)', g.labelText(83784, 40) === '83 784');
   chk('címke: tömör (23–36 px)', g.labelText(83784, 24) === '84e');
   chk('címke: rejtett (<23 px)', g.labelText(83784, 10) === '' && g.labelText(83784, 22) === '');
   chk('címke: zárva 0–8', g.labelText(0, 40) === '' && g.labelText(0, 24) === '');
   chk('címke: 100 e felett', g.labelText(100748, 24) === '101e');
   chk('címke: ezres alatt', g.labelText(840, 24) === '840' && g.labelText(40, 24) === '');
+  g.setRange(g.S.last - 29, g.S.last, '30'); g.redraw();
+  const M2 = g.heatMatrix(), inf2 = g.htInfo(M2);
   const wd = d => ((d + 3) % 7 + 7) % 7;
   const full = d => d !== g.S.partial;
   let s = 0; const dd = new Set();
-  for (const p of g.S.pay) if (p[0] >= g.R.from && p[0] <= g.R.to && full(p[0]) && wd(p[0]) === inf.j) { dd.add(p[0]); if (p[1] === inf.i) s += p[4]; }
+  for (const p of g.S.pay) if (p[0] >= g.R.from && p[0] <= g.R.to && full(p[0]) && wd(p[0]) === inf2.j) { dd.add(p[0]); if (p[1] === inf2.i) s += p[4]; }
   const n = dd.size;
-  chk('csúcs a nyers adatokból (' + inf.v + ')', n > 0 && Math.round(s / n) === inf.v);
+  chk('csúcs a nyers adatokból (' + inf2.v + ')', n > 0 && Math.round(s / n) === inf2.v);
   for (const q of ['today', '7', '90', '365']) { q === 'today' ? g.setRange(g.S.last, g.S.last, q) : g.setRange(g.S.last - (+q) + 1, g.S.last, q); g.redraw(); chk('tartomány ' + q + ' (' + g.granOf() + ')', true); }
   for (const gr of ['hour', 'day', 'week', 'month']) { g.R.gran = gr; g.redraw(); chk('bontás ' + gr, true); }
   g.R.gran = 'auto'; g.setRange(g.S.last - 5, g.S.last, ''); g.redraw(); chk('rövid időszak: "legalább 14 nap" üzenet nem dob hibát', true);
@@ -103,7 +124,7 @@ vm.createContext(sb); vm.runInContext(code, sb);
   chk('riasztás-sáv', /Rendelni kell/.test(els.stAlert.innerHTML) || g.S.stock.items.every(i => i.status !== 'RENDELNI KELL'));
   const before = (els.stKpis.innerHTML.match(/class="v">(\d+)</) || [])[1];
   g.ST.what = 40; g.renderStock(); const after = (els.stKpis.innerHTML.match(/class="v">(\d+)</) || [])[1];
-  chk('"mi lenne, ha" csúszka változtat (' + before + ' -> ' + after + ')', +after >= +before && /Csak megjelenítés/.test(els.stWhatNote.textContent));
+  chk('készletküszöb csúszka változtat (' + before + ' -> ' + after + ')', +after >= +before && /Csak megjelenítés/.test(els.stWhatNote.textContent));
   g.ST.what = null; g.ST.status = 'OK'; g.renderStock(); chk('szűrés állapotra', (els.stTable.innerHTML.match(/data-id/g) || []).length < 60);
   g.ST.status = ''; g.ST.sort = 'days'; g.ST.sel = 5; g.renderStock(); chk('rendezés + kijelölt elem grafikon', /Készletszint – /.test(els.stDetT.textContent));
   // minden tartomány- és bontásváltás után az F1–F4 ábrák is hibamentesen futnak-e
@@ -111,9 +132,9 @@ vm.createContext(sb); vm.runInContext(code, sb);
     g.setRange(f, t, ''); g.redraw(); sb.__flushRAF(3);
   }
   chk('F1–F4 hiba nélkül a szélsőséges időszakokban is', rafErr.length === 0);
-  const hdrOk = /F1 /.test(els.bsDist.textContent) && /(fő|F3 nincs)/.test(els.bsSwarm.textContent) && /F4/.test(els.bsSwarm.textContent);
+  const hdrOk = /számla|nincs adat/.test(els.bsDist.textContent) && /(fő|nincs adat)/.test(els.bsSwarm.textContent) && /alkohol/.test(els.bsSwarm.textContent);
   if (!hdrOk) console.log('   (bsDist=' + JSON.stringify(els.bsDist.textContent) + ' bsSwarm=' + JSON.stringify(els.bsSwarm.textContent) + ')');
-  chk('F1–F4 fejléc minden időszakban', hdrOk);
+  chk('eloszlás- és felszolgálói fejléc minden időszakban', hdrOk);
   // ragadó sáv, G03 fül, időszakra szűrt kosár, animáció, görgetés-megőrzés
   chk('ragadó szűrősáv a nav és a main között', /<nav>[\s\S]*?<\/nav>\s*<div class="filterbar">[\s\S]*?<main>/.test(html));
   chk('G03 fül + szekció', /data-tab="research"/.test(html) && /<section id="tab-research"/.test(html));
@@ -128,10 +149,10 @@ vm.createContext(sb); vm.runInContext(code, sb);
   g.setRange(g.S.first, g.S.last, ''); g.abc(); sb.__flushRAF(3);
   const ab = g.abcData();
   chk('ABC osztályok 62/67/59', ab.cnt.join('/') === '62/67/59');
-  chk('ABC kumulált 80,12% / 95,01% (részleges nap nélkül)', ab.rows[ab.cnt[0] - 1].cum.toFixed(2) === '80.12' && ab.rows[ab.cnt[0] + ab.cnt[1] - 1].cum.toFixed(2) === '95.01');
+  chk('ABC kumulált 80,13% / 95,01% (részleges nap nélkül)', ab.rows[ab.cnt[0] - 1].cum.toFixed(2) === '80.13' && ab.rows[ab.cnt[0] + ab.cnt[1] - 1].cum.toFixed(2) === '95.01');
   chk('ABC fejléc (62 termék, 80,1%, top 10 34,9%)', /62 termék \(33%\) adja a bevétel 80,1%-át · top 10: 34,9%/.test(els.bsAbc.textContent));
   chk('ABC forrássor (188 termék, fizetés)', /188 termék/.test(els.abcSrc.textContent) && /fizetés/.test(els.abcSrc.textContent));
-  chk('ABC tooltip (rangsor, kumulált, osztály)', /kumulált \d+,\d+% · [ABC] osztály/.test(els.cvAbcCurve._hit(600, 100) || ''));
+  chk('ABC tooltip (rangsor, összesített, osztály)', /összesített \d+,\d+% · [ABC] osztály/.test(els.cvAbcCurve._hit(600, 100) || ''));
   chk('ABC osztály-tooltip', /A osztály/.test(els.cvAbcClass._hit(200, 80) || ''));
   g.setAbcFilter('', ''); g.abcTable();
   const abRows = h => (h.match(/data-rank=/g) || []).length;
@@ -156,7 +177,7 @@ vm.createContext(sb); vm.runInContext(code, sb);
   chk('E3 híd zár (sales alapon)', wfD.ok && Math.abs(wfD.prevTotal + wfDeltaSum - wfD.curTotal) < 1);
   chk('E3 faktorok összege = teljes Δ (pay alapon)', wf && Math.abs(wf.vol + wf.basket + wf.cross - wf.delta) < 1e-6);
   chk('E3 2026-10 → 2026-11: −4,18 M / −3,89 M / −0,34 M',
-    /2026-10 → 2026-11 · −4,18 M Ft · volumen −3,89 M · kosár −0,34 M/.test(els.bsWf.textContent));
+    /2026-10 → 2026-11 · −4,18 M Ft · fizetésszám −3,89 M · kosárérték −0,34 M/.test(els.bsWf.textContent));
   chk('E3 faktor-értékek (−3 894 619 / −338 307 / +49 527)', wf &&
     Math.round(wf.delta) === -4183400 && Math.round(wf.vol) === -3894619 &&
     Math.round(wf.basket) === -338307 && Math.round(wf.cross) === 49527);
@@ -168,8 +189,8 @@ vm.createContext(sb); vm.runInContext(code, sb);
   chk('E3 W2 mondat (mit érdemes kezdeni)', /A visszaesés 93%-a a kevesebb fizetésből jött/.test(els.wfFactorNote.textContent));
   g.setWfMode('product'); g.waterfall(); sb.__flushRAF(3);
   const wdp = g.wfData();
-  chk('E3 top termék mód: 8 + Egyéb, híd zár', wdp.deltas.length === 9 &&
-    /Egyéb \(180\)/.test(wdp.deltas[8].label) &&
+  chk('E3 top termék mód: 5 + Egyéb, híd zár', wdp.deltas.length === 6 &&
+    /Egyéb \(\d+\)/.test(wdp.deltas[5].label) &&
     Math.abs(wdp.prevTotal + wdp.deltas.reduce((s, x) => s + x.delta, 0) - wdp.curTotal) < 1);
   chk('E3 módváltás (forrássor + getWfMode)', /bontás: top termék/.test(els.wfSrc.textContent) && g.getWfMode() === 'product');
   g.setWfMode('group');

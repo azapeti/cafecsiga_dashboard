@@ -127,10 +127,10 @@ input[type=date]{min-width:128px}
 #filterToggle{display:none}
 @media(max-width:640px){
   .filterbar{padding:8px 12px}
-  .filterbar .bar{padding:8px 10px;gap:8px;flex-wrap:nowrap}
-  .filterbar #quick{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filterbar .bar{padding:8px 10px;gap:8px;flex-wrap:wrap}
+  .filterbar #quick{flex:1 1 100%;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .filterbar #quick::-webkit-scrollbar{display:none}
-  .filterbar #quick button{min-height:36px;flex:0 0 auto}
+  .filterbar #quick button{min-height:40px;flex:0 0 auto}
   #filterToggle{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:6px 10px;font-size:12px}
   .filterbar[data-filters-open] .bar{flex-wrap:wrap}
   .filter-extra{display:none;width:100%;grid-template-columns:1fr 1fr;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
@@ -143,7 +143,6 @@ input[type=date]{min-width:128px}
 /* ---- ragadó segédgombok: fülmenü + téma, görgetés közben is elérhetők ---- */
 .sticky-tools{display:flex;align-items:center;gap:6px;margin-left:auto}
 .sticky-tools button{padding:7px 11px;white-space:nowrap}
-#navToggle{display:none}
 /* From Uiverse.io by MRez321 - https://uiverse.io/MRez321/strong-skunk-73
    MIT License, Copyright (c) MRez321 (Reza) */
 .uv-theme-switch{position:relative;display:flex;justify-content:center;direction:rtl}
@@ -157,14 +156,6 @@ input[type=date]{min-width:128px}
 #uv-theme-checkbox+label svg{display:inline-block;height:1em;width:1em;padding:.15em;box-sizing:border-box}
 #uv-theme-checkbox+label span:first-of-type{color:#3a3a3a}
 #uv-theme-checkbox+label span:last-of-type{color:#cecece}
-.navmenu{display:none;position:absolute;left:12px;right:12px;top:100%;z-index:45;flex-direction:column;gap:6px;
-  padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px #1018282b}
-.filterbar[data-nav-open] .navmenu{display:flex}
-.navmenu button{width:100%;justify-content:flex-start;box-shadow:none;background:var(--panel2);text-align:left}
-.navmenu button.on{background:var(--a2);color:var(--on-a2)}
-/* a hamburger csak tablet nézetben, görgetés után jelenik meg (mobilon fix alsó menü van) */
-@media(min-width:761px) and (max-width:1023px){.filterbar[data-scrolled] #navToggle{display:inline-flex}}
-@media(min-width:1024px){.navmenu{display:none!important}}
 /* a vásznak újrarajzolása ne mozdítsa el a görgetést */
 main,.card,.fig,.sw-stage{overflow-anchor:none}
 #cvPairs{min-height:326px}#cvBasketSize{min-height:190px} /* 10, ill. 6 sor – váltáskor se ugorjon a layout */
@@ -253,7 +244,6 @@ canvas{width:100%;display:block}
     border-top:1px solid var(--line);box-shadow:0 -6px 24px #10182818;flex-wrap:nowrap;gap:6px}
   nav button{flex:1 1 0;justify-content:center;padding:10px 6px;min-height:44px;font-size:12px;border-radius:14px;box-shadow:none;background:transparent;gap:6px;white-space:nowrap}
   nav button.on{background:var(--a2);color:var(--on-a2)}
-  .navmenu{display:none!important}
   footer{padding-bottom:84px}
 }
 @media(max-width:640px){
@@ -404,10 +394,52 @@ canvas{width:100%;display:block}
   nav button:hover{background:var(--panel2)}
   nav button.on{background:var(--a2);color:var(--on-a2)}
   header,main{margin-left:240px;max-width:none;width:auto}
-  /* a ragadó szűrősáv is a bal oldalsáv mellé kerül, ne lógjon rá a G01–G03 menüre */
+  /* a ragadó szűrősáv is a bal oldalsáv mellé kerül, ne lógjon rá az oldalsávra */
   .filterbar{margin-left:240px;margin-right:0;width:auto;max-width:none}
   main{padding-right:28px}
   footer{margin-left:240px}
+}
+
+/* ===== mobil-első átalakítás ===== */
+img,canvas,svg{max-width:100%}
+.hscroll-cv{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.hscroll-cv canvas{min-width:520px}
+/* Hogyan olvasd? – alapból zárva, a részletekben */
+.how{margin-top:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:0 12px}
+.how>summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;font:600 14px/1.3 "Inter",system-ui,sans-serif;color:var(--mute)}
+.how>summary::-webkit-details-marker{display:none}
+.how>summary::after{content:"▾";margin-left:auto}
+.how[open]>summary::after{content:"▴"}
+.how[open]{padding-bottom:12px}
+/* készlet: lista, nem táblázat */
+.st-list{display:flex;flex-direction:column;gap:10px}
+.st-item{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:12px 14px;
+  border:1px solid var(--line);border-radius:16px;background:var(--panel2);cursor:pointer}
+.st-item.sel{border-color:var(--a1);box-shadow:inset 0 0 0 1px var(--a1)}
+.st-item .nm{grid-column:1;grid-row:1;font-weight:600;font-size:14px}
+.st-item .stt{grid-column:2;grid-row:1;justify-self:end}
+.st-item .cat{grid-column:1;grid-row:2;font-size:14px;color:var(--mute)}
+.st-item .pct{grid-column:2;grid-row:2;justify-self:end;font-weight:600}
+.st-item .lvlbox{grid-column:1 / -1;grid-row:3}
+.st-item .lvlbox .lvl{width:100%}
+.st-item .meta{grid-column:1;grid-row:4;font-size:14px;color:var(--mute)}
+.st-item .act{grid-column:1 / -1;grid-row:5}
+.st-item .act button{width:100%}
+@media(max-width:760px){
+  /* min. 14 px betűméret és 44×44 px érintési célok */
+  body{font-size:15px}
+  .muted,.badge,#stockBadge,#upd,.kpi .l,.kpi .d,.fig-cap,.fig-cap b,.fig-src,.ht-sub,.ht-src,.ht-ins,
+  .legend span,.pill,.alert,.alert small,.f-ctl label,.ht-ctl label,.abcbadge,#stWhatV,footer,
+  .bk-note,.bk-note li,.bk-row-h,.bk-q,.bk-scale-t,.bk-axis,.bk-legend,.ht-tbl summary,.ht-tbl th,.ht-tbl td,
+  .csv-btn,.summary-line,.err-banner,.bar label{font-size:14px}
+  button,select,input{min-height:44px;font-size:14px}
+  #quick button,#filterToggle{min-height:44px;font-size:14px}
+  .bh{min-height:48px}
+  .bh .bt{font-size:16px}
+  .kpi .plate,.plate{display:none}
+  .f-ctl button,.ht-ctl button,#abcFilter button,.bar button{min-height:44px}
+  .fig-src{font-size:14px}
+  #tab-staff .card{margin-bottom:12px}
 }
 </style>
 </head>
@@ -418,6 +450,7 @@ canvas{width:100%;display:block}
   </div>
   <span id="demo" class="badge" hidden>DEMÓ ADAT</span>
   <span class="sp"></span>
+  <button id="staffLink" type="button">Felszolgálói teljesítmény</button>
   <span id="upd" class="muted"></span>
 </header>
 <nav>
@@ -427,7 +460,7 @@ canvas{width:100%;display:block}
 </nav>
 <div class="filterbar">
   <div class="bar">
-    <span id="quick"><button data-q="today">Ma</button> <button data-q="7">Hét</button> <button data-q="30">Hónap</button> <span class="quick-extra"><button data-q="90">90 nap</button> <button data-q="365">12 hó</button></span></span>
+    <span id="quick"><button data-q="today">Ma</button> <button data-q="7">Hét</button> <button data-q="30">Hónap</button> <button data-q="90">90 nap</button> <button data-q="365">12 hó</button></span>
     <span class="filter-extra" id="filterExtra">
       <label class="muted">Tól <input type="date" id="from"></label>
       <label class="muted">Ig <input type="date" id="to"></label>
@@ -482,12 +515,13 @@ canvas{width:100%;display:block}
       <div class="ht-sub">Hét napja × óra · egység: Ft/nap · 0–8 óra zárva</div>
       <div class="ht-ctl">
         <span role="group" aria-label="Nézet" style="display:flex;gap:4px">
-          <button type="button" data-htview="2d" class="on" aria-pressed="true">Hőtérkép</button>
+          <button type="button" data-htview="3d" class="on" aria-pressed="true">3D domborzat</button>
+          <button type="button" data-htview="2d" aria-pressed="false">Sima 2D</button>
           <button type="button" data-htview="cells" aria-pressed="false">Cellás</button>
         </span>
         <label class="muted" title="Keskeny celláknál ezer Ft/nap (pl. 84e = 84 000 Ft/nap)"><input type="checkbox" id="htLbl" checked> Számok</label>
       </div>
-      <div id="htBox" data-view="2d"></div>
+      <div id="htBox" data-view="3d"></div>
       <div id="htLeg"></div>
       <div class="ht-ins" id="htIns"></div>
       <div class="ht-src" id="htSrc"></div>
@@ -534,54 +568,22 @@ canvas{width:100%;display:block}
         <div class="fig-src" id="distSrc"></div>
       </div>
     </section>
-    <section class="card blk" data-blk="swarm" data-collapsed>
-      <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Napi kosárérték és alkoholarány</span><span class="bs" id="bsSwarm"></span></button></h2>
-      <div class="bb" id="bbSwarm">
-        <div class="f-ctl">
-          <label class="muted">Csoportosítás
-            <select id="f3Group"><option value="pincer">Felszolgáló szerint</option><option value="szerep">Szerep szerint</option><option value="egyutt">Együtt</option></select>
-          </label>
-          <span role="group" aria-label="Színezés" style="display:flex;gap:4px">
-            <button type="button" data-f3color="szerep" class="on" aria-pressed="true">Szín: szerep</button>
-            <button type="button" data-f3color="idopont" aria-pressed="false">Szín: fizetési idő</button>
-          </span>
-          <span class="muted" id="swarmHint">pötty = egy nap · méret = fizetések száma</span>
-        </div>
-        <div class="g2">
-          <div class="fig">
-            <div class="fig-cap">Napi kosárérték felszolgálónként</div>
-            <p class="fig-ex">Egy pötty = egy nap (hosszú időszaknál egy hét). Jobbra = <b>nagyobb átlagos számla</b> fizetésenként.</p>
-            <div class="sw-stage" id="stageF3"><canvas id="cvF3" role="img" aria-label="Napi kosárérték felszolgálónként"></canvas><div class="tip" id="tipF3"></div></div>
-            <div class="legend" id="lgF3"></div>
-            <div class="fig-src" id="f3Err"></div>
-          </div>
-          <div class="fig">
-            <div class="fig-cap">Alkoholarány napok szerint</div>
-            <p class="fig-ex">Egy pötty = egy nap. Jobbra = <b>a bevétel nagyobb része alkoholból jött</b> (0–100%).</p>
-            <div class="sw-stage" id="stageF4"><canvas id="cvF4" role="img" aria-label="Az alkoholarány a hét napjai szerint"></canvas><div class="tip" id="tipF4"></div></div>
-            <div class="legend" id="lgF4"></div>
-            <div class="fig-src" id="f4Err"></div>
-          </div>
-        </div>
-        <div class="fig-src" id="swarmSrc"></div>
-      </div>
-    </section>
   </details>
 </section>
 <section id="tab-research" hidden>
-  <section class="card blk" data-blk="basket">
+  <section class="card blk" data-blk="basket" data-collapsed>
     <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Kosárelemzés – mi fogy együtt</span><span class="bs" id="bsBasket"></span></button></h2>
     <div class="bb" id="bbBasket">
       <div id="basketWarn"></div>
       <p class="expl">Két kérdésre válaszol: <b>hány tétel kerül egy fizetésbe</b>, és <b>mely termékek fogynak együtt</b> a kelleténél gyakrabban. Utóbbihoz a <b>lift</b> kell: 1,0 = pont annyiszor veszik együtt, mint külön-külön várható; 2,0 = kétszer olyan gyakran.</p>
       <div class="g2">
         <div class="fig">
-          <div class="fig-cap"><b>K1</b> Tételszám egy fizetésben</div>
+          <div class="fig-cap">Tételszám egy fizetésben</div>
           <p class="fig-ex">A fizetések hány százalékában van 1, 2, 3 … tétel. Ez adja a kontextust a párokhoz: ha a legtöbb számla egytételes, kevés pár lehet.</p>
           <canvas id="cvBasketSize" role="img" aria-label="Vízszintes sávdiagram: a fizetések tételszám szerinti eloszlása"></canvas>
         </div>
         <div class="fig">
-          <div class="fig-cap"><b>K2</b> Top 10 termékpár</div>
+          <div class="fig-cap">Top 10 termékpár</div>
           <div class="f-ctl">
             <span class="muted">Rendezés:</span>
             <span role="group" aria-label="Párok rendezése" style="display:flex;gap:4px">
@@ -594,6 +596,7 @@ canvas{width:100%;display:block}
         </div>
       </div>
       <div class="fig-src" id="basketSrc"></div>
+      <details class="how"><summary>Hogyan olvasd?</summary>
       <div class="bk-note">
         <b>Gyakoriság és lift: mi a különbség?</b>
         <p class="sr-only">A lift azt mutatja, hányszor gyakrabban vesznek valamit egy másik termék mellé, mint az átlagos vendég: a kifli mellé 1,5-szer, a sör mellé a chips alig gyakrabban.</p>
@@ -666,11 +669,12 @@ canvas{width:100%;display:block}
           <li><strong>Magas lift + elég darabszám:</strong> közös ajánlat vagy menü, szomszédos elhelyezés az étlapon, felszolgálói ajánlás.</li>
           <li><strong>Sok közös kosár, de alacsony lift:</strong> nem érdemes külön akciót építeni rá.</li>
         </ul>
-        <p><strong>Röviden:</strong> a gyakoriság azt mutatja, mennyire <em>sok</em> az eset, a lift azt, mennyire <em>különleges</em> a párosítás. Ezért rendez a K2 alapból lift szerint. Döntéshez mindkettő kell.</p>
+        <p><strong>Röviden:</strong> a gyakoriság azt mutatja, mennyire <em>sok</em> az eset, a lift azt, mennyire <em>különleges</em> a párosítás. Ezért rendez a párok ábrája alapból lift szerint. Döntéshez mindkettő kell.</p>
       </div>
+      </details>
     </div>
   </section>
-  <section class="card blk" data-blk="weather">
+  <section class="card blk" data-blk="weather" data-collapsed>
     <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Időjárás és forgalom</span><span class="bs" id="bsWx"></span></button></h2>
     <div class="bb" id="bbWeather"><p class="expl">Egy pötty = egy nap. Vízszintesen az <b>átlaghőmérséklet</b>, függőlegesen a nap bevétele a hét azonos napjának átlagához képest (100% = átlagos nap). Ha a pöttyök felfelé/lefelé tartanak, a hőmérséklet hat a forgalomra.</p><canvas id="cvWx" aria-label="Szórásdiagram: a napi átlaghőmérséklet és a relatív bevétel összefüggése"></canvas>
       <div class="legend" id="wxLeg">
@@ -681,18 +685,18 @@ canvas{width:100%;display:block}
       </div>
       <div id="wxInfo" class="muted"></div></div>
   </section>
-  <section class="card blk" data-blk="abc">
-    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Termékportfólió – ABC/Pareto</span><span class="bs" id="bsAbc"></span></button></h2>
+  <section class="card blk" data-blk="abc" data-collapsed>
+    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Termékek bevétel szerinti osztályai</span><span class="bs" id="bsAbc"></span></button></h2>
     <div class="bb" id="bbAbc">
       <p class="expl">A bevétel mekkora részét hozza néhány termék? A termékeket bevétel szerint rangsorolva az <b>A</b> osztály adja a bevétel 80%-át, a <b>B</b> a következő 15%-ot, a <b>C</b> a fennmaradó 5%-ot. Az A-termékeket tartsd kiemelve az étlapon; a C-faroknál érdemes elgondolkodni, hogy megéri-e a hely.</p>
       <div class="g2">
         <div class="fig">
-          <div class="fig-cap"><b>P1</b> Kumulatív bevétel-részesedés</div>
-          <p class="fig-ex">A vízszintes tengely a termékek rangsora, a függőleges a kumulált bevétel. A görbe annál meredekebb, minél koncentráltabb a választék.</p>
-          <canvas id="cvAbcCurve" role="img" aria-label="Pareto-diagram: a termékek kumulatív bevétel-részesedése"></canvas>
+          <div class="fig-cap">Bevétel felhalmozódása</div>
+          <p class="fig-ex">A vízszintes tengely a termékek rangsora, a függőleges az összesített bevétel. A görbe annál meredekebb, minél koncentráltabb a választék.</p>
+          <canvas id="cvAbcCurve" role="img" aria-label="A termékek összesített bevétel-részesedése"></canvas>
         </div>
         <div class="fig">
-          <div class="fig-cap"><b>P2</b> Termékek száma és bevétel osztályonként</div>
+          <div class="fig-cap">Termékek száma és bevétel osztályonként</div>
           <p class="fig-ex">Ugyanaz a három osztály két nézetben: hány termék tartozik bele, és a bevétel mekkora részét adja. A különbség mutatja a koncentrációt.</p>
           <canvas id="cvAbcClass" role="img" aria-label="Sávdiagram: az A, B, C termékosztályok aránya a darabszámban és a bevételben"></canvas>
         </div>
@@ -705,15 +709,17 @@ canvas{width:100%;display:block}
         <input id="abcSearch" type="search" placeholder="Keresés névre" aria-label="Keresés terméknévre">
       </div>
       <div class="wrap abclist"><table id="abcTable"></table></div>
-      <p class="muted" style="margin-top:8px">A lista rangsora és kumulált értéke a teljes választékra vonatkozik. Az osztályhatárt átlépő termék még az előző osztályba tartozik, ezért egyeznek a számok a fenti ábrákkal.</p>
+      <p class="muted" style="margin-top:8px">A lista rangsora és összesített értéke a teljes választékra vonatkozik. Az osztályhatárt átlépő termék még az előző osztályba tartozik, ezért egyeznek a számok a fenti ábrákkal.</p>
       <div class="fig-src" id="abcSrc"></div>
     </div>
   </section>
-  <section class="card blk" data-blk="waterfall">
-    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Bevételváltozás – vízesés</span><span class="bs" id="bsWf"></span></button></h2>
+  <details class="more-blk" id="researchMore">
+  <summary>Részletek – további elemzések</summary>
+  <section class="card blk" data-blk="waterfall" data-collapsed>
+    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Bevételváltozás okai</span><span class="bs" id="bsWf"></span></button></h2>
     <div class="bb" id="bbWf">
       <p class="expl">Miért lett több vagy kevesebb a bevétel? A vízesés a különbséget <b>főcsoportokra</b> vagy a <b>legnagyobb termékekre</b> bontja: a zöld oszlop növekedés, a narancssárga csökkenés, és a darabok együtt <b>pontosan kitevő a teljes változást</b>. A második ábra azt mutatja, mennyi jött a fizetésszámból és mennyi a kosárértékből. <b>Mit kezdj vele?</b> Ha a visszaesés főleg a kevesebb fizetésből jött, akkor a nyitva tartást, a csúcsidőt és a beosztást nézd át; ha a kosárérték esett, akkor az árat, a kínálatot és az ajánlásokat. A termékszintű bontás megmutatja, melyik cikk húzta le a hónapot – érdemes először azt megnézni.</p>
-      <details class="ht-tbl" id="wfHelp" open>
+      <details class="how" id="wfHelp">
         <summary>Hogyan olvasd? – egyszerű példa</summary>
         <p class="fig-ex" style="margin:8px 0 6px">Tegyük fel, hogy az előző időszak bevétele <b>10,0 M Ft</b>, a mostanié <b>5,8 M Ft</b>. A vízesés ezt így bontja:</p>
         <p class="fig-ex" style="margin:0 0 6px">
@@ -728,7 +734,7 @@ canvas{width:100%;display:block}
       </details>
       <div class="g2">
         <div class="fig">
-          <div class="fig-cap"><b>W1</b> A változás bontása</div>
+          <div class="fig-cap">A változás bontása</div>
           <div class="f-ctl">
             <span class="muted">Bontás:</span>
             <span role="group" aria-label="A vízesés bontása" style="display:flex;gap:4px">
@@ -740,20 +746,21 @@ canvas{width:100%;display:block}
           <canvas id="cvWf" role="img" aria-label="Vízesés-diagram: a bevétel változása főcsoportok vagy termékek szerint két időszak között"></canvas>
         </div>
         <div class="fig">
-          <div class="fig-cap"><b>W2</b> Fizetésszám és kosárérték hatása</div>
-          <p class="fig-ex">A volumenhatás = (új fizetésszám − régi) × régi kosárérték, a kosárhatás = régi fizetésszám × (új kosár − régi kosár), a kereszt-tag a kettő együttes hatása. A három együtt pontosan a teljes változást adja.</p>
-          <canvas id="cvWfFactor" role="img" aria-label="Vízszintes sávdiagram: a bevételváltozás volum-, kosár- és kereszt-hatásra bontva"></canvas>
+          <div class="fig-cap">Fizetésszám és kosárérték hatása</div>
+          <p class="fig-ex">A változás három részből áll: a fizetésszám változása, a kosárérték változása és a kettő együttes hatása. Együtt pontosan a teljes változást adják.</p>
+          <canvas id="cvWfFactor" role="img" aria-label="Vízszintes sávdiagram: a bevételváltozás fizetésszám-, kosárérték- és együttes hatásra bontva"></canvas>
           <p class="muted" id="wfFactorNote"></p>
         </div>
       </div>
       <div class="fig-src" id="wfSrc"></div>
+      <details class="more-blk" id="wfMore"><summary>Több – további változások</summary><div id="wfMoreRows"></div></details>
     </div>
   </section>
-  <section class="card blk" data-blk="shift">
+  <section class="card blk" data-blk="shift" data-collapsed>
     <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Beosztás és forgalom</span><span class="bs" id="bsShift"></span></button></h2>
     <div class="bb" id="bbShift">
       <p class="expl">Több ember egy műszakban <b>növeli az óránkénti forgalmat</b>, de <b>csökkenti az egy főre jutó termelékenységet</b> – a döntés a kettő közti egyensúly: csúcsidőben a gyorsaság és a vendégélmény, csendesebb időben a munkaerőköltség felé billen a mérleg. Ez <b>megfigyelés, nem oksági bizonyíték</b>: a beosztás és a forgalom is a naptár, az ünnepnapok és az időjárás szerint alakul.</p>
-      <details class="ht-tbl" id="shHelp" open>
+      <details class="how" id="shHelp">
         <summary>Hogyan olvasd? – egyszerű példa</summary>
         <p class="fig-ex" style="margin:8px 0 6px">Tegyük fel, hogy az <b>esti műszak</b> 6 órás (18–23 h). Az egyik este <b>3 fő</b> dolgozott és <b>210 000 Ft</b> folyt be:</p>
         <p class="fig-ex" style="margin:0 0 6px">
@@ -765,31 +772,32 @@ canvas{width:100%;display:block}
       </details>
       <div class="g2">
         <div class="fig">
-          <div class="fig-cap"><b>S1</b> Egy főre jutó bevétel műszakonként</div>
+          <div class="fig-cap">Egy főre jutó bevétel műszakonként</div>
           <p class="fig-ex">Egy fő egy órája ennyi bevételt hozott. A szaggatott vonal a három műszak átlaga; a zárójelben a jellemző létszám áll.</p>
           <canvas id="cvShiftRate" role="img" aria-label="Sávdiagram: az egy főre jutó óránkénti bevétel reggeli, napközbeni és esti műszakban"></canvas>
         </div>
         <div class="fig">
-          <div class="fig-cap"><b>S2</b> Létszám és óránkénti forgalom</div>
+          <div class="fig-cap">Létszám és óránkénti forgalom</div>
           <p class="fig-ex">Egy pötty = egy nap egy műszakja: vízszintesen a létszám, függőlegesen az óránkénti bevétel. A nagy jel a csoport átlaga, a szaggatott vonal az illesztett trend. A részletes példa a fenti „Hogyan olvasd?” blokkban.</p>
           <canvas id="cvShiftScatter" role="img" aria-label="Szórásdiagram: a napi létszám és az óránkénti bevétel összefüggése műszakonként"></canvas>
         </div>
       </div>
       <div class="fig-src" id="shiftSrc"></div>
+      <details class="more-blk" id="shiftMore"><summary>Több – további létszámcsoportok</summary><div id="shiftMoreRows"></div></details>
     </div>
   </section>
-  <section class="card blk" data-blk="matrix">
-    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Menümátrix – népszerűség és egységár</span><span class="bs" id="bsMatrix"></span></button></h2>
+  <section class="card blk" data-blk="matrix" data-collapsed>
+    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Termékek: népszerűség és ár</span><span class="bs" id="bsMatrix"></span></button></h2>
     <div class="bb" id="bbMatrix">
-      <p class="expl">Egy pötty = egy termék a választékban. Vízszintesen az <b>eladott darabszám</b> (népszerűség), függőlegesen az <b>átlagos egységár</b> (vagy az <b>összbevétel</b>); egységár nézetben a pötty mérete a bevételt jelzi. A tengelyek <b>nem lineárisak</b> (a medián van pontosan középen), így a szaggatott mediánvonalak egyenletesen négy negyedre osztják a kínálatot: <b>Sztárok</b> (sokan veszik, drágább/magas bevételű), <b>Húzótermékek</b> (tömegcikkek alacsonyabb áron), <b>Prémium</b> (ritkább, de magas áras) és <b>Átgondolandó</b> (ritkán fogy és keveset hoz).</p>
+      <p class="expl">Egy pötty = egy termék a választékban. Vízszintesen az <b>eladott darabszám</b> (népszerűség), függőlegesen az <b>átlagos egységár</b> (vagy az <b>összbevétel</b>); egységár nézetben a pötty mérete a bevételt jelzi. A tengelyek <b>nem lineárisak</b> (a középérték, azaz medián van pontosan középen), így a szaggatott középvonalak egyenletesen négy negyedre osztják a kínálatot: <b>Sztárok</b> (sokan veszik, drágább/magas bevételű), <b>Húzótermékek</b> (tömegcikkek alacsonyabb áron), <b>Prémium</b> (ritkább, de magas áras) és <b>Átgondolandó</b> (ritkán fogy és keveset hoz).</p>
       <div class="f-ctl">
         <span class="muted">Függőleges tengely:</span>
-        <span role="group" aria-label="Menümátrix függőleges tengely" style="display:flex;gap:4px">
+        <span role="group" aria-label="Termékek népszerűség és ár – függőleges tengely" style="display:flex;gap:4px">
           <button type="button" data-mxmode="price" class="on" aria-pressed="true">Átlagos egységár (Ft/db)</button>
           <button type="button" data-mxmode="rev" aria-pressed="false">Összbevétel (Ft)</button>
         </span>
         <span class="muted">Skála:</span>
-        <span role="group" aria-label="Menümátrix skála" style="display:flex;gap:4px">
+        <span role="group" aria-label="Termékek népszerűség és ár – skála" style="display:flex;gap:4px">
           <button type="button" data-mxscale="nonlinear" class="on" aria-pressed="true">Nem lineáris</button>
           <button type="button" data-mxscale="linear" aria-pressed="false">Lineáris</button>
         </span>
@@ -803,19 +811,19 @@ canvas{width:100%;display:block}
       <div class="fig-src" id="matrixSrc"></div>
     </div>
   </section>
-  <section class="card blk" data-blk="wxmix">
+  <section class="card blk" data-blk="wxmix" data-collapsed>
     <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Időjárás és termékmix – hőmérséklet és csapadék hatása</span><span class="bs" id="bsWxMix"></span></button></h2>
     <div class="bb" id="bbWxMix">
       <p class="expl">A fenti időjárás-ábra csak a teljes bevételt nézi; itt azt látod, <b>hogyan változik a fogyasztás összetétele</b> a hőmérséklet és az eső hatására. Balra a főcsoportok aránya hűvös, kellemes és meleg napokon; jobbra az látszik, melyik kategória fogy <b>jobban vagy rosszabbul esős napokon</b> (≥ 1 mm csapadék) a száraz napok átlagához képest.</p>
       <div class="g2">
         <div class="fig">
-          <div class="fig-cap"><b>I1</b> Főcsoportok aránya hőmérséklet szerint</div>
+          <div class="fig-cap">Főcsoportok aránya hőmérséklet szerint</div>
           <p class="fig-ex">100%-os megoszlás a napi átlaghőmérséklet (9–23 h) sávjai szerint. Látszik, merre tolódik a kínálat meleg vagy hűvös időben.</p>
           <canvas id="cvWxTempMix" role="img" aria-label="100%-os halmozott sávdiagram: a főcsoportok bevételi aránya hőmérsékleti sávok szerint"></canvas>
           <div class="legend" id="wxmLeg"></div>
         </div>
         <div class="fig">
-          <div class="fig-cap"><b>I2</b> Esős vs. száraz napok eltérése</div>
+          <div class="fig-cap">Esős vs. száraz napok eltérése</div>
           <div class="f-ctl">
             <span class="muted">Bontás:</span>
             <span role="group" aria-label="Esőhatás bontása" style="display:flex;gap:4px">
@@ -830,10 +838,80 @@ canvas{width:100%;display:block}
       <div class="fig-src" id="wxMixSrc"></div>
     </div>
   </section>
+  </details>
+</section>
+<section id="tab-stock" hidden>
+  <div id="stAlert"></div>
+  <section class="card blk" data-blk="stkpis">
+    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Készlet-összesítés</span><span class="bs" id="bsStKpis"></span></button></h2>
+    <div class="bb" id="bbStKpis"><div id="stKpis" class="grid"></div></div>
+  </section>
+  <div class="bar">
+    <input id="stSearch" type="search" placeholder="Keresés névre">
+    <select id="stStatus"><option value="">Minden állapot</option><option>RENDELNI KELL</option><option>ELFOGYOTT</option><option>RENDELVE</option><option>OK</option></select>
+    <select id="stCat"><option value="">Minden kategória</option></select>
+    <select id="stSort"><option value="urg">Sürgősség szerint</option><option value="name">Név szerint</option><option value="pct">Szint szerint</option><option value="days">Hátralévő napok szerint</option></select>
+    <label class="crit-tog"><input type="checkbox" id="stCritical"> Csak kritikus</label>
+  </div>
+  <details class="more-blk" id="stWhatBox">
+    <summary>Készletküszöb beállítása</summary>
+    <label class="muted">Globális küszöb: <input type="range" id="stWhat" min="0" max="50" step="1"> <b id="stWhatV"></b></label>
+    <div id="stWhatNote" class="muted" style="margin-top:6px"></div>
+  </details>
+  <section class="card blk" data-blk="sttable" data-collapsed>
+    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Készlet tételek</span><span class="bs" id="bsStTable"></span></button></h2>
+    <div class="bb" id="bbStTable"><div id="stTable" class="st-list"></div></div>
+  </section>
+  <section class="card blk" data-blk="stchart" data-collapsed>
+    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt" id="stDetT">Készletszint alakulása</span><span class="bs" id="bsStock"></span></button></h2>
+    <div class="bb" id="bbStChart"><p class="expl">A kiválasztott tétel <b>készletszintje az időben</b>. Esés = fogyás, felugrás = beérkezett szállítás (zöld pont). Ha a vonal a minimum alá megy, rendelni kell.</p><div class="hscroll-cv"><canvas id="cvStock"></canvas></div><div class="muted">A dátumválasztó a Forgalom fülön ezt a grafikont is szűri. Zöld pont: szállítás.</div></div>
+  </section>
+</section>
+<section id="tab-staff" hidden>
+  <p class="summary-line">Külön nézet: a felszolgálói adatok a főoldalon és az alapnézetben nem láthatók. A Forgalom fülre az alsó menüvel vagy a fejléc gombjaival jutsz vissza.</p>
+  <section class="card blk" data-blk="waiters" data-collapsed>
+    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Pincér-összevetés</span><span class="bs" id="bsWaiters"></span></button></h2>
+    <div class="bb" id="bbWaiters">
+      <p class="expl">Felszolgálónként a <b>kiválasztott időszak</b> bevétele, fizetéseinek száma, átlagos kosárértéke és egy fizetésre jutó tételszáma. A táblázat bevétel szerint csökkenő sorrendben rendezett.</p>
+      <div class="wrap"><table id="waiters"></table></div>
+    </div>
+  </section>
+  <section class="card blk" data-blk="swarm" data-collapsed>
+    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Napi kosárérték és alkoholarány</span><span class="bs" id="bsSwarm"></span></button></h2>
+    <div class="bb" id="bbSwarm">
+      <div class="f-ctl">
+        <label class="muted">Csoportosítás
+          <select id="f3Group"><option value="pincer">Felszolgáló szerint</option><option value="szerep">Szerep szerint</option><option value="egyutt">Együtt</option></select>
+        </label>
+        <span role="group" aria-label="Színezés" style="display:flex;gap:4px">
+          <button type="button" data-f3color="szerep" class="on" aria-pressed="true">Szín: szerep</button>
+          <button type="button" data-f3color="idopont" aria-pressed="false">Szín: fizetési idő</button>
+        </span>
+        <span class="muted" id="swarmHint">pötty = egy nap · méret = fizetések száma</span>
+      </div>
+      <div class="g2">
+        <div class="fig">
+          <div class="fig-cap">Napi kosárérték felszolgálónként</div>
+          <p class="fig-ex">Egy pötty = egy nap (hosszú időszaknál egy hét). Jobbra = <b>nagyobb átlagos számla</b> fizetésenként.</p>
+          <div class="sw-stage" id="stageF3"><canvas id="cvF3" role="img" aria-label="Napi kosárérték felszolgálónként"></canvas><div class="tip" id="tipF3"></div></div>
+          <div class="legend" id="lgF3"></div>
+          <div class="fig-src" id="f3Err"></div>
+        </div>
+        <div class="fig">
+          <div class="fig-cap">Alkoholarány napok szerint</div>
+          <p class="fig-ex">Egy pötty = egy nap. Jobbra = <b>a bevétel nagyobb része alkoholból jött</b> (0–100%).</p>
+          <div class="sw-stage" id="stageF4"><canvas id="cvF4" role="img" aria-label="Az alkoholarány a hét napjai szerint"></canvas><div class="tip" id="tipF4"></div></div>
+          <div class="legend" id="lgF4"></div>
+          <div class="fig-src" id="f4Err"></div>
+        </div>
+      </div>
+      <div class="fig-src" id="swarmSrc"></div>
+    </div>
+  </section>
   <section class="card blk" data-blk="upsell">
-    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Pincér értékesítési profil – up-sell mátrix</span><span class="bs" id="bsUpsell"></span></button></h2>
+    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Felszolgálói teljesítmény</span><span class="bs" id="bsUpsell"></span></button></h2>
     <div class="bb" id="bbUpsell">
-      <p class="expl">Egy pötty = egy felszolgáló (mérete a lezárt fizetések száma, színe a szerepkör). Megmutatja, <b>miből adódik az átlagos számlaérték</b>: vízszintesen az <b>egy fizetésre jutó tételszám</b> (ajánlás, plusz körök), függőlegesen az <b>átlagos tételár</b> (drágább termékek). A szaggatott vonalak a csapatátlagot jelzik.</p>
+      <p class="expl">Egy pötty = egy felszolgáló (mérete a lezárt fizetések száma, színe a szerepkör). Vízszintesen az <b>egy fizetésre jutó tételszám</b>, függőlegesen az <b>átlagos tételár</b>. A szaggatott vonalak a csapatátlagot jelzik.</p>
       <div class="f-ctl">
         <span class="muted">Nap:</span>
         <span role="group" aria-label="Nap típusa" style="display:flex;gap:4px">
@@ -850,34 +928,11 @@ canvas{width:100%;display:block}
           </select>
         </label>
       </div>
-      <canvas id="cvUpsell" role="img" aria-label="Szórásdiagram: a pincérek átlagos tételszáma fizetésenként és az átlagos tételár"></canvas>
+      <div class="hscroll-cv"><canvas id="cvUpsell" role="img" aria-label="Felszolgálói teljesítmény: tételszám és átlagos tételár fizetésenként"></canvas></div>
       <div class="legend" id="upLeg"></div>
       <div id="upInfo" class="muted" style="margin-top:6px"></div>
       <div class="fig-src" id="upsellSrc"></div>
     </div>
-  </section>
-</section>
-<section id="tab-stock" hidden>
-  <div id="stAlert"></div>
-  <section class="card blk" data-blk="stkpis">
-    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Készlet-összesítés</span><span class="bs" id="bsStKpis"></span></button></h2>
-    <div class="bb" id="bbStKpis"><div id="stKpis" class="grid"></div></div>
-  </section>
-  <div class="bar">
-    <input id="stSearch" type="search" placeholder="Keresés névre">
-    <select id="stStatus"><option value="">Minden állapot</option><option>RENDELNI KELL</option><option>ELFOGYOTT</option><option>RENDELVE</option><option>OK</option></select>
-    <select id="stCat"><option value="">Minden kategória</option></select>
-    <select id="stSort"><option value="urg">Sürgősség szerint</option><option value="name">Név szerint</option><option value="pct">Szint szerint</option><option value="days">Hátralévő napok szerint</option></select>
-    <label class="muted">Mi lenne, ha: <input type="range" id="stWhat" min="0" max="50" step="1"> <b id="stWhatV"></b></label>
-  </div>
-  <div id="stWhatNote" class="muted" style="margin:-4px 0 10px"></div>
-  <section class="card blk" data-blk="sttable">
-    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Készlet tételek</span><span class="bs" id="bsStTable"></span></button></h2>
-    <div class="bb" id="bbStTable"><div class="wrap"><table id="stTable"></table></div></div>
-  </section>
-  <section class="card blk" data-blk="stchart">
-    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt" id="stDetT">Készletszint alakulása</span><span class="bs" id="bsStock"></span></button></h2>
-    <div class="bb" id="bbStChart"><p class="expl">A kiválasztott tétel <b>készletszintje az időben</b>. Esés = fogyás, felugrás = beérkezett szállítás (zöld pont). Ha a vonal a minimum alá megy, rendelni kell.</p><canvas id="cvStock"></canvas><div class="muted">A dátumválasztó a Forgalom fülön ezt a grafikont is szűri. Zöld pont: szállítás.</div></div>
   </section>
 </section>
 </main>
@@ -1241,6 +1296,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const css=k=>((getComputedStyle(document.documentElement).getPropertyValue(k))||'').trim()||'#888';
 const short=v=>v>=1e6?dec(v/1e6,v>=1e7?0:1)+' M':v>=1e3?fmt(v/1e3)+' e':String(Math.round(v));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* ---- felszolgálói név: csak a külön Felszolgálói fülön jelenik meg ---- */
+const personName=id=>((S.staff[id]||{}).name||('#'+id));
 // ---- dátumok: napsorszám = napok 1970-01-01 óta; hétfő = 0
 const di=s=>Math.floor(Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))/864e5);
 const ds=i=>new Date(i*864e5).toISOString().slice(0,10);
@@ -1248,7 +1305,7 @@ const wd=i=>(i+3)%7;
 const WD=['Hétfő','Kedd','Szerda','Csütörtök','Péntek','Szombat','Vasárnap'];
 const S={man:null,sha:{},mrows:{},sales:[],pay:[],wx:[],sh:[],stock:null,prod:{},staff:{},first:0,last:0,partial:-1};
 const R={from:0,to:0,gran:'auto',q:'30'};
-const ST={status:'',cat:'',q:'',sort:'urg',sel:null,what:null};
+const ST={status:'',cat:'',q:'',sort:'urg',sel:null,what:null,critical:false};
 let tab='sales';
 
 /* ---- érték-alapú animáció ------------------------------------------------
@@ -1287,7 +1344,38 @@ function fadeStatic(on){['bbHeat','bbDist','bbSwarm'].forEach(id=>{const el=$(id
   if(el&&el.classList)el.classList[on?'add':'remove']('swap-fade')})}
 
 // ---- adatbetöltés
-async function getJson(u){const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
+const cacheKey=u=>'csiga_c1:'+u.split('?')[0];
+const readCache=u=>{try{const v=store.get(cacheKey(u));return v?JSON.parse(v):null}catch(e){return null}};
+function writeCache(u,j){try{store.set(cacheKey(u),JSON.stringify(j))}catch(e){try{store.set(cacheKey(u),'')}catch(e2){}}}
+async function getJson(u){
+  try{
+    const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error(u+' '+r.status);
+    const j=await r.json();writeCache(u,j);return j;
+  }catch(e){const c=readCache(u);if(c)return c;throw e}
+}
+/* A főoldal gyors első festése: a legfrissebb hónap + manifest + készlet a gyorsítótárból. */
+function loadCached(){
+  const man=readCache('data/manifest.json');if(!man||!man.months||!man.months.length)return false;
+  S.man=man;S.bk={};S.first=di(man.first_date);S.last=di(man.last_payment_ts.slice(0,10));
+  S.partial=man.last_payment_ts.slice(0,10)===man.generated_at.slice(0,10)?S.last:-1;
+  S.prod={};man.products.forEach(p=>S.prod[p.id]=p);S.staff={};man.staff.forEach(s=>S.staff[s.id]=s);
+  const m=man.months[man.months.length-1],j=readCache('data/'+m.file);
+  if(j){const base=di(m.month+'-01')-1;
+    S.mrows[m.month]={sales:j.sales.map(r=>[base+r[0],r[1],r[2],r[3],r[4],r[5]]),
+      pay:j.pay.map(r=>[base+r[0],r[1],r[2],r[3],r[4],r[5],r[6]]),
+      wx:j.weather.map(r=>[base+r[0],r[1],r[2],r[3],r[4],r[5]]),
+      sh:(j.shifts||[]).map(r=>[base+r[0],r[1],r[2]]),
+      bills:j.bills?{base:base,bin:j.bills.bin,n:j.bills.n,rows:j.bills.rows}:null,basket:j.basket||null};
+    S.sha[m.month]=m.sha256;
+    const x=S.mrows[m.month];S.sales=x.sales;S.pay=x.pay;S.wx=x.wx;S.sh=x.sh;
+    if(x.basket){const bk=x.basket,b=base;for(let i=0;i<bk.pay.length;i+=2)S.bk[b+bk.pay[i]]={n:bk.pay[i+1],sz:[],pr:[],pa:[]};
+      for(let i=0;i<bk.sz.length;i+=3){const o=S.bk[b+bk.sz[i]];if(o)o.sz.push([bk.sz[i+1],bk.sz[i+2]])}
+      for(let i=0;i<bk.pr.length;i+=3){const o=S.bk[b+bk.pr[i]];if(o)o.pr.push([bk.pr[i+1],bk.pr[i+2]])}
+      for(let i=0;i<bk.pa.length;i+=4){const o=S.bk[b+bk.pa[i]];if(o)o.pa.push([bk.pa[i+1],bk.pa[i+2],bk.pa[i+3]])}}}
+  S.stock=readCache('data/stock.json')||null;
+  return true;
+}
 async function load(){
   const man=await getJson('data/manifest.json'); S.man=man; S.bk={};
   for(const m of man.months){
@@ -1322,8 +1410,9 @@ const rng=(a,x,y)=>a.slice(lb(a,x),lb(a,y+1));
 
 // ---- canvas segédek
 function prep(cv,h){const d=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth||600;cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return{c,w,h}}
-const FONT='11px "Inter", system-ui, sans-serif';
-const FONT_T='600 15px "Inter", system-ui, sans-serif';
+const MOBILE=()=>!!(typeof matchMedia==='function'&&matchMedia('(max-width:760px)').matches);
+const FONT=(MOBILE()?'14px':'12px')+' "Inter", system-ui, sans-serif';
+const FONT_T=(MOBILE()?'600 16px':'600 15px')+' "Inter", system-ui, sans-serif';
 function hook(cv){if(cv._h)return;cv._h=1;const tip=$('tip');
   const show=e=>{const r=cv.getBoundingClientRect(),h=cv._hit&&cv._hit(e.clientX-r.left,e.clientY-r.top);
     if(!h){tip.style.display='none';return}tip.innerHTML=h;tip.style.display='block';
@@ -1339,15 +1428,46 @@ function mmTicks(c,x,y0,y1,step,color){c.strokeStyle=color;c.lineWidth=1;c.begin
 
 // ---- aggregátumok
 const agg=(a,b)=>{const r={rev:0,pay:0,items:0};for(const p of rng(S.pay,a,b)){r.rev+=p[4];r.pay+=p[3];r.items+=p[5]}return r};
+/* a kiválasztott időszakhoz igazodó feliratok: a főoldali kártyák nem csak a mai napot mutatják */
+function rangeLabel(){
+  const n=R.to-R.from+1;
+  if(R.q==='today')return{t:'Mai bevétel',d:'a mai nap',p:'Ma',one:true};
+  if(n===1)return{t:'Napi bevétel',d:ds(R.from),p:'Ezen a napon',one:true};
+  if(R.q==='7')return{t:'Heti bevétel',d:'az elmúlt 7 nap',p:'Az elmúlt 7 napban',than:'az előző 7 napban'};
+  if(R.q==='30')return{t:'Havi bevétel',d:'az elmúlt 30 nap',p:'Az elmúlt 30 napban',than:'az előző 30 napban'};
+  if(R.q==='90')return{t:'90 napi bevétel',d:'az elmúlt 90 nap',p:'Az elmúlt 90 napban',than:'az előző 90 napban'};
+  if(R.q==='365')return{t:'12 havi bevétel',d:'az elmúlt 12 hónap',p:'Az elmúlt 12 hónapban',than:'az előző 12 hónapban'};
+  return{t:'Időszaki bevétel',d:ds(R.from)+' – '+ds(R.to),p:'A kiválasztott időszakban',than:'az előző '+n+' napban'};
+}
 function kpis(){
-  const a=agg(R.from,R.to),n=R.to-R.from+1,p=agg(R.from-n,R.from-1),has=R.from-n>=S.first;
-  const cards=[['Bevétel',a.rev,ft,p.rev],['Fizetések',a.pay,fmt,p.pay],['Átlagos kosárérték',a.pay?a.rev/a.pay:0,ft,p.pay?p.rev/p.pay:0],['Eladott tétel',a.items,fmt,p.items]];
-  const codes=['G-01','G-02','G-03','G-04'],cols=['--a1','--a5','--a2','--a4'],mx=Math.max(1,...cards.map(c=>Math.abs(c[1])));
-  $('kpis').innerHTML=cards.map(([l,v,f,pv],i)=>{let d='<span class="d muted">–</span>';
-    if(has&&pv>0){const x=(v/pv-1)*100;d='<span class="d '+(x>=0?'up':'dn')+'">'+(x>=0?'▲ ':'▼ ')+dec(Math.abs(x),1)+'% az előző '+n+' naphoz</span>'}
-    const av=animV('kpi:'+i,v,0),w=Math.max(6,Math.min(100,Math.abs(av)/mx*100));
-    return'<div class="kpi"><span class="plate">'+codes[i]+'</span><div class="l">'+l+'</div><div class="v">'+f(av)+'</div>'+d+'<div class="kbar"><i style="--w:'+dec(w,0)+'%;--kc:var('+cols[i]+')"></i></div></div>'}).join('');
-  $('bsKpis').textContent=ft(a.rev)+' · '+fmt(a.pay)+' fizetés · '+n+' nap'}
+  const L=rangeLabel(),n=R.to-R.from+1;
+  const a=agg(R.from,R.to);
+  let p={rev:0},when=null;
+  if(L.one){
+    const day=R.to,cd=day-7>=S.first?day-7:(day-1>=S.first?day-1:-1);
+    if(cd>=0){p=agg(cd,cd);
+      when=R.q==='today'?(cd===day-7?'múlt '+WD[wd(cd)].toLowerCase():'tegnap'):(cd===day-7?'egy héttel korábban':'az előző napon')}
+  }else{
+    const pe=R.from-1,ps=Math.max(S.first,pe-n+1);
+    if(pe>=S.first)p=agg(ps,pe);
+    if(p.rev>0)when=L.than;
+  }
+  const x=p.rev>0?(a.rev/p.rev-1)*100:null;
+  const bestMap={};for(const s of rng(S.sales,R.from,R.to))bestMap[s[2]]=(bestMap[s[2]]||0)+s[5];
+  let bestId=null,bestRev=0;for(const k in bestMap)if(bestMap[k]>bestRev){bestRev=bestMap[k];bestId=+k}
+  const need=S.stock?S.stock.items.filter(it=>eff(it).st==='RENDELNI KELL').length:0;
+  const sum=$('daySummary');
+  if(sum){sum.hidden=(x==null);sum.textContent=x==null?(L.p+' nincs elég adat az összehasonlításhoz.'):
+    L.p+' '+dec(Math.abs(x),1)+'%-kal '+(x>=0?'több':'kevesebb')+' a bevétel, mint '+when+'.'}
+  const cards=[
+    {l:L.t,v:ft(animV('kpi:0',a.rev,0)),d:L.d,cls:''},
+    {l:'Összevetés',v:x==null?'–':(x>=0?'▲ ':'▼ ')+dec(Math.abs(x),1)+'%',d:x==null?'nincs összehasonlítás':when+' · '+ft(p.rev),cls:x==null?'':(x>=0?'up':'dn')},
+    {l:'Legjobb termék',v:bestId==null?'–':prodName(bestId),d:bestId==null?'nincs adat':ft(bestRev),cls:''},
+    {l:'Készlet-riasztások',v:String(need),d:'RENDELNI KELL állapotú tétel',cls:'dn'}
+  ];
+  $('kpis').innerHTML=cards.map(c=>'<div class="kpi"><div class="l">'+c.l+'</div><div class="v">'+c.v+'</div><span class="d '+c.cls+'">'+c.d+'</span></div>').join('');
+  $('bsKpis').textContent=ft(a.rev)+' · '+fmt(a.pay)+' fizetés'}
+
 function granOf(){if(R.gran!=='auto')return R.gran;const n=R.to-R.from+1;return n<=2?'hour':n<=62?'day':n<=240?'week':'month'}
 function series(){
   const g=granOf(),B=[],idx={},mk=(key,label)=>{idx[key]=B.length;B.push({key,label,v:0,n:0})};
@@ -1360,7 +1480,7 @@ function series(){
   for(const p of rng(S.pay,R.from,R.to)){const b=B[idx[key(p)]];if(b){b.v+=p[4];b.n+=p[3]}}
   $('tSeries').textContent='Bevétel – '+({hour:'óránként',day:'naponta',week:'hetente (hétfőtől)',month:'havonta'})[g];
   const cv=$('cvSeries');hook(cv);const{c,w,h}=prep(cv,w0(cv)<640?280:340);
-  const L=52,T=16,Bt=38,pw=w-L-10,ph=h-T-Bt,max=niceMax(Math.max(1,...B.map(b=>b.v)));
+  const L=52,T=28,Bt=38,pw=w-L-10,ph=h-T-Bt,max=niceMax(Math.max(1,...B.map(b=>b.v)));
   const isPart=b=>{if(S.partial<0)return false;const k=b.key;if(g==='day')return k===S.partial;if(g==='hour')return Math.floor(k/24)===S.partial;
     if(g==='week')return k<=S.partial&&S.partial<k+7;const m=+ds(S.partial).slice(0,4)*12+ +ds(S.partial).slice(5,7);return k===m};
   c.font=FONT;c.textBaseline='middle';
@@ -1371,10 +1491,11 @@ function series(){
   c.strokeStyle=css('--line-strong');c.lineWidth=2;c.beginPath();c.moveTo(L,T+ph);c.lineTo(w-10,T+ph);c.stroke();
   const bw=pw/B.length,a1=css('--a1'),a2=css('--a2'),ink=css('--ink');
   let topI=0;B.forEach((b,i)=>{if(b.v>B[topI].v)topI=i});
-  B.forEach((b,i)=>{const bh=ph*animV('series:'+b.key,b.v,0)/max,x=L+i*bw+bw*.12,bwd=Math.max(1,bw*.76),y=T+ph-bh;
+  B.forEach((b,i)=>{const v=animV('series:'+b.key,b.v,0),bh=ph*v/max,x=L+i*bw+bw*.12,bwd=Math.max(1,bw*.76),y=T+ph-bh;
     c.fillStyle=i===topI?a2:a1;c.fillRect(x,y,bwd,bh);
     if(isPart(b)){c.globalAlpha=.35;c.fillStyle=css('--panel');c.fillRect(x,y,bwd,bh);c.globalAlpha=1;hatch(c,x,y,bwd,bh,a1)}
-    c.fillStyle=ink;c.fillRect(x,y,bwd,3)});
+    c.fillStyle=ink;c.fillRect(x,y,bwd,3);
+    if(bwd>=30&&v>0){c.fillStyle=ink;c.textAlign='center';c.fillText(short(v),x+bwd/2,Math.max(T+9,y-8))}});
   const step=Math.max(1,Math.ceil(B.length/Math.max(2,Math.floor(pw/62))));c.fillStyle=css('--mute');c.textAlign='center';
   B.forEach((b,i)=>{if(i%step===0)c.fillText(b.label,L+i*bw+bw/2,h-Bt+16)});
   cv._hit=(x,y)=>{if(x<L||x>w-8||y<T||y>T+ph+Bt)return null;const b=B[Math.floor((x-L)/bw)];return b?'<b>'+esc(b.label)+'</b><br>'+ft(b.v)+'<br>'+fmt(b.n)+' fizetés':null}; // tooltip a végértéket mutatja
@@ -1391,7 +1512,7 @@ function hbars(cv,rows,color,fmtv){hook(cv);const rh=28,{c,w,h}=prep(cv,Math.max
     const vv=animV('hbar:'+cv.id+':'+r.l,r.v,0),bw=Math.max(3,barMax*vv/max),x=lw+2;
     c.fillStyle=color;c.fillRect(x,ry+2,bw,rhh-4);
     c.fillStyle=ink;c.fillRect(x+bw-2,ry+2,2,rhh-4);
-    c.fillStyle=css('--ink');c.fillText(fmtv(vv),x+bw+7,y+rh/2)});
+    const lab=fmtv(vv);c.fillStyle=css('--ink');c.fillText(lab,Math.min(x+bw+7,w-c.measureText(lab).width-2),y+rh/2)});
   cv._hit=(x,y)=>{const r=rows[Math.floor((y-5)/rh)];return r&&x>=0?'<b>'+esc(r.l)+'</b><br>'+r.tip:null}}
 function products(){
   const m={};for(const s of rng(S.sales,R.from,R.to)){const o=m[s[2]]||(m[s[2]]={q:0,r:0});o.q+=s[4];o.r+=s[5]}
@@ -1482,6 +1603,12 @@ function htCenter(){
   const px=sc.scrollWidth*((HTpeakI+.5)/24);
   sc.scrollLeft=Math.max(0,Math.min(px-sc.clientWidth/2,sc.scrollWidth-sc.clientWidth));
 }
+function htDefaultView(){return MOBILE()?'2d':'3d'}
+function htView(){
+  /* egyszeri átállás: a régi (csak 2D/cellás) felület mentett értéke ne nyomja el az új desktop 3D alapnézetet */
+  if(store.get('csiga_htview_3d')!=='1'){store.set('csiga_htview_3d','1');store.set(HTK.view,htDefaultView())}
+  const v=store.get(HTK.view);return v==='2d'||v==='3d'||v==='cells'?v:htDefaultView();
+}
 function htSetView(v){
   const box=$('htBox');if(box)box.dataset.view=v;
   if(HT)HT.setView(v);
@@ -1490,12 +1617,10 @@ function htSetView(v){
 }
 function htApply(){
   if(!HT)return;
-  const view=store.get(HTK.view)||'3d',hv=+store.get(HTK.h)||1;
-  HT.setPalette(htPalette());htSetView(view);HT.setHeight(hv);HT.setIso(store.get(HTK.iso)!=='0');HT.setLabels(store.get(HTK.lbl)!=='0');
+  const view=htView();
+  HT.setPalette(htPalette());htSetView(view);HT.setHeight(1);HT.setIso(false);HT.setLabels(store.get(HTK.lbl)!=='0');
   document.querySelectorAll('#bbHeat [data-htview]').forEach(b=>{const on=b.dataset.htview===view;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
-  $('htH').value=hv;$('htHV').textContent=dec(hv,1)+'×';$('htLbl').checked=store.get(HTK.lbl)!=='0';$('htIso').checked=store.get(HTK.iso)!=='0';
-  const p=store.get(HTK.pal)||'porkolo';$('htPal').value=p;$('htCustom').hidden=p!=='custom';
-  [1,2,3].forEach(k=>{const v=store.get(HTK['c'+k]);if(v)$('htC'+k).value=v});
+  if($('htLbl'))$('htLbl').checked=store.get(HTK.lbl)!=='0';
 }
 function terrain(){
   const m=heatMatrix(),inf=htInfo(m);HTmax=Math.max(1,inf.v);
@@ -1508,10 +1633,10 @@ function terrain(){
   if(key===HTkey&&(HT||HTdead))return;HTkey=key;
   const box=$('htBox'),old=box.querySelector?box.querySelector('canvas'):null;
   if(old){try{const g=old.getContext('webgl'),x=g&&g.getExtension('WEBGL_lose_context');x&&x.loseContext()}catch(e){}}
-  HTpeakI=inf.i;box.dataset.view=store.get(HTK.view)||'3d';
+  HTpeakI=inf.i;box.dataset.view=htView();
   box.innerHTML='';
   const stage=document.createElement('div');stage.className='ht-stage';
-  stage.innerHTML='<canvas role="img" aria-label="Domborzati hőtérkép: átlagos bevétel a hét napja és órája szerint"></canvas><div class="tip"></div>';
+  stage.innerHTML='<canvas role="img" aria-label="Forgalmi csúcsidők: átlagos bevétel a hét napja és órája szerint"></canvas><div class="tip"></div>';
   const scroll=document.createElement('div');scroll.className='ht-scroll';scroll.appendChild(stage);
   const hint=document.createElement('div');hint.className='ht-swipe';hint.textContent='Húzd oldalra a teljes héthez →';
   box.appendChild(scroll);box.appendChild(hint);
@@ -1525,13 +1650,7 @@ function bindHT(){
   document.querySelectorAll('#bbHeat [data-htview]').forEach(b=>b.onclick=()=>{const v=b.dataset.htview;store.set(HTK.view,v);
     document.querySelectorAll('#bbHeat [data-htview]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))});
     htSetView(v)});
-  $('htLbl').onchange=e=>{store.set(HTK.lbl,e.target.checked?'1':'0');if(HT)HT.setLabels(e.target.checked)};
-  $('htIso').onchange=e=>{store.set(HTK.iso,e.target.checked?'1':'0');if(HT)HT.setIso(e.target.checked)};
-  $('htH').oninput=e=>{const v=+e.target.value;store.set(HTK.h,String(v));$('htHV').textContent=dec(v,1)+'×';if(HT)HT.setHeight(v)};
-  $('htPal').onchange=e=>{store.set(HTK.pal,e.target.value);$('htCustom').hidden=e.target.value!=='custom';if(HT)HT.setPalette(htPalette())};
-  [1,2,3].forEach(k=>{$('htC'+k).oninput=()=>{store.set(HTK['c'+k],$('htC'+k).value);if(store.get(HTK.pal)==='custom'&&HT)HT.setPalette(htPalette())}});
-  $('htReset').onclick=()=>{store.set(HTK.view,'3d');if(HT)HT.reset();htSetView('3d');
-    document.querySelectorAll('#bbHeat [data-htview]').forEach(x=>{const on=x.dataset.htview==='3d';x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))})};
+  if($('htLbl'))$('htLbl').onchange=e=>{store.set(HTK.lbl,e.target.checked?'1':'0');if(HT)HT.setLabels(e.target.checked)};
 }
 function waiters(){
   const m={};for(const p of rng(S.pay,R.from,R.to)){const o=m[p[2]]||(m[p[2]]={rev:0,pay:0,items:0});o.rev+=p[4];o.pay+=p[3];o.items+=p[5]}
@@ -1651,13 +1770,13 @@ function violin(cv,D){
     if(narrow){c.textAlign='left';c.fillStyle=ink;c.font=FT;c.fillText(g.label,px0+3,top0+8);
       c.textAlign='right';c.fillStyle=dim;c.font=FONT;c.fillText(fmt(g.st.n)+' · '+ft(g.st.med),px1,top0+8)}
     else{c.textAlign='right';c.fillStyle=ink;c.font=FT;c.fillText(g.label,L-8,cy-7);
-      c.fillStyle=dim;c.font=FONT;c.fillText(fmt(g.st.n)+' '+D.countLabel+' · medián '+ft(g.st.med),L-8,cy+8)}
+      c.fillStyle=dim;c.font=FONT;c.fillText(fmt(g.st.n)+' '+D.countLabel+' · középérték '+ft(g.st.med),L-8,cy+8)}
   });
   cv._hit=(x,y)=>{const i=Math.floor((y-T0)/rowH);
     if(i<0||i>=G.length||x<px0||x>px1)return null;
     const g=G[i],v=D.x0+(x-px0)/((px1-px0)||1)*(D.x1-D.x0);
     const bi=Math.floor((v-D.x0)/D.bin),cnt=g.counts[bi]||0;
-    return'<b>'+esc(g.label)+'</b>'+fmt(g.st.n)+' '+D.countLabel+' · medián '+ft(g.st.med)+
+    return'<b>'+esc(g.label)+'</b>'+fmt(g.st.n)+' '+D.countLabel+' · középérték '+ft(g.st.med)+
       '<br>átlag '+ft(g.st.mean)+' · Q1–Q3 '+ft(g.st.q1)+' – '+ft(g.st.q3)+
       '<br>'+ft(v)+' körül: '+fmt(cnt)+' '+D.countLabel}}
 /* F1: számlaérték óránként – a havi export ritka hisztogramja ([nap,óra,bin,db]) */
@@ -1727,7 +1846,7 @@ function f3Data(){
   const vs=items.map(i=>i.value),stp=Math.max(100,axStep(Math.max(100,Math.max(...vs)-Math.min(...vs)),10));
   return{data:{valueLabel:'napi kosárérték (Ft)',unit:'',decimals:0,itemLabel:byWeek?'hét':'nap',
       sizeLabel:'fizetés',colorBy:F3COLOR,
-      fields:{pincer:ids.map(id=>(S.staff[id]&&S.staff[id].name)||('#'+id)),szerep:roles,idopont:F3_TIME},
+      fields:{pincer:ids.map(personName),szerep:roles,idopont:F3_TIME},
       items,step:{grid:stp,label:stp*2}},
     staff:ids.length,roles:roles.length,byWeek:byWeek}}
 /* F4: alkoholarány nap (pötty = nap, tengely 0–100%) */
@@ -1773,11 +1892,11 @@ function dist(){
     :{x0:0,x1:1,bin:1,groups:[],countLabel:'nap',axisLabel:'napi bevétel →'});
   let s2='';
   if(f2&&f2.groups.length){const st=f2.groups.map(g=>({l:g.label,s:vStats(g.counts,f2.bin,f2.x0)}))
-    .sort((a,b)=>b.s.med-a.s.med);s2='F2 csúcs: '+st[0].l+' '+ft(st[0].s.med)}
-  $('bsDist').textContent=(f1?'F1 '+fmt(f1.n)+' számla · medián '+ft(f1.med):'F1 nincs adat')+(s2?' · '+s2:'');
-  $('vmHint').textContent=VMODE==='rain'?'felhő + doboz (Tukey-bajusz) + pöttyök · F1 pöttyei a 500 Ft-os hisztogramból mintavételezettek (max 90/sor), F2 pöttyei a valódi napok':'csak felhő + Q1–Q3 sáv + medián';
+    .sort((a,b)=>b.s.med-a.s.med);s2='Legjobb nap: '+st[0].l+' '+ft(st[0].s.med)}
+  $('bsDist').textContent=(f1?fmt(f1.n)+' számla · középérték '+ft(f1.med):'nincs adat')+(s2?' · '+s2:'');
+  $('vmHint').textContent=VMODE==='rain'?'felhő + doboz + pöttyök · minden érték látható':'csak felhő · az eloszlás alakja';
   document.querySelectorAll('[data-vmode]').forEach(b=>{const on=b.dataset.vmode===VMODE;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
-  $('distSrc').textContent='F1: számlák óránként, 500 Ft-os binok (a részleges mai nap kimarad) · F2: '+(f2?f2.days:0)+
+  $('distSrc').textContent='Számlák óránként, 500 Ft-os sávok (a részleges mai nap kimarad) · napi bevétel: '+(f2?f2.days:0)+
     ' teljes nap (a részleges mai nap kimarad) · tengelyfelirat: e = ezer Ft, M = millió Ft · forrás: payments (havi export)'}
 function swarm(){
   if(SW3){SW3.destroy();SW3=null}
@@ -1785,7 +1904,7 @@ function swarm(){
   document.querySelectorAll('[data-f3color]').forEach(b=>{const on=b.dataset.f3color===F3COLOR;
     b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
   const hint=$('swarmHint');if(hint)hint.textContent='pötty = egy nap · méret = aznap értékű fizetés · szín = '+
-    (F3COLOR==='idopont'?'fizetési idő (első fizetés: 9–10:59 / 11–16:59 / egyéb)':'szerep (F3) / hétvége (F4)');
+    (F3COLOR==='idopont'?'fizetési idő (első fizetés: 9–10:59 / 11–16:59 / egyéb)':'szerep / hétvége');
   const f3=f3Data(),f4=f4Data(),th=swarmTheme();
   const pal=[css('--a1'),css('--a2'),css('--a4'),css('--a3'),css('--a5'),css('--mute')];
   const f3pal=F3COLOR==='idopont'?[css('--a1'),css('--a3'),css('--a4')]:pal;
@@ -1793,8 +1912,8 @@ function swarm(){
   else{legend($('lgF3'),[],[]);$('f3Err').textContent='Nincs adat a kiválasztott időszakban.'}
   if(f4)SW4=mountSwarm('cvF4','tipF4','lgF4','f4Err',f4.data,'nap',pal,th);
   else{legend($('lgF4'),[],[]);$('f4Err').textContent='Nincs adat a kiválasztott időszakban.'}
-  $('bsSwarm').textContent=(f3?f3.staff+' fő · '+(f3.byWeek?'heti':'napi')+' bontás':'F3 nincs adat')+
-    (f4?' · F4 átlag '+dec(f4.mean,1)+'% alkohol':'');
+  $('bsSwarm').textContent=(f3?f3.staff+' fő · '+(f3.byWeek?'heti':'napi')+' bontás':'nincs adat')+
+    (f4?' · átlag '+dec(f4.mean,1)+'% alkohol':'');
   $('swarmSrc').textContent='F3: '+(f3?(f3.byWeek?'pötty = hét (62 napnál hosszabb időszak)':'pötty = nap')+' · méret = fizetés · szín = '+
     (F3COLOR==='idopont'?'fizetési idő (az első fizetés szerint)':'szerep'):'nincs adat')+
     ' · F4: '+(f4?f4.days+' teljes nap · pötty = nap · méret = napi bevétel · szín = hétvége':'nincs adat')+
@@ -1932,6 +2051,8 @@ function abcCurve(){
   c.beginPath();c.moveTo(X(0),Y(0));d.rows.forEach((r,i)=>c.lineTo(X(i),Y(r.cum)));c.lineTo(X(d.n-1),Y(0));c.closePath();
   c.globalAlpha=.10;c.fillStyle=a1;c.fill();c.globalAlpha=1;
   c.beginPath();d.rows.forEach((r,i)=>i?c.lineTo(X(i),Y(r.cum)):c.moveTo(X(i),Y(r.cum)));c.strokeStyle=a1;c.lineWidth=2;c.stroke();
+  const lp=Math.max(1,Math.ceil(d.n/5));c.fillStyle=css('--ink');c.textAlign='center';
+  d.rows.forEach((r,i)=>{if(i%lp&&i!==d.n-1)return;c.fillText(short(r.rev),Math.max(L+18,Math.min(w-Rp-18,X(i))),Math.max(T+8,Y(r.cum)-8))});
   // 80/95% küszöb
   [[80,'80%'],[95,'95%']].forEach(([v,lab])=>{const y=Y(v);
     c.strokeStyle=dim;c.lineWidth=1;c.setLineDash([4,3]);c.beginPath();c.moveTo(L,y);c.lineTo(w-Rp,y);c.stroke();c.setLineDash([]);
@@ -1948,7 +2069,7 @@ function abcCurve(){
   mark(lastA,0,'A: '+d.cnt[0]);mark(lastB,1,'B: '+d.cnt[1]);mark(d.n-1,2,'C: '+d.cnt[2]);
   cv._hit=(x,y)=>{if(x<L||x>w-Rp||y<T||y>T+ph)return null;
     const i=d.n>1?Math.round((x-L)/(pw/(d.n-1))):0;const r=d.rows[i];if(!r)return null;
-    return '<b>#'+(i+1)+' '+esc(prodName(r.id))+'</b><br>'+ft(r.rev)+' · részesedés '+dec(r.share,2)+'%<br>kumulált '+dec(r.cum,2)+'% · '+ABC_LABELS[r.cls]+' osztály'};
+    return '<b>#'+(i+1)+' '+esc(prodName(r.id))+'</b><br>'+ft(r.rev)+' · részesedés '+dec(r.share,2)+'%<br>összesített '+dec(r.cum,2)+'% · '+ABC_LABELS[r.cls]+' osztály'};
 }
 function abcClass(){
   const cv=$('cvAbcClass'),d=abcData();if(!cv)return;
@@ -1966,7 +2087,8 @@ function abcClass(){
       const sw=Math.max(0,bw*pct/100);
       c.fillStyle=css(ABC_COLS[ci]);c.fillRect(x,r.y,sw,bh);
       if(sw>=34){c.fillStyle=ci===1?'#0f1421':'#fff';c.textAlign='center';
-        c.fillText(dec(pct,r.counts?0:1)+'%',x+sw/2,r.y+bh/2)}
+        c.fillText(dec(pct,r.counts?0:1)+'%',x+sw/2,r.y+bh/2-5);
+        if(sw>=76)c.fillText(r.counts?fmt(r.vals[ci]):ft(r.vals[ci]),x+sw/2,r.y+bh/2+11)}
       x+=sw;
     });
     c.fillStyle=css('--panel2');c.fillRect(x,r.y+2,Math.max(0,bw-(x-bx)),bh-4);
@@ -1989,7 +2111,7 @@ function abcTable(){
   const rows=d.rows.map((r,i)=>({...r,rank:i+1}))
     .filter(r=>(ABCF===''||r.cls===+ABCF)&&(!q||prodName(r.id).toLowerCase().includes(q)));
   let h='<thead><tr><th class="n">#</th><th>Termék</th><th class="n">Bevétel</th><th class="n">db</th>'+
-    '<th class="n">Részesedés</th><th class="n cum">Kumulált</th><th>Osztály</th></tr></thead><tbody>';
+    '<th class="n">Részesedés</th><th class="n cum">Összesítve</th><th>Osztály</th></tr></thead><tbody>';
   if(!rows.length)h+='<tr><td colspan="7" class="muted">Nincs a szűrésnek megfelelő termék.</td></tr>';
   for(const r of rows){
     h+='<tr data-rank="'+r.rank+'"><td class="n">'+r.rank+'</td><td>'+esc(prodName(r.id))+'</td>'+
@@ -2055,7 +2177,7 @@ function wfData(){
   const all=[...new Set([...A.keys(),...B.keys()])].map(k=>({k,label:label.get(k)||String(k),
     prev:A.get(k)||0,now:B.get(k)||0,delta:(B.get(k)||0)-(A.get(k)||0)}))
     .sort((x,y)=>Math.abs(y.delta)-Math.abs(x.delta)||x.label.localeCompare(y.label,'hu'));
-  let deltas=all.slice(0,8),rest=all.slice(8);
+  let deltas=all.slice(0,5),rest=all.slice(5);
   if(rest.length)deltas=deltas.concat([{k:'__other__',label:'Egyéb ('+rest.length+')',
     prev:rest.reduce((s,x)=>s+x.prev,0),now:rest.reduce((s,x)=>s+x.now,0),
     delta:rest.reduce((s,x)=>s+x.delta,0),other:true}]);
@@ -2067,7 +2189,7 @@ function wfData(){
   let f=null;
   if(n0&&n1){f={p0:q0.rev,p1:q1.rev,n0,n1,b0:q0.rev/n0,b1:q1.rev/n1,delta:q1.rev-q0.rev};
     f.vol=(n1-n0)*f.b0;f.basket=n0*(f.b1-f.b0);f.cross=(n1-n0)*(f.b1-f.b0)}
-  const d={ok:true,p,key:WFMODE,prevTotal,curTotal,deltas,rest:rest.length,cols,payCount:n0+n1,factors:f,
+  const d={ok:true,p,key:WFMODE,prevTotal,curTotal,deltas,rest:rest.length,restItems:rest,cols,payCount:n0+n1,factors:f,
     label:p.month?ds(p.from).slice(0,7)+' → '+ds(R.from).slice(0,7):ds(p.from).slice(5,7)+'.'+ds(p.from).slice(8,10)+' → '+ds(R.from).slice(5,7)+'.'+ds(R.from).slice(8,10)};
   WFCACHE={key,data:d};return d;
 }
@@ -2085,7 +2207,6 @@ function wfWaterfall(){
     c.fillStyle=dim;c.textAlign='right';c.fillText(wfShort(v),L-6,y)}
   if(y0<0&&y1>0){c.strokeStyle=line;c.setLineDash([4,3]);c.beginPath();c.moveTo(L,Y(0));c.lineTo(w-Rp,Y(0));c.stroke();c.setLineDash([])}
   const step=pw/d.cols.length,bw=Math.max(12,Math.min(58,step*.62)),baseY=Y(y0);
-  c.font='10px "Inter", system-ui, sans-serif';
   d.cols.forEach((col,i)=>{
     const cx=L+step*(i+.5),x=cx-bw/2;
     if(i){const level=i===d.cols.length-1?d.curTotal:col.from;
@@ -2095,10 +2216,10 @@ function wfWaterfall(){
       const v=animV('wf:'+d.key+':'+col.k,col.delta,0),a=Y(col.from),b=Y(col.from+v);
       c.fillStyle=v>=0?css('--ok'):css('--warn');
       c.fillRect(x,Math.min(a,b),bw,Math.max(2,Math.abs(b-a)));
-      if(bw>=44){c.textAlign='center';c.fillText(wfSigned(v),cx,v>=0?Math.min(a,b)-8:Math.max(a,b)+10)}
+      if(bw>=28){c.textAlign='center';c.fillText(wfShort(v),Math.max(L+18,Math.min(w-Rp-18,cx)),v>=0?Math.min(a,b)-8:Math.max(a,b)+10)}
     }else{
       const top=Y(col.v);c.fillStyle=css('--a2');c.fillRect(x,top,bw,Math.max(2,baseY-top));
-      if(bw>=44){c.fillStyle=css('--ink');c.textAlign='center';c.fillText(wfShort(col.v),cx,top-8)}
+      if(bw>=28){c.fillStyle=css('--ink');c.textAlign='center';c.fillText(wfShort(col.v),Math.max(L+18,Math.min(w-Rp-18,cx)),top-8)}
     }
     c.fillStyle=css('--mute');c.textAlign='center';
     wfLines(c,col.label,Math.max(26,step-4)).forEach((t,j)=>c.fillText(t,cx,h-Bt+15+j*12));
@@ -2119,9 +2240,9 @@ function wfFactors(){
   if(!d||!d.ok){empty(d?d.reason:'Nincs elég adat az összevetéshez.');return}
   if(!d.factors||!d.factors.n0||!d.factors.n1){empty('Nincs fizetésadat az összevetéshez.');return}
   const f=d.factors,line=css('--line-strong'),dim=css('--dim');
-  const rows=[{label:'Volumen (fizetésszám)',v:animV('wfF:vol',f.vol,0)},
-    {label:'Kosárérték',v:animV('wfF:basket',f.basket,0)},
-    {label:'Kereszt-tag',v:animV('wfF:cross',f.cross,0)},
+  const rows=[{label:'Több fizetés',v:animV('wfF:vol',f.vol,0)},
+    {label:'Nagyobb kosár',v:animV('wfF:basket',f.basket,0)},
+    {label:'Együttes hatás',v:animV('wfF:cross',f.cross,0)},
     {label:'Összes változás',v:f.delta,total:true}];
   const lw=Math.min(150,w*.32),space=Math.max(60,w-lw-96),x0=lw+space/2,barMax=space/2;
   const mx=Math.max(1,...rows.map(r=>Math.abs(r.v))),rh=48,bh=20;
@@ -2141,7 +2262,7 @@ function wfFactors(){
     const share=f.delta?Math.round(100*Math.abs(f.vol)/Math.abs(f.delta)):0;
     const basket=Math.abs(f.basket)>=Math.abs(f.vol)*.2?'a kosárérték is érdemben változott':'a kosárérték közel azonos maradt';
     $('wfFactorNote').textContent='A '+(f.delta<0?'visszaesés':'növekedés')+' '+share+'%-a a '+(f.delta<0?'kevesebb':'több')+
-      ' fizetésből jött; '+basket+'. A kereszt-tag a kettő együttes hatása.';
+      ' fizetésből jött; '+basket+'. A harmadik sáv a kettő együttes hatása.';
   }
 }
 function waterfall(){
@@ -2152,7 +2273,8 @@ function waterfall(){
   if(!d||!d.ok){$('bsWf').textContent='–';$('wfSrc').textContent=d?d.reason:'Nincs elég adat az összevetéshez.';return}
   const f=d.factors,demo=S.man&&S.man.demo;
   $('bsWf').textContent=d.label+' · '+(f?wfM(f.delta):wfM(d.curTotal-d.prevTotal))+
-    (f?' · volumen '+wfMS(f.vol)+' · kosár '+wfMS(f.basket):'');
+    (f?' · fizetésszám '+wfMS(f.vol)+' · kosárérték '+wfMS(f.basket):'');
+  const more=$('wfMoreRows');if(more)more.innerHTML=(d.restItems||[]).map(r=>'<div>'+esc(r.label)+': '+wfSigned(r.delta)+'</div>').join('')||'Nincs további tétel.';
   $('wfSrc').textContent='Forrás: sales (vízesés) és pay (faktorok) · előző: '+ds(d.p.from)+' – '+ds(d.p.to)+
     ' · mostani: '+ds(R.from)+' – '+ds(R.to)+' · '+fmt(d.payCount)+' fizetés · bontás: '+
     (d.key==='group'?'főcsoport':'top termék')+
@@ -2253,7 +2375,7 @@ function shiftScatter(){
     for(const p of d.pts)if(p.s===sh.s){const x=X(p.n+jit(p.d,si));c.beginPath();c.arc(x,Y(p.rate),3,0,Math.PI*2);c.fill()}
     c.globalAlpha=1});
   d.shifts.forEach(sh=>{const col=css(SHIFT_COLOR[sh.s]);
-    sh.groups.forEach(g=>{const x=X(g.n),y=Y(g.rate);
+    sh.groups.slice().sort((a,b)=>b.c-a.c).slice(0,5).forEach(g=>{const x=X(g.n),y=Y(g.rate);
       c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.moveTo(x-7,y);c.lineTo(x+7,y);c.stroke();
       c.beginPath();c.arc(x,y,4.5,0,Math.PI*2);c.fillStyle=css('--panel');c.fill();c.stroke();
       const lab=sh.label+' '+g.n+' fő';c.fillStyle=css('--mute');c.textAlign='left';
@@ -2286,8 +2408,11 @@ function schedule(){
     (d.pct!=null?' · +1 fő ≈ +'+dec(100*d.pct,0)+'% forgalom/óra':'');
   const small=d.extra.length&&Math.min(...d.extra)<60;
   $('shiftSrc').textContent='Forrás: shifts + pay · '+d.days+' teljes nap · műszakablak: reggeli 9–13, napközbeni 14–17, esti 18–23 (feltételezés) · '+
-    ds(R.from)+' – '+ds(R.to)+(small?' · a plusz létszámú napok száma kicsi ('+d.extra.join(' / ')+'), az összefüggés indikatív':'')+
+    ds(R.from)+' – '+ds(R.to)+(small?' · a plusz létszámú napok száma kicsi, az összefüggés indikatív':'')+
     (S.partial>=R.from&&S.partial<=R.to?' · a részleges mai nap kimarad':'')+(demo?' · szimulált adat':'');
+  const more=$('shiftMoreRows');if(more)more.innerHTML=d.shifts.map(sh=>sh.groups.slice().sort((a,b)=>b.c-a.c).slice(5)
+    .map(g=>'<div>'+esc(sh.label)+' · '+g.n+' fő · '+fmt(g.c)+' nap · '+ft(g.perHead)+'/fő/óra</div>')).flat().join('')||'Nincs további létszámcsoport.';
+  if(small&&$('shiftMoreRows'))$('shiftMoreRows').insertAdjacentHTML('beforeend','<div class="muted">Plusz létszámú napok: '+d.extra.join(' / ')+'</div>');
 }
 /* ---- G03: menümátrix (népszerűség × egységár / összbevétel) ---- */
 let MXMODE=store.get('csiga_mxmode')||'price',MXSCALE=store.get('csiga_mxscale')||'nonlinear',MXGRP='';
@@ -2371,8 +2496,8 @@ function matrix(){
   const mx=X(d.medQ),my=Y(d.medY);
   c.save();c.strokeStyle=css('--mute');c.lineWidth=1.2;c.setLineDash([5,4]);c.globalAlpha=.75;
   c.beginPath();c.moveTo(mx,T);c.lineTo(mx,T+ph);c.moveTo(L,my);c.lineTo(L+pw,my);c.stroke();c.restore();
-  c.fillStyle=css('--mute');c.textAlign='left';c.fillText('medián: '+fmt(d.medQ)+' db',Math.min(L+pw-95,mx+5),T+11);
-  c.textAlign='right';c.fillText('medián: '+ft(d.medY),L+pw-6,Math.max(T+18,my-8));
+  c.fillStyle=css('--mute');c.textAlign='left';c.fillText('középérték: '+fmt(d.medQ)+' db',Math.min(L+pw-95,mx+5),T+11);
+  c.textAlign='right';c.fillText('középérték: '+ft(d.medY),L+pw-6,Math.max(T+18,my-8));
   c.save();c.globalAlpha=.45;c.font='600 11px "Inter",system-ui,sans-serif';c.fillStyle=css('--dim');
   c.textAlign='left';c.fillText('PRÉMIUM',L+8,T+14);c.fillText('ÁTGONDOLANDÓ',L+8,T+ph-12);
   c.textAlign='right';c.fillText('SZTÁROK',L+pw-8,T+14);c.fillText('HÚZÓTERMÉKEK',L+pw-8,T+ph-12);
@@ -2563,7 +2688,7 @@ function upsellData(){
     const id=+k,o=m[k];if(o.pay<5||o.items<=0)continue;
     const st=S.staff[id]||{name:'#'+id,role:'Egyéb'},role=st.role||'Egyéb';
     rolesSet.add(role);
-    items.push({id,name:st.name,role,pay:o.pay,rev:o.rev,items:o.items,
+    items.push({id,name:personName(id),role,pay:o.pay,rev:o.rev,items:o.items,
       ipp:o.items/o.pay,avgPrice:o.rev/o.items,basket:o.rev/o.pay});
   }
   const roles=[...rolesSet].sort((a,b)=>a.localeCompare(b,'hu'));
@@ -2656,7 +2781,7 @@ function drawTweenables(){
   kpis();series();products();waiters();basket();weather();abc();waterfall();schedule();matrix();wxMix();upsell();
   if(S.stock)renderStock();
 }
-function renderSales(){renderInputs();drawTweenables();terrain();dist();swarm()}
+function renderSales(){renderInputs();drawTweenables();terrain();dist()}
 function renderResearch(){renderInputs();basket();weather();abc();waterfall();schedule();matrix();wxMix();upsell()}
 /* dátum-/időszakváltás: görgetés megőrzése + értékek animálása */
 function changeRange(){
@@ -2675,32 +2800,42 @@ function changeRange(){
 }
 
 // ---- készlet
-function eff(it){ // státusz a „mi lenne, ha" küszöbbel (csak a globális küszöbű elemekre)
+const ORDERED_KEY='csiga_ordered';
+function orderedIds(){try{const a=JSON.parse(store.get(ORDERED_KEY)||'[]');return new Set(Array.isArray(a)?a:[])}catch(e){return new Set()}}
+function eff(it){ // státusz a globális küszöbbel és az érintéssel bejelölt rendeléssel
   const thr=it.threshold_source==='global'&&ST.what!=null?ST.what:it.threshold_pct;
-  const st=it.current_ml<=0?'ELFOGYOTT':it.current_ml*100<=thr*it.full_ml?(it.open_order?'RENDELVE':'RENDELNI KELL'):'OK';
-  return{thr,st}}
+  const ord=orderedIds().has(it.id);
+  const st=it.current_ml<=0?'ELFOGYOTT':ord?'RENDELVE':it.current_ml*100<=thr*it.full_ml?(it.open_order?'RENDELVE':'RENDELNI KELL'):'OK';
+  return{thr,st,ordered:ord}}
 const PILL={'OK':'OK','RENDELNI KELL':'ORDER','RENDELVE':'ORDERED','ELFOGYOTT':'OUT'};
 function renderStock(){
-  const s=S.stock;if(!s){$('stTable').innerHTML='<tr><td>Nincs stock.json.</td></tr>';$('bsStKpis').textContent='–';$('bsStTable').textContent='nincs adat';$('bsStock').textContent='–';return}
+  const s=S.stock;
+  if(!s){$('stTable').innerHTML='<div class="st-item">Nincs stock.json.</div>';$('bsStKpis').textContent='–';$('bsStTable').textContent='nincs adat';$('bsStock').textContent='–';return}
   if(ST.what==null){const v=store.get('csiga_what');ST.what=v!=null&&v!==''&&!isNaN(+v)?+v:s.global_reorder_pct}
-  $('stWhat').value=ST.what;$('stWhatV').textContent=ST.what+'%';
-  $('stWhatNote').textContent=ST.what!==s.global_reorder_pct?'Csak megjelenítés a böngészőben (az egyedi küszöbök maradnak), a Pi értéke: '+s.global_reorder_pct+'%.':'';
+  if($('stWhat'))$('stWhat').value=ST.what;
+  if($('stWhatV'))$('stWhatV').textContent=ST.what+'%';
+  if($('stWhatNote'))$('stWhatNote').textContent=ST.what!==s.global_reorder_pct?'Csak megjelenítés a böngészőben (az egyedi küszöbök maradnak), a Pi értéke: '+s.global_reorder_pct+'%.':'';
   const rows=s.items.map(it=>Object.assign({it},eff(it)));
   const cnt=k=>rows.filter(r=>r.st===k).length;
   const need=rows.filter(r=>r.st==='RENDELNI KELL'||r.st==='ELFOGYOTT');
-  $('stAlert').innerHTML=need.length?'<div class="alert">Rendelni kell: '+rows.filter(r=>r.st==='RENDELNI KELL').length+' tétel'+(cnt('ELFOGYOTT')?', elfogyott: '+cnt('ELFOGYOTT'):'')+'<small>'+esc(need.slice(0,8).map(r=>r.it.name).join(', '))+(need.length>8?' …':'')+'</small></div>':'';
-$('stockBadge').textContent=need.length?'('+need.length+')':'';
+  $('stAlert').innerHTML=need.length?'<div class="alert">Rendelni kell: '+cnt('RENDELNI KELL')+' tétel'+(cnt('ELFOGYOTT')?', elfogyott: '+cnt('ELFOGYOTT'):'')+'<small>'+esc(need.slice(0,8).map(r=>r.it.name).join(', '))+(need.length>8?' …':'')+'</small></div>':'';
+  $('stockBadge').textContent=need.length?'('+need.length+')':'';
   const k=[['Rendelni kell',cnt('RENDELNI KELL')],['Elfogyott',cnt('ELFOGYOTT')],['Rendelve',cnt('RENDELVE')],['Globális küszöb',s.global_reorder_pct+'%'],['Kifogyás miatt elmaradt tétel (30 nap)',fmt(s.lost_sales_30d||0)]];
   const sc=['--a3','--a1','--a2','--a5','--a4'],sw=[88,60,72,44,30];
-  $('stKpis').innerHTML=k.map(([l,v],i)=>'<div class="kpi"><span class="plate">G-0'+(i+1)+'</span><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="kbar"><i style="--w:'+sw[i%5]+'%;--kc:var('+sc[i%5]+')"></i></div></div>').join('');
+  $('stKpis').innerHTML=k.map(([l,v],i)=>'<div class="kpi"><div class="l">'+l+'</div><div class="v">'+v+'</div><div class="kbar"><i style="--w:'+sw[i%5]+'%;--kc:var('+sc[i%5]+')"></i></div></div>').join('');
   $('bsStKpis').textContent=rows.length+' tétel · '+cnt('RENDELNI KELL')+' rendelni kell · '+cnt('ELFOGYOTT')+' elfogyott';
   const cats=[...new Set(s.items.map(i=>i.category))].sort(),sel=$('stCat');
-  if(sel.options.length<=1)cats.forEach(c=>{const o=document.createElement('option');o.textContent=c;sel.appendChild(o)});
-  let list=rows.filter(r=>(!ST.status||r.st===ST.status)&&(!ST.cat||r.it.category===ST.cat)&&(!ST.q||r.it.name.toLowerCase().includes(ST.q.toLowerCase())));
+  if(sel&&sel.options.length<=1)cats.forEach(c=>{const o=document.createElement('option');o.textContent=c;sel.appendChild(o)});
+  let list=rows.filter(r=>(!ST.status||r.st===ST.status)&&(!ST.cat||r.it.category===ST.cat)&&(!ST.q||r.it.name.toLowerCase().includes(ST.q.toLowerCase()))&&(!ST.critical||r.st==='RENDELNI KELL'||r.st==='ELFOGYOTT'));
   const U={'ELFOGYOTT':0,'RENDELNI KELL':1,'RENDELVE':2,'OK':3};
   list.sort(ST.sort==='name'?(a,b)=>a.it.name.localeCompare(b.it.name,'hu'):ST.sort==='pct'?(a,b)=>a.it.pct-b.it.pct:ST.sort==='days'?(a,b)=>(a.it.days_left==null?1e9:a.it.days_left)-(b.it.days_left==null?1e9:b.it.days_left):(a,b)=>U[a.st]-U[b.st]||a.it.pct-b.it.pct);
-  $('stTable').innerHTML='<tr><th>Készletelem</th><th>Kategória</th><th>Szint</th><th class="n">%</th><th class="n">Hátralévő nap</th><th>Állapot</th><th>Küszöb</th><th>Várható szállítás</th></tr>'+
-    list.map(r=>{const it=r.it,o=it.open_order;return'<tr data-id="'+it.id+'" tabindex="0" class="'+(ST.sel===it.id?'sel':'')+'"><td>'+esc(it.name)+'</td><td>'+esc(it.category)+'</td><td><div class="lvl"><i style="width:'+Math.min(100,it.pct)+'%"></i><b style="left:'+r.thr+'%"></b></div></td><td class="n">'+dec(it.pct,1)+'%</td><td class="n">'+(it.days_left==null?'–':dec(it.days_left,1))+'</td><td><span class="pill p-'+PILL[r.st]+'">'+r.st+'</span></td><td>'+r.thr+'%'+(it.threshold_source==='override'?' (egyedi)':'')+'</td><td>'+(o?esc(o.expected_ts.slice(0,10))+' · '+o.containers+' egys.':'–')+'</td></tr>'}).join('');
+  $('stTable').innerHTML=list.map(r=>{const it=r.it,o=it.open_order;
+    return'<div class="st-item'+(ST.sel===it.id?' sel':'')+'" data-id="'+it.id+'" tabindex="0">'
+      +'<span class="nm">'+esc(it.name)+'</span><span class="stt"><span class="pill p-'+PILL[r.st]+'">'+r.st+'</span></span>'
+      +'<span class="cat">'+esc(it.category)+'</span><span class="pct">'+dec(it.pct,1)+'% · min. '+r.thr+'%</span>'
+      +'<span class="lvlbox"><div class="lvl"><i style="width:'+Math.min(100,it.pct)+'%"></i><b style="left:'+r.thr+'%"></b></div></span>'
+      +'<span class="meta">'+(it.days_left==null?'Hátralévő: –':dec(it.days_left,1)+' nap')+(o?' · szállítás: '+esc(o.expected_ts.slice(0,10)):'')+'</span>'
+      +'<span class="act"><button type="button" class="btn-ordered'+(r.ordered?' done':'')+'" data-order="'+it.id+'">'+(r.ordered?'Rendelve ✓':'Rendelve')+'</button></span></div>'}).join('');
   if(ST.sel==null&&s.items.length)ST.sel=(list[0]||rows[0]).it.id;
   $('bsStTable').textContent=cnt('RENDELNI KELL')+' rendelni kell · '+cnt('RENDELVE')+' rendelve · '+cnt('ELFOGYOTT')+' elfogyott'+(list.length<rows.length?' · '+list.length+'/'+rows.length+' látszik':'');
   stockChart()}
@@ -2727,6 +2862,8 @@ function stockChart(){
   c.beginPath();h.forEach((x,i)=>i?c.lineTo(X(i),Y(PA(x))):c.moveTo(X(i),Y(PA(x))));c.strokeStyle=css('--a1');c.lineWidth=2;c.stroke();
   h.forEach((x,i)=>{if(i&&P(x)-P(h[i-1])>=5){const dx=X(i),dy=Y(PA(x));c.fillStyle=css('--ok');c.strokeStyle=css('--panel');c.lineWidth=2;
     c.beginPath();c.moveTo(dx,dy-5);c.lineTo(dx+5,dy);c.lineTo(dx,dy+5);c.lineTo(dx-5,dy);c.closePath();c.fill();c.stroke()}});
+  const lp=Math.max(1,Math.ceil(h.length/5));c.fillStyle=css('--ink');c.textAlign='center';
+  h.forEach((x,i)=>{if(i%lp===0||i===h.length-1)c.fillText(dec(PA(x),1)+'%',X(i),Math.max(T+8,Y(PA(x))-8))});
   const stp=Math.max(1,Math.ceil(h.length/6));c.fillStyle=css('--mute');c.textAlign='center';h.forEach((x,i)=>{if(i%stp===0)c.fillText(x[0].slice(5),X(i),hh-Bt+14)});
   cv._hit=(x,y)=>{if(x<L)return null;const i=Math.round((x-L)/((w-L-10)/Math.max(1,h.length-1)));const q=h[i];return q?'<b>'+q[0]+'</b><br>'+dec(P(q),1)+'% · '+fmt(q[1])+' ml':null}}
 
@@ -2735,20 +2872,16 @@ function stockChart(){
 const COLL='csiga_collapse';
 function collState(){try{const v=JSON.parse(store.get(COLL)||'{}');return v&&typeof v==='object'?v:{}}catch(e){return{}}}
 function setColl(k,v){const s=collState();if(v)s[k]=1;else delete s[k];store.set(COLL,JSON.stringify(s))}
-function anyOpen(){return Array.prototype.some.call(document.querySelectorAll('.blk'),b=>!b.hasAttribute('data-collapsed'))}
-function syncFold(){const f=$('foldAll');if(f)f.textContent=anyOpen()?'Mind csukva':'Mind kinyitva'}
+/* alapértelmezés: a HTML-ben data-collapsed jelölt ábrák zárva; a felhasználói döntés felülírja */
 function applyColl(){const s=collState();
-  document.querySelectorAll('.blk').forEach(b=>{const v=!!s[b.dataset.blk];b.toggleAttribute('data-collapsed',v);
-    const btn=b.querySelector('.bh');if(btn)btn.setAttribute('aria-expanded',String(!v))});syncFold()}
+  document.querySelectorAll('.blk').forEach(b=>{const v=b.dataset.blk in s?!!s[b.dataset.blk]:b.hasAttribute('data-collapsed');
+    b.toggleAttribute('data-collapsed',v);
+    const btn=b.querySelector('.bh');if(btn)btn.setAttribute('aria-expanded',String(!v))})}
 function bindColl(){
   document.querySelectorAll('.blk').forEach(b=>{const btn=b.querySelector('.bh'),body=b.querySelector('.bb');if(!btn)return;
     if(body&&body.id)btn.setAttribute('aria-controls',body.id);
     btn.onclick=()=>{const v=!b.hasAttribute('data-collapsed');b.toggleAttribute('data-collapsed',v);
-      btn.setAttribute('aria-expanded',String(!v));setColl(b.dataset.blk,v);syncFold();if(!v){redraw();if(b.dataset.blk==='heat')requestAnimationFrame(htCenter)}}});
-  $('foldAll').onclick=()=>{const open=anyOpen(),s={};
-    document.querySelectorAll('.blk').forEach(b=>{b.toggleAttribute('data-collapsed',open);if(open)s[b.dataset.blk]=1;
-      const btn=b.querySelector('.bh');if(btn)btn.setAttribute('aria-expanded',String(!open))});
-    store.set(COLL,JSON.stringify(s));syncFold();if(!open){redraw();requestAnimationFrame(htCenter)}};
+      btn.setAttribute('aria-expanded',String(!v));setColl(b.dataset.blk,v);if(!v){redraw();if(b.dataset.blk==='heat')requestAnimationFrame(htCenter)}}});
   applyColl()}
 function setRange(a,b,q){a=Math.max(S.first,Math.min(a,S.last));b=Math.max(S.first,Math.min(b,S.last));if(a>b){const t=a;a=b;b=t}R.from=a;R.to=b;R.q=q||''}
 function redraw(){
@@ -2757,6 +2890,7 @@ function redraw(){
   renderInputs();
   if(tab==='sales')renderSales();
   else if(tab==='stock')renderStock();
+  else if(tab==='staff'){waiters();upsell();swarm()}
   else renderResearch();
   restoreScroll(y);
 }
@@ -2782,57 +2916,67 @@ function bind(){
   $('upShift').onchange=e=>setUpShift(e.target.value);
   $('mxGroup').onchange=e=>{MXGRP=e.target.value;matrix()};
   $('f3Group').onchange=e=>{store.set('csiga_f3group',e.target.value);swarm()};
-  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;
-    document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
-    document.querySelectorAll('#navMenu button').forEach(x=>x.classList.toggle('on',x.dataset.tab===tab));
-    ['sales','stock','research'].forEach(t=>{const s=$('tab-'+t);if(s)s.hidden=t!==tab});
-    $('tip').style.display='none';
-    redraw();if(window.innerWidth<=760&&window.scrollTo)window.scrollTo({top:0,behavior:'smooth'})});
-  /* ragadó segédgombok: az Uiverse téma-váltó + a nav gombjait hívó fülmenü + mobil szűrőkapcsoló */
+  function showTab(t){tab=t;
+    document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));
+    ['sales','stock','research','staff'].forEach(k=>{const s=$('tab-'+k);if(s)s.hidden=k!==t});
+    if($('tip'))$('tip').style.display='none';
+    redraw();if(MOBILE()&&window.scrollTo)window.scrollTo({top:0,behavior:'smooth'})}
+  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+  if($('staffLink'))$('staffLink').onclick=()=>showTab('staff');
+  /* téma és a „Több” szűrő – hamburger menü nélkül */
   const toggleTheme=()=>{const d=document.documentElement,n=themeNow()==='dark'?'light':'dark';
     d.setAttribute('data-theme',n);store.set('csiga_theme',n);syncRocker();redrawAll()};
-  $('uv-theme-checkbox').onchange=()=>{const cb=$('uv-theme-checkbox');if(cb.checked!==(themeNow()==='dark'))toggleTheme()};
-  const navToggle=$('navToggle'),filterToggle=$('filterToggle'),menu=$('navMenu'),bar=document.querySelector?document.querySelector('.filterbar'):null;
-  const closeMenu=()=>{if(bar&&bar.removeAttribute)bar.removeAttribute('data-nav-open');navToggle.setAttribute('aria-expanded','false')};
+  const cbTheme=$('uv-theme-checkbox');if(cbTheme)cbTheme.onchange=()=>{if(cbTheme.checked!==(themeNow()==='dark'))toggleTheme()};
+  const filterToggle=$('filterToggle'),bar=document.querySelector?document.querySelector('.filterbar'):null;
   if(filterToggle)filterToggle.onclick=()=>{if(!bar)return;const open=!bar.hasAttribute('data-filters-open');
     bar.toggleAttribute('data-filters-open',open);filterToggle.setAttribute('aria-expanded',String(open));
-    filterToggle.textContent=open?'Szűrők ▴':'Szűrők ▾'};
-  navToggle.onclick=e=>{e.stopPropagation();if(!bar)return;
-    const open=!bar.hasAttribute('data-nav-open');
-    bar.toggleAttribute('data-nav-open',open);navToggle.setAttribute('aria-expanded',String(open))};
-  document.querySelectorAll('#navMenu button').forEach(b=>b.onclick=e=>{e.stopPropagation();
-    const navBtn=document.querySelector?document.querySelector('nav button[data-tab="'+b.dataset.tab+'"]'):null;
-    if(navBtn)navBtn.click();closeMenu()});
+    filterToggle.textContent=open?'Több ▴':'Több ▾'};
   if(document.addEventListener){
-    document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#navMenu')))closeMenu()});
-    document.addEventListener('pointerdown',e=>{if(e.target&&e.target.tagName!=='CANVAS')$('tip').style.display='none'});
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+    document.addEventListener('pointerdown',e=>{if(e.target&&e.target.tagName!=='CANVAS'&&$('tip'))$('tip').style.display='none'});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bar)bar.removeAttribute('data-filters-open')});
   }
-  /* a hamburger csak letekerve jelenik meg; feltekerve a felső fül-sor látszik */
-  const updateScroll=()=>{if(!bar)return;const scrolled=window.scrollY>120;
-    bar.toggleAttribute('data-scrolled',scrolled);if(!scrolled)closeMenu()};
-  window.addEventListener('scroll',updateScroll,{passive:true});updateScroll();
   $('stSearch').oninput=e=>{ST.q=e.target.value;renderStock()};$('stStatus').onchange=e=>{ST.status=e.target.value;renderStock()};$('stCat').onchange=e=>{ST.cat=e.target.value;renderStock()};$('stSort').onchange=e=>{ST.sort=e.target.value;renderStock()};
   $('stWhat').oninput=e=>{ST.what=+e.target.value;store.set('csiga_what',ST.what);renderStock()};
-  const pick=e=>{const tr=e.target.closest&&e.target.closest('tr[data-id]');if(tr){ST.sel=+tr.dataset.id;renderStock()}};
-  $('stTable').onclick=pick;$('stTable').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){pick(e)}};
+  const pick=e=>{
+    const btn=e.target.closest&&e.target.closest('[data-order]');
+    if(btn){const id=+btn.dataset.order,set=orderedIds();set.has(id)?set.delete(id):set.add(id);
+      store.set(ORDERED_KEY,JSON.stringify([...set]));renderStock();return}
+    const item=e.target.closest&&e.target.closest('[data-id]');
+    if(item){ST.sel=+item.dataset.id;renderStock()}};
+  if($('stTable')){$('stTable').onclick=pick;$('stTable').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){pick(e)}}};
   document.querySelectorAll('#abcFilter button').forEach(b=>b.onclick=()=>{ABCF=b.dataset.abcf;
     document.querySelectorAll('#abcFilter button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));abcTable()});
   $('abcSearch').oninput=e=>{ABCQ=e.target.value;abcTable()};
+  const crit=$('stCritical');if(crit)crit.onchange=()=>{ST.critical=crit.checked;renderStock()};
+  const csv=$('csvExport');if(csv)csv.onclick=()=>{
+    const rows=rng(S.pay,R.from,R.to);
+    const csvText='\ufeff'+['nap;ora;bevetel;tetelek',...rows.map(p=>[ds(p[0]),p[1],p[4],p[5]].join(';'))].join('\n');
+    try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvText],{type:'text/csv;charset=utf-8'}));
+      a.download='csiga_'+ds(R.from)+'_'+ds(R.to)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch(e){}
+  };
+  const retry=$('retryBtn');if(retry)retry.onclick=()=>{const b=$('loadErr');if(b)b.hidden=true;refresh(false)};
   let t=null;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(redraw,120)});
   const th=store.get('csiga_theme');if(th)document.documentElement.setAttribute('data-theme',th);
   syncRocker();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S.man)redrawAll();else setTimeout(()=>{if(S.man)redrawAll()},400)});
   bindHT();bindColl()}
 function chrome(){
-  const m=S.man;$('demo').hidden=!m.demo;$('upd').textContent='Frissítve: '+m.generated_at.slice(0,16).replace('T',' ');
+  const m=S.man;$('demo').hidden=!m.demo;$('upd').textContent='Utolsó frissítés: '+m.generated_at.slice(11,16);
   $('foot').textContent=m.attribution+' · adat: '+m.first_date+' – '+m.last_payment_ts.slice(0,10)+' · '+m.version}
 async function refresh(first){
-  try{await load();chrome();if(first){setRange(S.last-29,S.last,'30')}else setRange(R.from,R.to,R.q);redraw();if(S.stock)renderStock()}
-  catch(e){$('foot').textContent='Betöltési hiba: '+e.message}}
+  try{
+    if(first&&loadCached()){chrome();setRange(S.last,S.last,'today');redraw();if(S.stock)renderStock()}
+    await load();chrome();if(first){setRange(S.last,S.last,'today')}else setRange(R.from,R.to,R.q);
+    redraw();if(S.stock)renderStock();
+    const b=$('loadErr');if(b)b.hidden=true;
+  }catch(e){
+    $('foot').textContent='Betöltési hiba: '+e.message;
+    const b=$('loadErr');if(b)b.hidden=false;
+    const msg=$('loadErrMsg');if(msg)msg.textContent='Az adatok nem tölthetők be: '+e.message;
+  }}
 bind();
 const ready=refresh(true);setInterval(()=>refresh(false),300000);
-window.__csiga={ready,S,R,ST,redraw,setRange,changeRange,basketRange,renderStock,renderSales,renderResearch,eff,granOf,heatMatrix,htInfo,labelText:Terrain.labelText,swarm,dist,basket,abc,abcData,abcTable,waterfall,wfData,wfWaterfall,wfFactors,setWfMode,getWfMode:()=>WFMODE,schedule,schData,matrix,matrixData,setMxMode,setMxScale,wxMix,wxMixData,setWxmLevel,upsell,upsellData,setUpDay,setUpShift,setAbcFilter:(f,q)=>{ABCF=f;ABCQ=q||'';abcTable()},getAbcFilter:()=>[ABCF,ABCQ],f3Groups:()=>SW3?SW3.groups().length:0,setVMode:m=>{VMODE=m},tabOf:()=>tab,setTab:t=>{tab=t;redraw()}};
+window.__csiga={ready,S,R,ST,redraw,setRange,changeRange,basketRange,renderStock,renderSales,renderResearch,eff,granOf,heatMatrix,htInfo,labelText:Terrain.labelText,swarm,dist,basket,abc,abcData,abcTable,waterfall,wfData,wfWaterfall,wfFactors,setWfMode,getWfMode:()=>WFMODE,schedule,schData,matrix,matrixData,setMxMode,setMxScale,wxMix,wxMixData,setWxmLevel,upsell,upsellData,setUpDay,setUpShift,setAbcFilter:(f,q)=>{ABCF=f;ABCQ=q||'';abcTable()},getAbcFilter:()=>[ABCF,ABCQ],f3Groups:()=>SW3?SW3.groups().length:0,setVMode:m=>{VMODE=m},tabOf:()=>tab,setTab:t=>{tab=t;redraw()},waiters,htView};
 })();
 </script>
 </body>

@@ -168,6 +168,38 @@ Csak a `web/index.html` és a verziószám változott; exportot vagy szolgáltat
 
 > A Pi `csiga-export.timer`-je (`--upload`, 5 perc) a **zár hónapokat nem újragenerálja** (epoch-egyezésnél a régit használja), csak feltölti a ténylegesen változott fájlokat – ezért a `bills` mező a régi hónapokba csak ebből az egyszeri `--all` futásból kerül be. Ezután a timer a továbbiakban magától kezeli.
 
+## 2e. Mobil-első átalakítás (ez a frissítés)
+
+Csak a `web/index.html` változott; adat-exportot vagy szolgáltatás-újraindítást nem igényel. Nincs build lépés, nincs új függőség. A részletes változáslista a `CHANGES.md`-ben.
+
+1. Helyi ellenőrzés:
+
+   ```bash
+   python3 -m unittest discover -s tests      # 26 teszt
+   node tests/dashboard_harness.js            # dashboard-logika stub DOM-mal
+   python3 -m generator.serve                 # http://localhost:8000
+   ```
+
+2. Feltöltés (a HTML a `data/` fölé megy):
+
+   ```bash
+   python3 -m generator.upload --index --force
+   ```
+
+   Böngészőben **kemény újratöltés** (`Ctrl+Shift+R`, telefonon az oldal bezárása/újranyitása).
+
+3. Teszt-ellenőrzőlista (telefonon 375 px és 414 px szélességen, iPhone Safari / Android Chrome):
+   - **Főoldal:** 4 kártya egymás alatt (bevétel, Összevetés, Legjobb termék, Készlet-riasztások), felette egy mondatos összefoglaló, felül `Utolsó frissítés: HH:MM`.
+   - **Szűrők:** Ma / Hét / Hónap / 90 nap / 12 hó gombok; a bevétel-kártya felirata és összege, valamint az összefoglaló mondat is átvált az időszakra (pl. „Heti bevétel”, „Az elmúlt 7 napban …”). Az egyéni dátum, a bontás és a CSV a „Több” alatt van.
+   - **Navigáció:** alul 3 fül (Forgalom, Készlet, Elemzések); nincs hamburger, nincs „Mind csukva”. A kártyák alapból csukottak, koppintásra nyílnak.
+   - **Elemzések:** alapnézetben 3 kártya; a többi a „Részletek – további elemzések” alatt. A vízesés és a műszakelemzés csak 3–5 legnagyobb tételt mutat, a többi „Több” alatt.
+   - **Készlet:** lista (nem táblázat), állapotcímkék színei (piros RENDELNI KELL, sárga ELFOGYOTT, zöld OK, kék RENDELVE), „Csak kritikus” kapcsoló, a nagy „Rendelve” gomb átvált és újratöltés után is megmarad.
+   - **Felszolgálói nézet:** csak a fejléc „Felszolgálói teljesítmény” gombjával nyílik, a főoldalon és az alapnézetben nem látszik. PIN nincs.
+   - **Hibaút:** ha az adat nem töltődik be, a lap tetején hibaüzenet és „Újrapróbálás” gomb jelenik meg.
+   - **Görgetés:** hosszú adatsornál az ábra vízszintesen húzható; a szöveg nem lóg ki; a betűk legalább 14 px-esek, a gombok legalább 44×44 px-esek.
+
+4. Visszavonás: lásd a 4. szakaszt és `archive/dashboard-20261207-1433/ROLLBACK.md`.
+
 ## 3. Ha csak az adat változott
 
 Semmit nem kell tenned: a Pi `csiga-export.timer`-je 5 percenként exportál és feltölt (`python3 -m generator.export --upload`). Ellenőrzés:

@@ -154,10 +154,13 @@ class Dashboard(unittest.TestCase):
         self.assertNotIn("cvHeat", self.html); self.assertNotIn("function heat()", self.html)
 
     def test_all_blocks_collapsible(self):
-        self.assertEqual(len(re.findall(r'<section class="card blk" data-blk="[a-z]+">', self.html)), 18)
-        self.assertEqual(self.html.count('<button class="bh" type="button">'), 18)
-        self.assertEqual(self.html.count('<span class="bs" id="bs'), 18)
-        self.assertEqual(len(re.findall(r'<div class="bb" id="bb', self.html)), 18)
+        blocks = re.findall(r'<section class="card blk" data-blk="[a-z]+"(?: data-collapsed)?>', self.html)
+        self.assertEqual(len(blocks), 21)
+        self.assertEqual(self.html.count('<button class="bh" type="button">'), 21)
+        self.assertEqual(self.html.count('<span class="bs" id="bs'), 21)
+        self.assertEqual(len(re.findall(r'<div class="bb" id="bb', self.html)), 21)
+        # a mobil-első nézetben a legtöbb blokk alapból csukva indul
+        self.assertGreaterEqual(len(re.findall(r'data-blk="[a-z]+" data-collapsed', self.html)), 10)
         for k in ("csiga_collapse", "toggleAttribute('data-collapsed'", "aria-expanded", "function collState()", "function bindColl()"):
             self.assertIn(k, self.html)
 
@@ -234,12 +237,36 @@ class Dashboard(unittest.TestCase):
             self.assertIn(need, h)
 
     def test_heatmap_controls_and_fallbacks(self):
-        for need in ('data-htview="3d"', 'data-htview="2d"', 'data-htview="cells"', 'id="htLbl"', 'id="htIso"',
-                     'id="htH"', 'id="htPal"', '<option value="nitroMelyseg">', 'id="htLeg"', 'id="htIns"', 'id="htTbl"',
-                     'data-view="3d"', 'ht-scroll', 'ht-swipe', 'const labelText = (v, cellPx) =>'):
+        for need in ('data-htview="3d"', 'data-htview="2d"', 'data-htview="cells"', 'id="htLbl"', 'id="htLeg"', 'id="htIns"', 'id="htTbl"',
+                     'ht-scroll', 'ht-swipe', 'const labelText = (v, cellPx) =>', 'function htDefaultView()', 'data-view="3d"'):
             self.assertIn(need, self.html)
+        # a desktop 3D domborzat visszakerült; a paletta/magasság/izometria fejlesztői vezérlők továbbra sem kellenek
+        for gone in ('id="htIso"', 'id="htH"', 'id="htPal"', 'id="htReset"'):
+            self.assertNotIn(gone, self.html)
         self.assertIn("[hidden]{display:none!important}", self.html)
         self.assertIn("@media print{.blk[data-collapsed] .bb{display:block}", self.html)
+
+    def test_mobile_first_spec(self):
+        """A mobil-első átalakítás fő elemei: 4 kártya, 3 fül, külön felszolgálói nézet, PIN nélkül."""
+        h = self.html
+        for need in ('Mai bevétel', 'Összevetés', 'Legjobb termék', 'Készlet-riasztások',
+                     'id="daySummary"', 'data-q="today"', 'data-q="7"', 'data-q="30"',
+                     'data-q="90"', 'data-q="365"',
+                     'Utolsó frissítés: ', 'id="loadErr"', 'id="retryBtn"',
+                     'Csak kritikus', 'data-order=', 'class="st-list"', 'id="tab-staff"',
+                     'Felszolgálói teljesítmény', 'data-blk="waiters"', 'id="waiters"', 'function waiters()'):
+            self.assertIn(need, h)
+        # a hamburger menü, a „Mind csukva” és a PIN-es kapu nem maradhatott bent
+        for gone in ('navToggle', 'navMenu', 'foldAll', 'loginGate', 'pinInput', 'AUTH_OK', 'readAuth'):
+            self.assertNotIn(gone, h)
+        # a 90 nap és a 12 hó gombként érhető el, nem legördülőben
+        self.assertNotIn('id="moreRange"', h)
+        self.assertEqual(len(re.findall(r'<button data-q="[^"]+"', h)), 5)
+        self.assertIn('function rangeLabel(', h)
+        self.assertEqual(len(re.findall(r'<button data-tab="(?:sales|stock|research)"', h)), 3)
+        # a felszolgálói ábrák nem a Forgalom fülön vannak
+        self.assertLess(h.index('<section id="tab-staff"'), h.index('data-blk="swarm"'))
+        self.assertGreater(h.index('data-blk="swarm"'), h.index('<section id="tab-staff"'))
 
     @unittest.skipUnless(shutil.which("node"), "node nélkül kihagyva")
     def test_script_syntax_with_node(self):
