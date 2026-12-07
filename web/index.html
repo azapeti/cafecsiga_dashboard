@@ -45,7 +45,7 @@
 }
 *{box-sizing:border-box}
 html{background:var(--bg)}
-body{margin:0;color:var(--ink);font:400 14px/1.5 "Inter","Segoe UI",system-ui,sans-serif;background:var(--bg);-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--ink);font:400 14px/1.5 "Inter","Segoe UI",system-ui,sans-serif;background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p{margin:0}
 h1{font:600 22px/1.15 "Inter",system-ui,sans-serif;letter-spacing:-.02em}
 h1 small{display:block;font:400 13px/1.4 "Inter",system-ui,sans-serif;color:var(--dim);margin-top:3px}
@@ -123,10 +123,22 @@ input[type=date]{min-width:128px}
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   box-shadow:0 6px 20px #10182814}
 .filterbar .bar{margin:0}
+.filter-extra{display:contents}
+#filterToggle{display:none}
 @media(max-width:640px){
   .filterbar{padding:8px 12px}
-  .filterbar #quick{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  .filterbar .bar{padding:8px 10px;gap:8px;flex-wrap:nowrap}
+  .filterbar #quick{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .filterbar #quick::-webkit-scrollbar{display:none}
+  .filterbar #quick button{min-height:36px;flex:0 0 auto}
+  #filterToggle{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:6px 10px;font-size:12px}
+  .filterbar[data-filters-open] .bar{flex-wrap:wrap}
+  .filter-extra{display:none;width:100%;grid-template-columns:1fr 1fr;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
+  .filterbar[data-filters-open] .filter-extra{display:grid}
+  .filter-extra label{flex-direction:column;align-items:stretch;gap:3px;font-size:11px}
+  .filter-extra label:last-child{grid-column:1 / -1}
+  .filter-extra input[type=date],.filter-extra select,
+  #tab-stock .bar input,#tab-stock .bar select,.f-ctl select{font-size:16px;min-height:40px;width:100%}
 }
 /* ---- ragadó segédgombok: fülmenü + téma, görgetés közben is elérhetők ---- */
 .sticky-tools{display:flex;align-items:center;gap:6px;margin-left:auto}
@@ -150,8 +162,8 @@ input[type=date]{min-width:128px}
 .filterbar[data-nav-open] .navmenu{display:flex}
 .navmenu button{width:100%;justify-content:flex-start;box-shadow:none;background:var(--panel2);text-align:left}
 .navmenu button.on{background:var(--a2);color:var(--on-a2)}
-/* a hamburger csak görgetés után jelenik meg (a felső fül-sor még elérhető) */
-@media(max-width:1023px){.filterbar[data-scrolled] #navToggle{display:inline-flex}}
+/* a hamburger csak tablet nézetben, görgetés után jelenik meg (mobilon fix alsó menü van) */
+@media(min-width:761px) and (max-width:1023px){.filterbar[data-scrolled] #navToggle{display:inline-flex}}
 @media(min-width:1024px){.navmenu{display:none!important}}
 /* a vásznak újrarajzolása ne mozdítsa el a görgetést */
 main,.card,.fig,.sw-stage{overflow-anchor:none}
@@ -192,10 +204,27 @@ tr[data-id]:hover{background:var(--panel2)}
 .alert small{font:400 12px/1.4 "Inter",system-ui,sans-serif;display:block;margin-top:2px;color:var(--mute)}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 10px;font:600 11px/1.3 "Inter",system-ui,sans-serif;white-space:nowrap;background:var(--panel2)}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
-.p-OK{color:var(--ok);background:#16A34A1a}
-.p-ORDER{color:#fff;background:var(--warn)}
-.p-ORDERED{color:var(--a1);background:#3B82F61a}
-.p-OUT{color:var(--bg);background:var(--ink)}
+.p-OK{color:#15803D;background:#16A34A1f}
+.p-ORDER{color:#fff;background:#DC2626}
+.p-ORDERED{color:#1D4ED8;background:#3B82F624}
+.p-OUT{color:#713F12;background:#FACC15}
+.summary-line{background:var(--panel2);border-left:4px solid var(--a1);border-radius:14px;padding:12px 14px;margin-bottom:12px;font:500 15px/1.45 "Inter",system-ui,sans-serif;color:var(--ink)}
+.err-banner{background:#DC262614;border:1px solid #DC262644;border-radius:16px;padding:14px 16px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font:500 14px/1.4 "Inter",system-ui,sans-serif;color:var(--ink)}
+.err-banner button{background:#DC2626;color:#fff;min-height:44px;padding:8px 16px;font-weight:600}
+.more-blk{margin:14px 0 18px;border:1px dashed var(--line-strong);border-radius:var(--r);padding:10px 14px;background:color-mix(in srgb,var(--panel) 55%,transparent)}
+.more-blk>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;font:600 15px/1.3 "Inter",system-ui,sans-serif;color:var(--ink);padding:4px 6px}
+.more-blk>summary::-webkit-details-marker{display:none}
+.more-blk>summary::after{content:"Megnyitás ▾";font:500 13px/1 "Inter",system-ui,sans-serif;color:var(--a1)}
+.more-blk[open]>summary::after{content:"Bezárás ▴"}
+.more-blk[open]>summary{margin-bottom:12px}
+.hscroll-cv{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.btn-ordered{min-height:44px;padding:8px 14px;font:600 13px/1.2 "Inter",system-ui,sans-serif;background:var(--panel);border:1px solid var(--line-strong);color:var(--ink);border-radius:12px}
+.btn-ordered.done{background:#3B82F624;border-color:#3B82F6;color:#1D4ED8}
+.crit-tog{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:99px;background:var(--panel2);font:600 13px/1.2 "Inter",system-ui,sans-serif;cursor:pointer}
+.crit-tog input{width:18px;height:18px}
+.quick-extra{display:none}
+.filterbar[data-filters-open] .quick-extra{display:inline-block}
+.csv-btn{min-height:36px;padding:6px 12px;font:500 12px/1.2 "Inter",system-ui,sans-serif}
 .lvl{position:relative;height:8px;background:var(--panel2);border-radius:99px;min-width:110px;overflow:hidden}
 .lvl i{position:absolute;left:0;top:0;bottom:0;background:var(--a1);border-radius:99px}
 .lvl b{position:absolute;top:0;bottom:0;width:2px;background:var(--warn)}
@@ -218,15 +247,57 @@ canvas{width:100%;display:block}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:760px){.g2{grid-template-columns:1fr}}
 [hidden]{display:none!important}
+@media(max-width:760px){
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0;padding:6px 10px calc(6px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);box-shadow:0 -6px 24px #10182818;flex-wrap:nowrap;gap:6px}
+  nav button{flex:1 1 0;justify-content:center;padding:10px 6px;min-height:44px;font-size:12px;border-radius:14px;box-shadow:none;background:transparent;gap:6px;white-space:nowrap}
+  nav button.on{background:var(--a2);color:var(--on-a2)}
+  .navmenu{display:none!important}
+  footer{padding-bottom:84px}
+}
 @media(max-width:640px){
-  header{padding:16px 14px 4px}
+  header{padding:14px 14px 4px}
   h1{font-size:19px}
-  main{padding:10px 14px 26px}
-  nav{padding:8px 14px 0}
-  .bh{flex-wrap:wrap;padding:16px}
-  .bh .bt{flex:1 1 auto;white-space:normal}
-  .bh .bs{flex:1 1 100%;margin-left:0;padding-left:0;white-space:normal;order:5}
-  .bb{padding:0 16px 16px}
+  main{padding:10px 12px 24px}
+  #kpis{grid-template-columns:1fr;gap:10px}
+  #stKpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kpi{padding:14px 14px 20px;border-radius:16px}
+  .kpi .l{font-size:13px;padding-right:36px}
+  .kpi .v{font-size:24px;margin:6px 0 4px}
+  .kpi .d{font-size:13px}
+  .kpi .plate,.plate{top:10px;right:10px;font-size:10px;padding:3px 7px}
+  .bh{flex-wrap:wrap;padding:14px 16px;min-height:48px}
+  .bh .bt{flex:1 1 auto;white-space:normal;font-size:16px}
+  .bh .bs{flex:1 1 100%;margin-left:0;padding-left:0;white-space:normal;order:5;font-size:13px}
+  .bb{padding:0 14px 16px}
+  .expl,.fig-ex{font-size:14px}
+  .f-ctl button,.ht-ctl button,#abcFilter button,.bar button{min-height:44px;padding:8px 12px;font-size:13px}
+  #tab-stock .bar{gap:8px;padding:12px}
+  #tab-stock .bar>*{flex:1 1 100%}
+  #tab-stock .bar label{justify-content:space-between}
+  #tab-stock .bar input[type=range]{flex:1 1 auto;width:auto}
+  #stTable,#stTable tbody{display:block;width:100%}
+  #stTable tr:first-child{display:none}
+  #stTable tr[data-id]{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;
+    padding:12px;margin-bottom:8px;border:1px solid var(--line);border-radius:16px;background:var(--panel2)}
+  #stTable tr[data-id].sel{border-color:var(--a1);box-shadow:inset 0 0 0 1px var(--a1)}
+  #stTable td{border:0;padding:0;text-align:left}
+  #stTable td:nth-child(1){grid-column:1;grid-row:1;font-weight:600;font-size:14px}
+  #stTable td:nth-child(6){grid-column:2;grid-row:1;justify-self:end}
+  #stTable td:nth-child(2){grid-column:1;grid-row:2;font-size:12px;color:var(--dim)}
+  #stTable td:nth-child(4){grid-column:2;grid-row:2;justify-self:end;font-weight:600;font-size:13px}
+  #stTable td:nth-child(3){grid-column:1 / -1;grid-row:3}
+  #stTable td:nth-child(3) .lvl{width:100%}
+  #stTable td:nth-child(5){grid-column:1;grid-row:4;font-size:12px}
+  #stTable td:nth-child(5)::before{content:"Hátralévő: ";color:var(--dim)}
+  #stTable td:nth-child(5)::after{content:" nap";color:var(--dim)}
+  #stTable td:nth-child(7){grid-column:2;grid-row:4;justify-self:end;font-size:12px}
+  #stTable td:nth-child(7)::before{content:"Küszöb: ";color:var(--dim)}
+  #stTable td:nth-child(8){grid-column:1 / -1;grid-row:5;font-size:13px;color:var(--mute)}
+  #stTable td:nth-child(8)::before{content:"Szállítás: ";color:var(--dim)}
+  #stTable td.act-cell{grid-column:1 / -1;grid-row:6;padding-top:4px}
+  #stTable td.act-cell button{width:100%}
 }
 
 /* ---- hőtérkép */
@@ -348,21 +419,23 @@ canvas{width:100%;display:block}
   <span id="demo" class="badge" hidden>DEMÓ ADAT</span>
   <span class="sp"></span>
   <span id="upd" class="muted"></span>
-  <button id="foldAll" title="Minden blokk összecsukása / kinyitása">Mind csukva</button>
 </header>
 <nav>
-  <button data-tab="sales" class="on"><span class="tab-led"></span>G01 · Forgalom</button>
-  <button data-tab="stock"><span class="tab-led"></span>G02 · Készlet <span id="stockBadge"></span></button>
-  <button data-tab="research"><span class="tab-led"></span>G03 · Elemzések</button>
+  <button data-tab="sales" class="on"><span class="tab-led"></span>Forgalom</button>
+  <button data-tab="stock"><span class="tab-led"></span>Készlet <span id="stockBadge"></span></button>
+  <button data-tab="research"><span class="tab-led"></span>Elemzések</button>
 </nav>
 <div class="filterbar">
   <div class="bar">
-    <span id="quick"><button data-q="today">Ma</button> <button data-q="7">7 nap</button> <button data-q="30">30 nap</button> <button data-q="90">90 nap</button> <button data-q="365">12 hó</button></span>
-    <label class="muted">Tól <input type="date" id="from"></label>
-    <label class="muted">Ig <input type="date" id="to"></label>
-    <label class="muted">Bontás <select id="gran"><option value="auto">Automatikus</option><option value="hour">Óra</option><option value="day">Nap</option><option value="week">Hét</option><option value="month">Hónap</option></select></label>
+    <span id="quick"><button data-q="today">Ma</button> <button data-q="7">Hét</button> <button data-q="30">Hónap</button> <span class="quick-extra"><button data-q="90">90 nap</button> <button data-q="365">12 hó</button></span></span>
+    <span class="filter-extra" id="filterExtra">
+      <label class="muted">Tól <input type="date" id="from"></label>
+      <label class="muted">Ig <input type="date" id="to"></label>
+      <label class="muted">Bontás <select id="gran"><option value="auto">Automatikus</option><option value="hour">Óra</option><option value="day">Nap</option><option value="week">Hét</option><option value="month">Hónap</option></select></label>
+      <button id="csvExport" type="button" class="csv-btn" title="Aktuális szűrés letöltése CSV-ben">CSV letöltés</button>
+    </span>
     <div class="sticky-tools">
-      <button id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" title="Oldalak: G01–G03">☰ <span>Menü</span></button>
+      <button id="filterToggle" type="button" aria-expanded="false" aria-controls="filterExtra" title="További szűrők">Több ▾</button>
       <!-- From Uiverse.io by MRez321 - https://uiverse.io/MRez321/strong-skunk-73
            MIT License, Copyright (c) MRez321 (Reza) -->
       <div class="uv-theme-switch">
@@ -381,143 +454,119 @@ canvas{width:100%;display:block}
           </span>
         </label>
       </div>
-      <div class="navmenu" id="navMenu" aria-label="Oldalak">
-        <button type="button" data-tab="sales" class="on"><span class="tab-led"></span>G01 · Forgalom</button>
-        <button type="button" data-tab="stock"><span class="tab-led"></span>G02 · Készlet</button>
-        <button type="button" data-tab="research"><span class="tab-led"></span>G03 · Elemzések</button>
       </div>
     </div>
   </div>
 </div>
 <main>
+<div id="loadErr" class="err-banner" hidden>
+  <span id="loadErrMsg">Nem sikerült betölteni az adatokat.</span>
+  <button id="retryBtn" type="button">Újrapróbálás</button>
+</div>
 <section id="tab-sales">
   <section class="card blk" data-blk="kpis">
-    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Összesítés</span><span class="bs" id="bsKpis"></span></button></h2>
-    <div class="bb" id="bbKpis"><div id="kpis" class="grid"></div></div>
+    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Mai áttekintés</span><span class="bs" id="bsKpis"></span></button></h2>
+    <div class="bb" id="bbKpis"><div id="daySummary" class="summary-line" hidden></div><div id="kpis" class="grid"></div></div>
   </section>
-  <section class="card blk" data-blk="series">
+  <section class="card blk" data-blk="series" data-collapsed>
     <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt" id="tSeries">Bevétel</span><span class="bs" id="bsSeries"></span></button></h2>
-    <div class="bb" id="bbSeries"><p class="expl">Egy oszlop = a kiválasztott időegység (óra/nap/hét/hónap) <b>összes bevétele</b>. A legmagasabb oszlop más színű. A satírozott oszlop a még le nem zárt mai nap.</p><canvas id="cvSeries"></canvas></div>
+    <div class="bb" id="bbSeries"><p class="expl">Egy oszlop = a kiválasztott időegység (óra/nap/hét/hónap) <b>összes bevétele</b>. A legmagasabb oszlop más színű. A satírozott oszlop a még le nem zárt mai nap.</p><div class="hscroll-cv"><canvas id="cvSeries"></canvas></div></div>
   </section>
-  <div class="g2">
-    <section class="card blk" data-blk="top">
-      <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Top 10 termék (bevétel)</span><span class="bs" id="bsTop"></span></button></h2>
-      <div class="bb" id="bbTop"><p class="expl">A <b>10 legtöbb bevételt hozó termék</b> a kiválasztott időszakban. Minél hosszabb a sáv, annál több pénzt hozott.</p><canvas id="cvTop"></canvas></div>
-    </section>
-    <section class="card blk" data-blk="bottom">
-      <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Leggyengébb 10 termék (bevétel)</span><span class="bs" id="bsBot"></span></button></h2>
-      <div class="bb" id="bbBottom"><p class="expl">A <b>10 legkevesebb bevételt hozó termék</b> (amiből volt eladás). Ezeket érdemes átgondolni: kivenni, átárazni vagy jobban ajánlani.</p><canvas id="cvBot"></canvas><div id="unsold" class="muted"></div></div>
-    </section>
-  </div>
-  <section class="card blk" data-blk="heat">
-    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Domborzati hőtérkép – átlagos bevétel / nap</span><span class="bs" id="bsHeat"></span></button></h2>
-    <div class="bb" id="bbHeat"><p class="expl">Megmutatja, <b>melyik napon és órában mennyi a bevétel</b> átlagosan. Magas „domb” = erős időszak, mély „völgy” = gyenge. Ebből látszik, mikor kell több, mikor kevesebb ember.</p>
-      <div class="ht-sub">Hét napja × óra · egység: Ft/nap · időzóna: Europe/Budapest · 0–8 óra zárva</div>
+  <section class="card blk" data-blk="top" data-collapsed>
+    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Top 10 termék (bevétel)</span><span class="bs" id="bsTop"></span></button></h2>
+    <div class="bb" id="bbTop"><p class="expl">A <b>10 legtöbb bevételt hozó termék</b> a kiválasztott időszakban. Minél hosszabb a sáv, annál több pénzt hozott.</p><canvas id="cvTop"></canvas></div>
+  </section>
+  <section class="card blk" data-blk="heat" data-collapsed>
+    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Forgalmi csúcsidők</span><span class="bs" id="bsHeat"></span></button></h2>
+    <div class="bb" id="bbHeat"><p class="expl">Megmutatja, <b>melyik napon és órában mennyi a bevétel</b> átlagosan. Ebből látszik, mikor van a csúcsidő és mikor kell több vagy kevesebb ember.</p>
+      <div class="ht-sub">Hét napja × óra · egység: Ft/nap · 0–8 óra zárva</div>
       <div class="ht-ctl">
         <span role="group" aria-label="Nézet" style="display:flex;gap:4px">
-          <button type="button" data-htview="3d" class="on" aria-pressed="true">3D domborzat</button>
-          <button type="button" data-htview="2d" aria-pressed="false">Sima 2D</button>
+          <button type="button" data-htview="2d" class="on" aria-pressed="true">Hőtérkép</button>
           <button type="button" data-htview="cells" aria-pressed="false">Cellás</button>
         </span>
-        <label class="muted" title="Csak a 2D nézetekben; keskeny celláknál ezer Ft/nap (pl. 84e = 84 000 Ft/nap)"><input type="checkbox" id="htLbl" checked> Számok</label>
-        <label class="muted"><input type="checkbox" id="htIso" checked> Szintvonal</label>
-        <label class="muted">Magasság <input type="range" id="htH" min="0.3" max="2" step="0.05" value="1"> <b id="htHV">1,0×</b></label>
-        <label class="muted">Paletta <select id="htPal">
-          <option value="porkolo">Téma szerinti</option>
-          <option value="nitroMelyseg">Nitro mélység</option>
-          <option value="nitroHo">Nitro hő</option>
-          <option value="viridis">Viridis</option>
-          <option value="cividis">Cividis</option>
-          <option value="magma">Magma</option>
-          <option value="terep">Terep</option>
-          <option value="szurke">Szürke</option>
-          <option value="custom">Egyéni…</option>
-        </select></label>
-        <span id="htCustom" hidden style="display:flex;gap:4px">
-          <input type="color" id="htC1" value="#21406a" aria-label="Egyéni paletta alsó szín">
-          <input type="color" id="htC2" value="#007899" aria-label="Egyéni paletta középső szín">
-          <input type="color" id="htC3" value="#fcaf17" aria-label="Egyéni paletta felső szín">
-        </span>
-        <button type="button" id="htReset">Nézet vissza</button>
+        <label class="muted" title="Keskeny celláknál ezer Ft/nap (pl. 84e = 84 000 Ft/nap)"><input type="checkbox" id="htLbl" checked> Számok</label>
       </div>
-      <div id="htBox" data-view="3d"></div>
+      <div id="htBox" data-view="2d"></div>
       <div id="htLeg"></div>
       <div class="ht-ins" id="htIns"></div>
       <div class="ht-src" id="htSrc"></div>
       <details class="ht-tbl" id="htTbl"></details>
     </div>
   </section>
-  <div class="g2">
-    <section class="card blk" data-blk="groups">
-      <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Főcsoportok</span><span class="bs" id="bsGroups"></span></button></h2>
-      <div class="bb" id="bbGroups"><p class="expl">A <b>bevétel megoszlása főcsoportok között</b>: minél nagyobb a szelet, annál nagyobb része a forgalomnak.</p><canvas id="cvDonut"></canvas><div id="donutLeg" class="legend"></div></div>
-    </section>
-    <section class="card blk" data-blk="cats">
+  <details class="more-blk" id="salesMore">
+    <summary>További részletek (kategóriák, eloszlás, napi mutatók)</summary>
+    <div class="g2">
+      <section class="card blk" data-blk="bottom" data-collapsed>
+        <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Leggyengébb 10 termék (bevétel)</span><span class="bs" id="bsBot"></span></button></h2>
+        <div class="bb" id="bbBottom"><p class="expl">A <b>10 legkevesebb bevételt hozó termék</b> (amiből volt eladás). Ezeket érdemes átgondolni: kivenni, átárazni vagy jobban ajánlani.</p><canvas id="cvBot"></canvas><div id="unsold" class="muted"></div></div>
+      </section>
+      <section class="card blk" data-blk="groups" data-collapsed>
+        <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Főcsoportok</span><span class="bs" id="bsGroups"></span></button></h2>
+        <div class="bb" id="bbGroups"><p class="expl">A <b>bevétel megoszlása főcsoportok között</b>: minél nagyobb a szelet, annál nagyobb része a forgalomnak.</p><canvas id="cvDonut"></canvas><div id="donutLeg" class="legend"></div></div>
+      </section>
+    </div>
+    <section class="card blk" data-blk="cats" data-collapsed>
       <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">8 legnagyobb kategória</span><span class="bs" id="bsCats"></span></button></h2>
       <div class="bb" id="bbCats"><p class="expl">A <b>8 legnagyobb termékkategória</b> bevétele. Megmutatja, mi viszi a boltot (pl. kávé, sör, bor).</p><canvas id="cvCats"></canvas></div>
     </section>
-  </div>
-  <section class="card blk" data-blk="waiters">
-    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Pincér-összevetés</span><span class="bs" id="bsWaiters"></span></button></h2>
-    <div class="bb" id="bbWaiters"><div class="wrap"><table id="waiters"></table></div></div>
-  </section>
-  <section class="card blk" data-blk="dist">
-    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Eloszlás – számlaérték és napi bevétel (F1 · F2)</span><span class="bs" id="bsDist"></span></button></h2>
-    <div class="bb" id="bbDist">
-      <div class="f-ctl"><span class="muted">Nézet:</span>
-        <span role="group" aria-label="Eloszlás nézet" style="display:flex;gap:4px">
-          <button type="button" data-vmode="rain" class="on" aria-pressed="true">Raincloud</button>
-          <button type="button" data-vmode="violin" aria-pressed="false">Sima violin</button>
-        </span>
-        <span class="muted" id="vmHint">felhő + doboz + nyers pöttyök</span></div>
-      <div class="g2">
-        <div class="fig">
-          <div class="fig-cap"><b>F1</b> Számlaérték napszakonként</div>
-          <p class="fig-ex">Soronként egy <b>óra</b>: hány Ft-os számlák jellemzők abban az órában. A „felhő” vastagabb ott, ahol több számla van; a doboz a középső 50%, a függőleges vonal a medián.</p>
-          <canvas id="cvF1" role="img" aria-label="Violin-diagram: a számlák értékének eloszlása óránként"></canvas>
+    <section class="card blk" data-blk="dist" data-collapsed>
+      <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Számlaérték és napi bevétel eloszlása</span><span class="bs" id="bsDist"></span></button></h2>
+      <div class="bb" id="bbDist">
+        <div class="f-ctl"><span class="muted">Nézet:</span>
+          <span role="group" aria-label="Eloszlás nézet" style="display:flex;gap:4px">
+            <button type="button" data-vmode="rain" class="on" aria-pressed="true">Részletes</button>
+            <button type="button" data-vmode="violin" aria-pressed="false">Egyszerű</button>
+          </span>
+          <span class="muted" id="vmHint">sűrűség + középső 50% + egyedi számlák</span></div>
+        <div class="g2">
+          <div class="fig">
+            <div class="fig-cap">Számlaérték napszakonként</div>
+            <p class="fig-ex">Soronként egy <b>óra</b>: mekkora számlák jellemzők abban az órában. A doboz a középső 50%-ot, a függőleges vonal a középértéket mutatja.</p>
+            <canvas id="cvF1" role="img" aria-label="A számlák értékének eloszlása óránként"></canvas>
+          </div>
+          <div class="fig">
+            <div class="fig-cap">Napi bevétel a hét napja szerint</div>
+            <p class="fig-ex">Soronként a <b>hét egy napja</b>: milyen napi bevételek fordulnak elő. Így látszik, melyik nap erősebb és melyik ingadozik jobban.</p>
+            <canvas id="cvF2" role="img" aria-label="A napi bevétel eloszlása a hét napjai szerint"></canvas>
+          </div>
         </div>
-        <div class="fig">
-          <div class="fig-cap"><b>F2</b> Napi bevétel a hét napja szerint</div>
-          <p class="fig-ex">Soronként a <b>hét egy napja</b>: milyen napi bevételek fordulnak elő. Széles felhő = ez a tipikus; a doboz a középső 50%, a vonal a medián. Így látszik, melyik nap erősebb és melyik ingadozik jobban.</p>
-          <canvas id="cvF2" role="img" aria-label="Violin-diagram: a napi bevétel eloszlása a hét napjai szerint"></canvas>
-        </div>
+        <div class="fig-src" id="distSrc"></div>
       </div>
-      <div class="fig-src" id="distSrc"></div>
-    </div>
-  </section>
-  <section class="card blk" data-blk="swarm">
-    <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Rajzás – napi kosárérték és alkoholarány (F3 · F4)</span><span class="bs" id="bsSwarm"></span></button></h2>
-    <div class="bb" id="bbSwarm">
-      <div class="f-ctl">
-        <label class="muted">F3 csoportosítás
-          <select id="f3Group"><option value="pincer">Pincér szerint</option><option value="szerep">Szerep szerint</option><option value="egyutt">Együtt</option></select>
-        </label>
-        <span role="group" aria-label="F3 színezés" style="display:flex;gap:4px">
-          <button type="button" data-f3color="szerep" class="on" aria-pressed="true">Szín: szerep</button>
-          <button type="button" data-f3color="idopont" aria-pressed="false">Szín: fizetési idő</button>
-        </span>
-        <span class="muted" id="swarmHint">pötty = egy nap · méret = aznap értékű fizetés · szín = szerep (F3) / hétvége (F4)</span>
-      </div>
-      <div class="g2">
-        <div class="fig">
-          <div class="fig-cap"><b>F3</b> Napi kosárérték pincérenként</div>
-          <p class="fig-ex">Egy pötty = egy nap (hosszú időszaknál egy hét). Jobbra = <b>nagyobb átlagos számla</b> fizetésenként. A pötty mérete a fizetések száma. A csoportosítással pincérenként, szerepenként vagy egyben is nézheted.</p>
-          <div class="sw-stage" id="stageF3"><canvas id="cvF3" role="img" aria-label="Rajzás-diagram: napi kosárérték pincérenként"></canvas><div class="tip" id="tipF3"></div></div>
-          <div class="legend" id="lgF3"></div>
-          <div class="fig-src" id="f3Err"></div>
+    </section>
+    <section class="card blk" data-blk="swarm" data-collapsed>
+      <h2><button class="bh" type="button"><span class="chev" aria-hidden="true"></span><span class="bt">Napi kosárérték és alkoholarány</span><span class="bs" id="bsSwarm"></span></button></h2>
+      <div class="bb" id="bbSwarm">
+        <div class="f-ctl">
+          <label class="muted">Csoportosítás
+            <select id="f3Group"><option value="pincer">Felszolgáló szerint</option><option value="szerep">Szerep szerint</option><option value="egyutt">Együtt</option></select>
+          </label>
+          <span role="group" aria-label="Színezés" style="display:flex;gap:4px">
+            <button type="button" data-f3color="szerep" class="on" aria-pressed="true">Szín: szerep</button>
+            <button type="button" data-f3color="idopont" aria-pressed="false">Szín: fizetési idő</button>
+          </span>
+          <span class="muted" id="swarmHint">pötty = egy nap · méret = fizetések száma</span>
         </div>
-        <div class="fig">
-          <div class="fig-cap"><b>F4</b> Alkoholarány nap</div>
-          <p class="fig-ex">Egy pötty = egy nap. Jobbra = <b>a bevétel nagyobb része alkoholból jött</b> (0–100%). Soronként a hét egy napja; a szín megmutatja, hétköznap vagy hétvége volt.</p>
-          <div class="sw-stage" id="stageF4"><canvas id="cvF4" role="img" aria-label="Rajzás-diagram: az alkoholarány a hét napjai szerint"></canvas><div class="tip" id="tipF4"></div></div>
-          <div class="legend" id="lgF4"></div>
-          <div class="fig-src" id="f4Err"></div>
+        <div class="g2">
+          <div class="fig">
+            <div class="fig-cap">Napi kosárérték felszolgálónként</div>
+            <p class="fig-ex">Egy pötty = egy nap (hosszú időszaknál egy hét). Jobbra = <b>nagyobb átlagos számla</b> fizetésenként.</p>
+            <div class="sw-stage" id="stageF3"><canvas id="cvF3" role="img" aria-label="Napi kosárérték felszolgálónként"></canvas><div class="tip" id="tipF3"></div></div>
+            <div class="legend" id="lgF3"></div>
+            <div class="fig-src" id="f3Err"></div>
+          </div>
+          <div class="fig">
+            <div class="fig-cap">Alkoholarány napok szerint</div>
+            <p class="fig-ex">Egy pötty = egy nap. Jobbra = <b>a bevétel nagyobb része alkoholból jött</b> (0–100%).</p>
+            <div class="sw-stage" id="stageF4"><canvas id="cvF4" role="img" aria-label="Az alkoholarány a hét napjai szerint"></canvas><div class="tip" id="tipF4"></div></div>
+            <div class="legend" id="lgF4"></div>
+            <div class="fig-src" id="f4Err"></div>
+          </div>
         </div>
+        <div class="fig-src" id="swarmSrc"></div>
       </div>
-      <div class="fig-src" id="swarmSrc"></div>
-    </div>
-  </section>
-
+    </section>
+  </details>
 </section>
 <section id="tab-research" hidden>
   <section class="card blk" data-blk="basket">
@@ -1276,9 +1325,12 @@ function prep(cv,h){const d=Math.min(window.devicePixelRatio||1,2),w=cv.clientWi
 const FONT='11px "Inter", system-ui, sans-serif';
 const FONT_T='600 15px "Inter", system-ui, sans-serif';
 function hook(cv){if(cv._h)return;cv._h=1;const tip=$('tip');
-  cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),h=cv._hit&&cv._hit(e.clientX-r.left,e.clientY-r.top);
+  const show=e=>{const r=cv.getBoundingClientRect(),h=cv._hit&&cv._hit(e.clientX-r.left,e.clientY-r.top);
     if(!h){tip.style.display='none';return}tip.innerHTML=h;tip.style.display='block';
-    tip.style.left=Math.max(4,Math.min(e.clientX+14,window.innerWidth-tip.offsetWidth-6))+'px';tip.style.top=Math.max(4,e.clientY+14)+'px'});
+    tip.style.left=Math.max(4,Math.min(e.clientX+14,window.innerWidth-tip.offsetWidth-6))+'px';
+    tip.style.top=Math.max(4,Math.min(e.clientY+14,window.innerHeight-tip.offsetHeight-8))+'px'};
+  cv.addEventListener('pointermove',show);
+  cv.addEventListener('pointerdown',show);
   cv.addEventListener('pointerleave',()=>{tip.style.display='none'})}
 function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p}
 function lerpHex(a,b,t){const p=s=>{s=s.replace('#','');if(s.length===3)s=s.split('').map(x=>x+x).join('');return[0,2,4].map(i=>parseInt(s.slice(i,i+2),16)||0)};const x=p(a),y=p(b);return'rgb('+x.map((v,i)=>Math.round(v+(y[i]-v)*t)).join(',')+')'}
@@ -2734,13 +2786,17 @@ function bind(){
     document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
     document.querySelectorAll('#navMenu button').forEach(x=>x.classList.toggle('on',x.dataset.tab===tab));
     ['sales','stock','research'].forEach(t=>{const s=$('tab-'+t);if(s)s.hidden=t!==tab});
-    redraw()});
-  /* ragadó segédgombok: az Uiverse téma-váltó + a nav gombjait hívó fülmenü */
+    $('tip').style.display='none';
+    redraw();if(window.innerWidth<=760&&window.scrollTo)window.scrollTo({top:0,behavior:'smooth'})});
+  /* ragadó segédgombok: az Uiverse téma-váltó + a nav gombjait hívó fülmenü + mobil szűrőkapcsoló */
   const toggleTheme=()=>{const d=document.documentElement,n=themeNow()==='dark'?'light':'dark';
     d.setAttribute('data-theme',n);store.set('csiga_theme',n);syncRocker();redrawAll()};
   $('uv-theme-checkbox').onchange=()=>{const cb=$('uv-theme-checkbox');if(cb.checked!==(themeNow()==='dark'))toggleTheme()};
-  const navToggle=$('navToggle'),menu=$('navMenu'),bar=document.querySelector?document.querySelector('.filterbar'):null;
+  const navToggle=$('navToggle'),filterToggle=$('filterToggle'),menu=$('navMenu'),bar=document.querySelector?document.querySelector('.filterbar'):null;
   const closeMenu=()=>{if(bar&&bar.removeAttribute)bar.removeAttribute('data-nav-open');navToggle.setAttribute('aria-expanded','false')};
+  if(filterToggle)filterToggle.onclick=()=>{if(!bar)return;const open=!bar.hasAttribute('data-filters-open');
+    bar.toggleAttribute('data-filters-open',open);filterToggle.setAttribute('aria-expanded',String(open));
+    filterToggle.textContent=open?'Szűrők ▴':'Szűrők ▾'};
   navToggle.onclick=e=>{e.stopPropagation();if(!bar)return;
     const open=!bar.hasAttribute('data-nav-open');
     bar.toggleAttribute('data-nav-open',open);navToggle.setAttribute('aria-expanded',String(open))};
@@ -2749,6 +2805,7 @@ function bind(){
     if(navBtn)navBtn.click();closeMenu()});
   if(document.addEventListener){
     document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#navMenu')))closeMenu()});
+    document.addEventListener('pointerdown',e=>{if(e.target&&e.target.tagName!=='CANVAS')$('tip').style.display='none'});
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
   }
   /* a hamburger csak letekerve jelenik meg; feltekerve a felső fül-sor látszik */
