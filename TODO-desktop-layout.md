@@ -1,7 +1,7 @@
 # TODO – Café Csiga dashboard v13.1: desktop layout
 
-> Élő lépésnapló · frissítve: 2026-12-08 22:00 CET · branch: `desktop-layout`
-> A 0–4. és 6. pont elkészült; az **5. pont vizuális része (képernyőképek)** nyitva maradt, mert a környezetben nincs böngésző.
+> Élő lépésnapló · frissítve: 2026-12-08 22:35 CET · branch: `desktop-layout`
+> A 0–6. pont elkészült. Csak a **valódi Firefox / iPhone Safari / Android Chrome kézi ellenőrzése** maradt hátra (a környezetben csak Chromium volt elérhető).
 
 ## Állapot / azonosítók
 
@@ -38,7 +38,8 @@
 - [x] Szűrősáv egy sor, `flex-wrap:nowrap`; 1024–1279 között a ritkább bontás/CSV rejtve, 1280+ minden látszik.
 - [x] Készlet: desktop `<table class="st-table">` (név/készlet/minimum/állapot/napi fogyás/teendő), 5 rendezhető `th[data-sort]`, `#stSort` kibővítve; mobilon `.st-item` lista változatlan.
 - [x] Felszolgálói nézet: waiters + swarm két oszlopban, upsell teljes sor.
-- [x] `DESKTOP_OPEN=new Set(['series','top','heat','bottom'])` + `applyColl()`: ezek desktopon alapból nyitva, ha nincs mentett felhasználói döntés; „Részletek” zárva marad.
+- [x] `DESKTOP_OPEN=new Set(['series','top','heat','bottom','sttable','waiters','swarm'])` + `applyColl()`: ezek desktopon alapból nyitva, ha nincs mentett felhasználói döntés; „További részletek” gyűjtők zárva maradnak.
+- [x] `placeFocalBlocks()`: a „Leggyengébb 10 termék” a Top testvére desktopon (2 oszlop), mobilon visszakerül a Részletekbe. 1600+ -on a gyengébb listája 2 oszlopot ölel fel; a felszolgálói kosárábrák szintén 2 oszlopot (1+2 a 3-ból).
 
 ## 3. Grafikonok és szövegek — KÉSZ ✅
 
@@ -53,25 +54,22 @@
 - [x] `100vw` csak a `margin-left:calc(...)` képletben szerepel (nemelem szélesség); `.hscroll-cv` desktopon `overflow:visible`.
 - [x] `#upd` a fejlécben; footer vékony sáv.
 
-## 5. Tesztelés — RÉSZBEN ⚠️
+## 5. Tesztelés — KÉSZ ✅ (Chromium; valódi Firefox/mobil eszköz még kézi)
 
 - [x] `python3 -m unittest discover -s tests` → 26/26 OK.
 - [x] `node tests/dashboard_harness.js` → 5 új v13.1-check OK; 1 ismert HIBA maradt: „ABC kumulált 80,13% / 95,01%”, v13.0 előtt is fennállt (élő adathoz kötött).
 - [x] `node --check` a beágyazott JS-re → OK; CSS zárójel-egyensúly 415/415.
-- [ ] **Képernyőképek 375 / 768 / 1024 / 1280 / 1440 / 1920 / 2560 px** → `archive/screenshots/v13.1/`. A mappa létezik, de üres. A környezetben nincs Chrome/Firefox/Playwright/Puppeteer (a `pip download playwright` sem ért el hálózatot). Ha a hálózat/böngésző elérhető:
-  ```bash
-  python3 -m pip install playwright && python3 -m playwright install chromium
-  python3 -m generator.serve   # localhost:8000
-  # headless screenshot script: 7 szélesség, teljes oldal (full_page)
-  ```
-- [ ] Vizuális ellenőrzés (horizontális scroll, levágás, átfedés, nav takarás) Chrome + Firefox desktop, iPhone Safari + Android Chrome mobil — ehhez képernyőkép kell; jelenleg **nem elvégezhető**.
+- [x] **Képernyőképek 375 / 768 / 1024 / 1280 / 1440 / 1920 / 2560 px** → `archive/screenshots/v13.1/` (a felhasználó telepítette a Playwright-ot: `/tmp/opencode/pwvenv/bin/python`). Van még `-stock`, `-research`, `-staff` desktopon, `-stock` mobilon, és egy 30 napos hőtérképes kép; mérések: `layout-checks.json`.
+- [x] Playwright/Chromiumvizsgálat: minden szélességen `scrollWidth==clientWidth`, 0 túlcsorduló elem, 0 JS-hiba; nav nem takar tartalmat (a 375-ös `navOverlapMain` a fix alsó sáv miatt várható; a footer `padding-bottom:84px`).
+- [x] Hőtérkép 480/490/560 px (30 napos nézetben 3D WebGL-vel renderel), menümátrix 480 px / teljes szélesség.
+- [ ] Valódi Firefox desktop, iPhone Safari és Android Chrome mobil ellenőrzése – ehhez külön eszköz kell; a mobil CSS változatlan.
 
 ## 6. Átadás — KÉSZ ✅ (képek nélkül)
 
 - [x] `CHANGES.md`: v13.1 szakasz, fájl/szabály/miért táblázat.
 - [x] `archive/dashboard-v13.0-20261208-2129/ROLLBACK.md`: v13.0 visszaállítás + a ténylegesen megváltozott fájlok.
-- [x] Commitok a `desktop-layout` branch-en: `7741636` (archív állapot) → `93accec` (verzió + lépésnapló) → `02e4155` (1–6. pont: CSS/JS/teszt/dokumentáció).
-- [x] Az archívum `checksums.sha256` és `.tar.gz` frissítve a módosított `ROLLBACK.md` miatt; `sha256sum -c` minden fájlra OK.
+- [x] Commitok a `desktop-layout` branch-en: `7741636` (archív állapot) → `93accec` (verzió + lépésnapló) → `02e4155` (1–6. pont) → `4a46104` (TODO). A képek utáni utolsó javítások (fő blokkok nyitása, `placeFocalBlocks`, dokumentáció) még commitolandók.
+- [x] Az archívum `checksums.sha256` és `.tar.gz` frissítve a módosított `ROLLBACK.md` miatt; `sha256sum -c` minden fájlra OK. A `screenshots/` kívül esik az archívum `source/`-án, de a `.tar.gz`-be bekerül.
 
 ## Figyelembe veendő döntések
 

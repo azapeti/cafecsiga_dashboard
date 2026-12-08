@@ -49,12 +49,13 @@ Cél: a ≥1024 px-es nézet ne „felnagyított telefon” legyen. A mobil (≤
 | Navigáció | A meglévő fix bal oldalsáv (≥1024 px) marad; az alsó tabbar továbbra is csak `@media(max-width:760px)`-ben él | Nem takarja a tartalmat, mobilon változatlan. |
 | Szűrősáv | Desktopon `.filterbar .bar{flex-wrap:nowrap}`, `#filterToggle{display:none}`, `.filter-extra` inline flex; 1024–1279 px között a bontás és a CSV rejtve | Egy sor, „Több” kinyitva is elfér; 1024 px-en a 208 px oldalsáv miatt kevesebb a hely. |
 | Készlet | `renderStock()` desktopon `<table class="st-table">`-t renderel (név, készlet, minimum, állapot, napi fogyás, teendő), mobilon változatlan `.st-item` lista; új `th[data-sort]` fejlécek (név/készlet/minimum/állapot/napi fogyás) + `#stSort` új opciói és kattintásos rendezés | Asztali gépen áttekinthető, rendezhető táblázat; mobilon marad az érintésbarát lista. |
-| Alapból nyitott blokkok | `DESKTOP_OPEN=new Set(['series','top','heat','bottom'])`, `applyColl()` desktopon ezeket nyitja, ha nincs elmentett felhasználói döntés; töréspontváltáskor újra alkalmazza | Bevétel-idősor, csúcsidők, top/leggyengébb termékek látszanak; a „Részletek” blokkok zárva maradnak. |
-| Ábrák mérete | `prep()` desktopon minimum 320 px magasság (menümátrix `#cvMatrix`: 480 px), `.ht-stage canvas` 480–560 px; `.hscroll-cv` desktopon nem görget, `canvas{min-width:0}` | Nincs levágott ábra és nincs vízszintes görgetés asztali gépen. |
+| Alapból nyitott blokkok | `DESKTOP_OPEN=new Set(['series','top','heat','bottom','sttable','waiters','swarm'])`, `applyColl()` desktopon ezeket nyitja, ha nincs elmentett felhasználói döntés; `placeFocalBlocks()` a „Leggyengébb 10 termék” blokkot desktopon a Top mellé teszi, mobilon vissza a Részletekbe; töréspontváltáskor mindkettő újra alkalmazódik | A fő blokkok (idősor, csúcsidők, top/leggyengébb termékek, készlet-tábla, pincér-tábla + kosárábrák) látszanak; a „További részletek” gyűjtők zárva maradnak. |
+| Ábrák mérete | `prep()` desktopon minimum 320 px magasság (menümátrix `#cvMatrix`: mérve 480 px, ~1070/1470 px szélességben), `.ht-stage canvas` mérve 480–560 px; `.hscroll-cv` desktopon nem görget, `canvas{min-width:0}` | Nincs levágott ábra és nincs vízszintes görgetés asztali gépen. |
 | Újrarajzolás | A meglévő `window.resize → redraw` mellé `ResizeObserver` a `<main>`-re (3 px-es változási küszöbbel, 150 ms debounce-szal); töréspontváltáskor `applyColl()` + `redraw()` | A canvas/SVG ábrák követik a konténer szélességét. |
 | Szöveg / tooltip | Desktopon törzs 15 px, `.expl` 16 px / `max-width:75ch`, `.fig-ex` 15 px; a hover tooltipot a meglévő `pointermove` kezeli kattintás nélkül; a „Sima 2D” gomb keretet és vastag betűt kap | Olvashatóság és felfedezhetőség; mobilon az érintéses tooltip marad. |
 | Lábléc | `footer` desktopon vékony, felső vonallal tagolt sáv, azonos konténer-margóval; „Utolsó frissítés” továbbra is a fejlécben | Ne lógjon külön sorba. |
 | Tesztek | `tests/dashboard_harness.js`: 5 új ellenőrzés (verzió, töréspontok/KPI-grid, rendezhető asztali táblázat, desktop alapnyitás, resize/újrarajzolás) | A desktop viselkedés is ellenőrzött marad. |
+| Képernyőképek | `archive/screenshots/v13.1/`: 375/768/1024/1280/1440/1920/2560 px + készlet/elemzések/felszolgálói nézetek desktopon, és `layout-checks.json` mérések | Minden töréspont rögzítve Chrome/Chromium headless-szel; a mérések alapján nincs horizontális görgetés, nincs túlcsordulás, a nav nem takar tartalmat. |
 
 Visszaállítás: `archive/dashboard-v13.0-20261208-2129/ROLLBACK.md`. Részletes lépésnapló: `TODO-desktop-layout.md`.
 
@@ -70,6 +71,14 @@ Visszaállítás: `archive/dashboard-v13.0-20261208-2129/ROLLBACK.md`. Részlete
 - `node tests/dashboard_harness.js` → az új v13.1-ellenőrzések rendben; egyetlen HIBA maradt: „ABC kumulált 80,13% / 95,01% (részleges nap nélkül)”. Ez a v13.0 archiválásakor is fennállt, élő adatokhoz kötött, nem a desktop-layout okozta.
 - `node --check` a beágyazott szkriptre → szintaktikailag tiszta.
 - A `<style>` blokk kapcsos zárójel-egyensúlya: 415/415; 14 `@media` blokk.
-- Helyi kiszolgálás: `python3 -m generator.serve` → `GET /` 200.
+- Helyi kiszolgálás: `python3 -m generator.serve 8123` → `GET /` 200, `GET /data/manifest.json` 200.
 
-**Nyitott pont:** a környezetben nincs telepített Chrome/Firefox/headless böngésző, ezért a 375/768/1024/1280/1440/1920/2560 px-es képernyőképek még nem készültek el. A célmappa: `archive/screenshots/v13.1/` (létrehozva). Amint böngésző elérhető, ott kell tárolni a képeket; addig a vizuális ellenőrzés (horizontális görgetés, levágott ábra, átfedés, nav takarás) nem elvégezhető.
+**Vizuális ellenőrzés (Playwright + Chromium, headless, 2026-12-08):**
+
+- Képek: `archive/screenshots/v13.1/dashboard-{375,768,1024,1280,1440,1920,2560}.png`, kiegészítve `-stock`, `-research`, `-staff` (desktop), `-stock` (375), valamint egy 30 napos `dashboard-1440-heatmap-30d.png`; mérések: `layout-checks.json`.
+- Minden szélességen: `scrollWidth == clientWidth` (nincs horizontális görgetés), `overflowCount = 0`, nincs JS-hiba.
+- KPI-oszlopok: 1 (375), 2 (768), 4 (1024+); KPI-érték 24 px mobilon, 34 px 1024–1440, 38 px 1600+; a fül-rács 2 oszlop 1024–1440, 3 oszlop 1920+.
+- Hőtérkép vászonmagasság: 480 (1024/1280), 490 (1440), 560 (1920/2560); 30 napos tartományban a 3D domborzat ténylegesen megjelenik (`data-view="3d"`, WebGL-hiba nélkül).
+- Menümátrix: 480 px magas, 1070 px (1440) / 1470 px (1920) széles, teljes konténer-szélességben.
+- A mobilos `navOverlapMain=true` a fix alsó sáv miatt várható; a lábléc `padding-bottom:84px`-el és az alsó sáv nem takarja el a tartalmat.
+- Chrome/Firefox asztali és iPhone Safari/Android Chrome mobil külön kézi ellenőrzése még hátra van (a környezetben csak Chromium érhető el); a mobilos CSS változatlan, így az kockázat minimális.

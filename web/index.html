@@ -532,6 +532,10 @@ img,canvas,svg{max-width:100%}
   #tab-sales>#salesMore>summary{grid-column:1/-1}
   #tab-sales>#salesMore>.g2{grid-column:span 2}
   #tab-sales>#salesMore>[data-blk=cats],#tab-sales>#salesMore>[data-blk=dist]{grid-column:3}
+  /* két kis blokk a három oszlopban: 1 + 2 oszlop, így nem marad üres rés */
+  #tab-sales>[data-blk=bottom]{grid-column:span 2}
+  #tab-research>[data-blk=weather]{grid-column:1/-1}
+  #tab-staff>[data-blk=swarm]{grid-column:span 2}
   .kpi .v{font-size:38px}
 }
 </style>
@@ -2992,13 +2996,22 @@ function collState(){try{const v=JSON.parse(store.get(COLL)||'{}');return v&&typ
 function setColl(k,v){const s=collState();if(v)s[k]=1;else delete s[k];store.set(COLL,JSON.stringify(s))}
 /* alapértelmezés: a HTML-ben data-collapsed jelölt ábrák zárva; desktopon a fő blokkok nyitva.
    A felhasználó korábbi, elmentett döntése mindkét nézetben felülírja az alapértelmezést. */
-const DESKTOP_OPEN=new Set(['series','top','heat','bottom']);
+const DESKTOP_OPEN=new Set(['series','top','heat','bottom','sttable','waiters','swarm']);
 function applyColl(){const s=collState();
   document.querySelectorAll('.blk').forEach(b=>{
     const saved=b.dataset.blk in s;
     const v=saved?!!s[b.dataset.blk]:(b.hasAttribute('data-collapsed')&&!(DESKTOP()&&DESKTOP_OPEN.has(b.dataset.blk)));
     b.toggleAttribute('data-collapsed',v);
     const btn=b.querySelector('.bh');if(btn)btn.setAttribute('aria-expanded',String(!v))})}
+/* A „Leggyengébb 10 termék” a Top testvére: desktopon a gridben, mobilon a Részletekben. */
+function placeFocalBlocks(){
+  if(!document.querySelector)return;
+  const sales=document.getElementById('tab-sales'),top=document.querySelector('#tab-sales [data-blk=top]'),
+    bottom=document.querySelector('[data-blk=bottom]'),g2=document.querySelector('#salesMore>.g2');
+  if(!sales||!top||!bottom||!g2)return;
+  if(DESKTOP()){if(bottom.parentNode!==sales)sales.insertBefore(bottom,top.nextSibling)}
+  else if(bottom.parentNode!==g2)g2.insertBefore(bottom,g2.firstChild)
+}
 function bindColl(){
   document.querySelectorAll('.blk').forEach(b=>{const btn=b.querySelector('.bh'),body=b.querySelector('.bb');if(!btn)return;
     if(body&&body.id)btn.setAttribute('aria-controls',body.id);
@@ -3083,7 +3096,7 @@ function bind(){
   const retry=$('retryBtn');if(retry)retry.onclick=()=>{const b=$('loadErr');if(b)b.hidden=true;refresh(false)};
   let t=null,wasDesktop=DESKTOP();
   window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{
-    const now=DESKTOP();if(now!==wasDesktop){wasDesktop=now;applyColl()}
+    const now=DESKTOP();if(now!==wasDesktop){wasDesktop=now;placeFocalBlocks();applyColl()}
     redraw()},120)});
   /* a konténer szélességének változása (pl. oldalsáv/grid átrendeződés) is újrarajzolja az ábrákat */
   if(typeof ResizeObserver==='function'&&document.querySelector){
@@ -3094,7 +3107,7 @@ function bind(){
   const th=store.get('csiga_theme');if(th)document.documentElement.setAttribute('data-theme',th);
   syncRocker();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S.man)redrawAll();else setTimeout(()=>{if(S.man)redrawAll()},400)});
-  bindHT();bindColl()}
+  placeFocalBlocks();bindHT();bindColl()}
 function chrome(){
   const m=S.man;$('demo').hidden=!m.demo;$('upd').textContent='Utolsó frissítés: '+m.generated_at.slice(11,16);
   $('foot').textContent=m.attribution+' · adat: '+m.first_date+' – '+m.last_payment_ts.slice(0,10)+' · '+DASH_VERSION}
