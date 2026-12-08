@@ -442,6 +442,98 @@ img,canvas,svg{max-width:100%}
   .fig-src{font-size:14px}
   #tab-staff .card{margin-bottom:12px}
 }
+
+/* ===== v13.1: asztali és nagy kijelzős elrendezés =====
+   A mobil (≤760 px) szabályok érintetlenek: minden új szabály min-width: 761/1024/1600. */
+@media (min-width:761px){
+  body{font-size:15px}
+  .expl{max-width:75ch;font-size:16px}
+  .fig-ex{max-width:75ch;font-size:15px}
+  .summary-line{font-size:17px;max-width:75ch}
+  #kpis,#stKpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1024px){
+  :root{--rail:240px;--gutter:28px}
+  /* középre igazított konténer; az oldalsáv (208px + 16px) balra marad */
+  header,main,.filterbar,footer{
+    margin-left:calc(var(--rail) + max(0px,(100vw - var(--rail) - 1600px)/2));
+    margin-right:auto;width:auto;max-width:1600px;box-sizing:border-box;
+    padding-left:var(--gutter);padding-right:var(--gutter)}
+  header{padding-top:20px;padding-bottom:8px}
+  main{padding-top:16px;padding-bottom:24px}
+  h1{font-size:26px}
+  .bh .bt{font-size:19px}
+  .kpi .l,.kpi .d{font-size:14px}
+  .kpi .v{font-size:34px}
+  td{font-size:15px}
+  th{font-size:13px}
+  .muted,.legend span,.fig-src,.ht-sub,.ht-ins,.bk-note,.bk-note li,.bk-q,.bk-row-h,.bk-scale-t,.bk-axis,.bk-legend{font-size:14px}
+  /* kártyák: 4 KPI egy sorban */
+  #kpis,#stKpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  /* ábrák: két oszlop, a széles ábrák teljes sort foglalnak */
+  #tab-sales,#tab-research,#tab-stock,#tab-staff{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+  #tab-sales>*,#tab-research>*,#tab-stock>*,#tab-staff>*{min-width:0}
+  #tab-sales>.card,#tab-research>.card,#tab-stock>.card,#tab-staff>.card{margin-bottom:0}
+  #tab-sales #salesMore,#tab-research #researchMore{margin:0}
+  .g2{gap:16px}
+  .g2>.card,.g2>.fig{margin-bottom:0;min-width:0}
+  #tab-sales>[data-blk=kpis],#tab-sales>[data-blk=series],#tab-sales>[data-blk=heat],#tab-sales>#salesMore,
+  #tab-research>[data-blk=basket],#tab-research>[data-blk=abc],#tab-research>[data-blk=waterfall],
+  #tab-research>[data-blk=matrix],#tab-research>[data-blk=wxmix],#tab-research>#researchMore,
+  #tab-stock>#stAlert,#tab-stock>.bar,#tab-stock>#stWhatBox,#tab-stock>[data-blk=stkpis],
+  #tab-stock>[data-blk=sttable],#tab-stock>[data-blk=stchart],
+  #tab-staff>.summary-line,#tab-staff>[data-blk=upsell]{grid-column:1/-1}
+  /* felszolgálói nézet: táblázat + ábrák két oszlopban */
+  #tab-staff>[data-blk=waiters],#tab-staff>[data-blk=swarm]{grid-column:auto}
+  /* szűrősáv: egyetlen sor, a „Több” tartalma is-inline-ban */
+  .filterbar .bar{flex-wrap:nowrap;gap:10px;padding:8px 0}
+  .filterbar #quick{flex-wrap:nowrap;gap:5px}
+  .filterbar #quick button{padding:6px 10px;font-size:12px}
+  .filter-extra{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;width:auto}
+  #filterToggle{display:none}
+  .filterbar input[type=date],.filterbar select{padding:6px 8px;font-size:12px}
+  .filterbar #from,.filterbar #to{min-width:112px;width:112px}
+  .filterbar #gran{width:118px}
+  .filterbar .csv-btn{padding:6px 10px;font-size:11px}
+  .sticky-tools{margin-left:auto}
+  /* ábrák: nagyobb magasság, nincs belső vízszintes görgetés */
+  .hscroll-cv{overflow:visible}
+  .hscroll-cv canvas{min-width:0}
+  .ht-stage canvas{height:clamp(480px,34vw,560px)}
+  #bbHeat [data-htview="2d"]{border:1px solid var(--line-strong);background:var(--panel);font-weight:600}
+  /* készlet: táblázat nézet (a mobi lista renderelése változatlan) */
+  #stTable{display:block;width:100%;overflow-x:auto}
+  #stTable>table{width:100%;min-width:600px;border-collapse:collapse}
+  #stTable th.s{cursor:pointer;user-select:none;white-space:nowrap}
+  #stTable th.s:hover{color:var(--ink)}
+  #stTable th[aria-sort]:not([aria-sort="none"]){color:var(--a1)}
+  #stTable th .sort-ind{font-size:10px;margin-left:2px}
+  #stTable td{padding:8px 10px;font-size:14px}
+  #stTable tr[data-id]:hover,#stTable tr.sel{background:var(--panel2)}
+  #stTable td.act-cell{white-space:nowrap}
+  #stTable td.act-cell .btn-ordered{min-height:36px}
+  #stTable .st-bar{display:inline-flex;align-items:center;gap:8px;min-width:120px}
+  #stTable .st-bar .lvl{min-width:64px;width:80px;flex:0 0 auto}
+  /* lábléc: vékony sáv, nem külön lógó sor */
+  footer{border-top:1px solid var(--line);padding-top:12px;padding-bottom:16px;font-size:13px}
+}
+@media (min-width:1024px) and (max-width:1279px){
+  /* 1024 px-en a bal oldalsáv miatt kevesebb a hely: a ritkábban használt vezérlők rejtve */
+  .filter-extra .f-gran,.filterbar #csvExport{display:none}
+  .filterbar #from,.filterbar #to{min-width:104px;width:104px}
+  .filterbar #quick button{padding:6px 8px}
+}
+@media (min-width:1600px){
+  /* kis blokkok 3 oszlopban; a széles ábrák továbbra is teljes sort ölelnek fel */
+  #tab-sales,#tab-research,#tab-stock,#tab-staff{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #tab-sales>#salesMore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  #tab-sales>#salesMore>summary{grid-column:1/-1}
+  #tab-sales>#salesMore>.g2{grid-column:span 2}
+  #tab-sales>#salesMore>[data-blk=cats],#tab-sales>#salesMore>[data-blk=dist]{grid-column:3}
+  .kpi .v{font-size:38px}
+}
 </style>
 </head>
 <body>
@@ -465,7 +557,7 @@ img,canvas,svg{max-width:100%}
     <span class="filter-extra" id="filterExtra">
       <label class="muted">Tól <input type="date" id="from"></label>
       <label class="muted">Ig <input type="date" id="to"></label>
-      <label class="muted">Bontás <select id="gran"><option value="auto">Automatikus</option><option value="hour">Óra</option><option value="day">Nap</option><option value="week">Hét</option><option value="month">Hónap</option></select></label>
+      <label class="muted f-gran">Bontás <select id="gran"><option value="auto">Automatikus</option><option value="hour">Óra</option><option value="day">Nap</option><option value="week">Hét</option><option value="month">Hónap</option></select></label>
       <button id="csvExport" type="button" class="csv-btn" title="Aktuális szűrés letöltése CSV-ben">CSV letöltés</button>
     </span>
     <div class="sticky-tools">
@@ -851,7 +943,7 @@ img,canvas,svg{max-width:100%}
     <input id="stSearch" type="search" placeholder="Keresés névre">
     <select id="stStatus"><option value="">Minden állapot</option><option>RENDELNI KELL</option><option>ELFOGYOTT</option><option>RENDELVE</option><option>OK</option></select>
     <select id="stCat"><option value="">Minden kategória</option></select>
-    <select id="stSort"><option value="urg">Sürgősség szerint</option><option value="name">Név szerint</option><option value="pct">Szint szerint</option><option value="days">Hátralévő napok szerint</option></select>
+    <select id="stSort"><option value="urg">Sürgősség szerint</option><option value="name">Név szerint</option><option value="pct">Készlet szerint</option><option value="thr">Minimum szerint</option><option value="st">Állapot szerint</option><option value="daily">Napi fogyás szerint</option><option value="days">Hátralévő napok szerint</option></select>
     <label class="crit-tog"><input type="checkbox" id="stCritical"> Csak kritikus</label>
   </div>
   <details class="more-blk" id="stWhatBox">
@@ -1411,8 +1503,12 @@ const lb=(a,x)=>{let l=0,h=a.length;while(l<h){const m=(l+h)>>1;if(a[m][0]<x)l=m
 const rng=(a,x,y)=>a.slice(lb(a,x),lb(a,y+1));
 
 // ---- canvas segédek
-function prep(cv,h){const d=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth||600;cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return{c,w,h}}
+function prep(cv,h){
+  /* asztali gépen az ábrák nagyobbak: 320–420 px, a menümátrix 480 px+ */
+  if(DESKTOP()&&h>150)h=cv&&cv.id==='cvMatrix'?Math.max(h,480):Math.max(h,320);
+  const d=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth||600;cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return{c,w,h}}
 const MOBILE=()=>!!(typeof matchMedia==='function'&&matchMedia('(max-width:760px)').matches);
+const DESKTOP=()=>!!(typeof matchMedia==='function'&&matchMedia('(min-width:1024px)').matches);
 const FONT=(MOBILE()?'14px':'12px')+' "Inter", system-ui, sans-serif';
 const FONT_T=(MOBILE()?'600 16px':'600 15px')+' "Inter", system-ui, sans-serif';
 function hook(cv){if(cv._h)return;cv._h=1;const tip=$('tip');
@@ -2830,14 +2926,34 @@ function renderStock(){
   if(sel&&sel.options.length<=1)cats.forEach(c=>{const o=document.createElement('option');o.textContent=c;sel.appendChild(o)});
   let list=rows.filter(r=>(!ST.status||r.st===ST.status)&&(!ST.cat||r.it.category===ST.cat)&&(!ST.q||r.it.name.toLowerCase().includes(ST.q.toLowerCase()))&&(!ST.critical||r.st==='RENDELNI KELL'||r.st==='ELFOGYOTT'));
   const U={'ELFOGYOTT':0,'RENDELNI KELL':1,'RENDELVE':2,'OK':3};
-  list.sort(ST.sort==='name'?(a,b)=>a.it.name.localeCompare(b.it.name,'hu'):ST.sort==='pct'?(a,b)=>a.it.pct-b.it.pct:ST.sort==='days'?(a,b)=>(a.it.days_left==null?1e9:a.it.days_left)-(b.it.days_left==null?1e9:b.it.days_left):(a,b)=>U[a.st]-U[b.st]||a.it.pct-b.it.pct);
-  $('stTable').innerHTML=list.map(r=>{const it=r.it,o=it.open_order;
-    return'<div class="st-item'+(ST.sel===it.id?' sel':'')+'" data-id="'+it.id+'" tabindex="0">'
+  const cmp=ST.sort==='name'?(a,b)=>a.it.name.localeCompare(b.it.name,'hu')
+    :ST.sort==='pct'?(a,b)=>a.it.pct-b.it.pct
+    :ST.sort==='thr'?(a,b)=>a.thr-b.thr
+    :ST.sort==='st'?(a,b)=>U[a.st]-U[b.st]||a.it.pct-b.it.pct
+    :ST.sort==='daily'?(a,b)=>(a.it.avg_daily_ml_14d||0)-(b.it.avg_daily_ml_14d||0)
+    :ST.sort==='days'?(a,b)=>(a.it.days_left==null?1e9:a.it.days_left)-(b.it.days_left==null?1e9:b.it.days_left)
+    :(a,b)=>U[a.st]-U[b.st]||a.it.pct-b.it.pct;
+  list.sort(cmp);
+  const rowHtml=(r,desktop)=>{const it=r.it,o=it.open_order,btn='<button type="button" class="btn-ordered'+(r.ordered?' done':'')+'" data-order="'+it.id+'">'+(r.ordered?'Rendelve ✓':'Rendelve')+'</button>';
+    if(!desktop)return'<div class="st-item'+(ST.sel===it.id?' sel':'')+'" data-id="'+it.id+'" tabindex="0">'
       +'<span class="nm">'+esc(it.name)+'</span><span class="stt"><span class="pill p-'+PILL[r.st]+'">'+r.st+'</span></span>'
       +'<span class="cat">'+esc(it.category)+'</span><span class="pct">'+dec(it.pct,1)+'% · min. '+r.thr+'%</span>'
       +'<span class="lvlbox"><div class="lvl"><i style="width:'+Math.min(100,it.pct)+'%"></i><b style="left:'+r.thr+'%"></b></div></span>'
       +'<span class="meta">'+(it.days_left==null?'Hátralévő: –':dec(it.days_left,1)+' nap')+(o?' · szállítás: '+esc(o.expected_ts.slice(0,10)):'')+'</span>'
-      +'<span class="act"><button type="button" class="btn-ordered'+(r.ordered?' done':'')+'" data-order="'+it.id+'">'+(r.ordered?'Rendelve ✓':'Rendelve')+'</button></span></div>'}).join('');
+      +'<span class="act">'+btn+'</span></div>';
+    /* asztali táblázat: név, készlet, minimum, állapot, napi fogyás, teendő */
+    return'<tr data-id="'+it.id+'" tabindex="0"'+(ST.sel===it.id?' class="sel"':'')+'>'
+      +'<td><b>'+esc(it.name)+'</b><div class="muted">'+esc(it.category)+'</div></td>'
+      +'<td class="n">'+dec(it.pct,1)+'% · '+fmt(it.current_ml)+' ml <span class="st-bar"><span class="lvl"><i style="width:'+Math.min(100,it.pct)+'%"></i><b style="left:'+r.thr+'%"></b></span></span></td>'
+      +'<td class="n">'+r.thr+'% · '+fmt(Math.round(r.thr*it.full_ml/100))+' ml</td>'
+      +'<td><span class="pill p-'+PILL[r.st]+'">'+r.st+'</span></td>'
+      +'<td class="n">'+fmt(it.avg_daily_ml_14d||0)+' ml/nap<div class="muted">'+(it.days_left==null?'–':dec(it.days_left,1)+' nap')+'</div></td>'
+      +'<td class="act-cell">'+btn+(o?'<div class="muted">Szállítás: '+esc(o.expected_ts.slice(0,10))+'</div>':'')+'</td></tr>'};
+  if(DESKTOP()){
+    const th=(k,label)=>'<th class="s" data-sort="'+k+'" scope="col" aria-sort="'+(ST.sort===k?'ascending':'none')+'">'+label+(ST.sort===k?' <span class="sort-ind">▲</span>':'')+'</th>';
+    $('stTable').innerHTML='<table class="st-table"><thead><tr>'+th('name','Név')+th('pct','Készlet')+th('thr','Minimum')+th('st','Állapot')+th('daily','Napi fogyás')+'<th scope="col">Teendő</th></tr></thead><tbody>'
+      +list.map(r=>rowHtml(r,true)).join('')+'</tbody></table>';
+  }else $('stTable').innerHTML=list.map(r=>rowHtml(r,false)).join('');
   if(ST.sel==null&&s.items.length)ST.sel=(list[0]||rows[0]).it.id;
   $('bsStTable').textContent=cnt('RENDELNI KELL')+' rendelni kell · '+cnt('RENDELVE')+' rendelve · '+cnt('ELFOGYOTT')+' elfogyott'+(list.length<rows.length?' · '+list.length+'/'+rows.length+' látszik':'');
   stockChart()}
@@ -2874,9 +2990,13 @@ function stockChart(){
 const COLL='csiga_collapse';
 function collState(){try{const v=JSON.parse(store.get(COLL)||'{}');return v&&typeof v==='object'?v:{}}catch(e){return{}}}
 function setColl(k,v){const s=collState();if(v)s[k]=1;else delete s[k];store.set(COLL,JSON.stringify(s))}
-/* alapértelmezés: a HTML-ben data-collapsed jelölt ábrák zárva; a felhasználói döntés felülírja */
+/* alapértelmezés: a HTML-ben data-collapsed jelölt ábrák zárva; desktopon a fő blokkok nyitva.
+   A felhasználó korábbi, elmentett döntése mindkét nézetben felülírja az alapértelmezést. */
+const DESKTOP_OPEN=new Set(['series','top','heat','bottom']);
 function applyColl(){const s=collState();
-  document.querySelectorAll('.blk').forEach(b=>{const v=b.dataset.blk in s?!!s[b.dataset.blk]:b.hasAttribute('data-collapsed');
+  document.querySelectorAll('.blk').forEach(b=>{
+    const saved=b.dataset.blk in s;
+    const v=saved?!!s[b.dataset.blk]:(b.hasAttribute('data-collapsed')&&!(DESKTOP()&&DESKTOP_OPEN.has(b.dataset.blk)));
     b.toggleAttribute('data-collapsed',v);
     const btn=b.querySelector('.bh');if(btn)btn.setAttribute('aria-expanded',String(!v))})}
 function bindColl(){
@@ -2940,6 +3060,10 @@ function bind(){
   $('stSearch').oninput=e=>{ST.q=e.target.value;renderStock()};$('stStatus').onchange=e=>{ST.status=e.target.value;renderStock()};$('stCat').onchange=e=>{ST.cat=e.target.value;renderStock()};$('stSort').onchange=e=>{ST.sort=e.target.value;renderStock()};
   $('stWhat').oninput=e=>{ST.what=+e.target.value;store.set('csiga_what',ST.what);renderStock()};
   const pick=e=>{
+    const head=e.target.closest&&e.target.closest('th[data-sort]');
+    if(head){ST.sort=head.dataset.sort;const sel=$('stSort');
+      if(sel&&Array.from(sel.options).some(o=>o.value===ST.sort))sel.value=ST.sort;
+      renderStock();return}
     const btn=e.target.closest&&e.target.closest('[data-order]');
     if(btn){const id=+btn.dataset.order,set=orderedIds();set.has(id)?set.delete(id):set.add(id);
       store.set(ORDERED_KEY,JSON.stringify([...set]));renderStock();return}
@@ -2957,7 +3081,16 @@ function bind(){
       a.download='csiga_'+ds(R.from)+'_'+ds(R.to)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}catch(e){}
   };
   const retry=$('retryBtn');if(retry)retry.onclick=()=>{const b=$('loadErr');if(b)b.hidden=true;refresh(false)};
-  let t=null;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(redraw,120)});
+  let t=null,wasDesktop=DESKTOP();
+  window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{
+    const now=DESKTOP();if(now!==wasDesktop){wasDesktop=now;applyColl()}
+    redraw()},120)});
+  /* a konténer szélességének változása (pl. oldalsáv/grid átrendeződés) is újrarajzolja az ábrákat */
+  if(typeof ResizeObserver==='function'&&document.querySelector){
+    const mainEl=document.querySelector('main');let lastW=0,rT=null;
+    if(mainEl)new ResizeObserver(es=>{const w=Math.round(es[0].contentRect.width);
+      if(lastW&&Math.abs(w-lastW)<3)return;lastW=w;clearTimeout(rT);rT=setTimeout(redraw,150)}).observe(mainEl)
+  }
   const th=store.get('csiga_theme');if(th)document.documentElement.setAttribute('data-theme',th);
   syncRocker();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S.man)redrawAll();else setTimeout(()=>{if(S.man)redrawAll()},400)});

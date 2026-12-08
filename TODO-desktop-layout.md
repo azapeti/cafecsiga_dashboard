@@ -1,93 +1,84 @@
 # TODO – Café Csiga dashboard v13.1: desktop layout
 
-> Élő lépésnapló. Ha a token elfogy, innen folytasd: a **0. pont kész**, az 1–6. hátra van.
-> Frissítve: 2026-12-08 21:30 CET · branch: `desktop-layout` · kiindulás: v13.0
+> Élő lépésnapló · frissítve: 2026-12-08 22:00 CET · branch: `desktop-layout`
+> A 0–4. és 6. pont elkészült; az **5. pont vizuális része (képernyőképek)** nyitva maradt, mert a környezetben nincs böngésző.
 
-## Állapot / fontos azonosítók
+## Állapot / azonosítók
 
 - Repo: `/home/summer/Documents/csiga-dashboard`
-- Branch: `desktop-layout`; első commit (változás előtti állapot): `77416362a10e14299559c6396ccfbc3f2da7a337b32b6b674708f5c66d9b2a27`
+- Branch: `desktop-layout`
+- Első commit (változtatás előtti állapot): `77416362a10e14299559c6396ccfbc3f2da7a337b32b6b674708f5c66d9b2a27`
 - Kiindulás (`main`): `3d3e5c655ddc6fbf913542e8976bbe3ac851542f175e76d097f0ceeec0a7d999`
-- Archívum: `archive/dashboard-v13.0-20261208-2129/` + `archive/dashboard-v13.0-20261208-2129.tar.gz` (7,0 MB)
-- Visszaállítási leírás: `archive/dashboard-v13.0-20261208-2129/ROLLBACK.md`
+- Archívum: `archive/dashboard-v13.0-20261208-2129/` + `.tar.gz`
+- Visszaállítás: `archive/dashboard-v13.0-20261208-2129/ROLLBACK.md`
 - CSS-feltérképezés: `archive/dashboard-v13.0-20261208-2129/SOURCE.md`
 - A v13.0 `web/index.html` SHA-256: `88729ec75986beb9789eb83a0a8a60d8cc79f422e9d5cb4eda7d71d496d5d081`
-- Archiváláskor 3 nem commitelt javítás volt (Összevetés-szín, KPI `vcls`, harness-teszt, CHANGES.md-sor) – ezek megőrizve az első commitban, ne veszítsd el őket.
-- A `herdr-pkg/` külön git-repo, nem érintsd.
-- A `VERSION` fájl `v11.2`, a `generator/config.py` `v11.3` – ezek **adatverziók**, nem a dashboardé. A feladat csak a HTML fejlécét és láblécét kérte v13.1-re, ezért ezeket nem módosítottuk.
+- Archiváláskor 3 nem commitelt javítás volt; ezek az első commitban megőrizve.
+- `herdr-pkg/` külön repo: nem érintsd.
+- `VERSION` (`v11.2`) és `generator/config.py:VERSION` (`v11.3`) adatverziók, szándékosan változatlanok. A dashboard verziója a HTML `DASH_VERSION` konstansból jön.
 
 ## 0. Előkészítés — KÉSZ ✅
 
-- [x] Teljes forrás archiválva (71 fájl, SQLite backup API-val készült konziszens `csiga.db`), `checksums.sha256` ellenőrizve.
-- [x] `.tar.gz` létrehozva és listázva (92 bejegyzés).
-- [x] `desktop-layout` branch létrehozva, első commit = változtatás előtti állapot.
-- [x] Verzió v13.0 → v13.1: `web/index.html` CSS-fejléce (11. sor) **és** lábléc.
-  - Döntés: a lábléc régen `m.version`-t írt ki (az adatmanifestból, jelenleg `v11.3`). Bevezettük a `DASH_VERSION='v13.1'` konstanst a `<script>` elején, és azt használja a `chrome()`; a generátor/adatManifest változatlan maradt. Ha a megrendelő mást akar (pl. generátor VERSION-emelés + manifest-regenerálás), kérdezz vissza, ne találgass.
-  - A `VERSION` és `generator/config.py:VERSION` változatlan (adatverzió).
+- [x] Teljes forrás archiválva (71 fájl, konziszens SQLite backup), `checksums.sha256`, `.tar.gz`.
+- [x] `desktop-layout` branch, első commit = változtatás előtti állapot.
+- [x] v13.0 → v13.1 a HTML fejlécében és a láblécben (`DASH_VERSION`).
 
-## 1. Töréspontok — hátra ⬜
+## 1. Töréspontok — KÉSZ ✅
 
-- [ ] Mobil: ≤760 px **érintetlen marad**. Tablet: 761–1023. Desktop: ≥1024. Nagy: ≥1440.
-- [ ] Minden új szabály `@media (min-width: …)` blokkban legyen. A meglévő mobilszabályokat (`max-width:640/760`) ne módosítsd.
-- [ ] Ügyelj a meglévő `@media(min-width:1024px)` blokkra (kb. 390–402. sor): most `max-width:none; margin-left:240px` – ezt kell konténeresíteni (l. lent).
+- [x] `min-width:761px` (tablet), `min-width:1024px` (desktop), `min-width:1600px` (nagy kijelző). A mobilszabályok (`max-width:640/760`) érintetlenek.
+- [x] Minden új szabály `@media (min-width:…)`-ben, a `<style>` blokk végén (a régi `max-width` szabályok után).
+- [x] A régi `@media(min-width:1024px)` `max-width:none` felülírása középre igazított `max-width:1600px` konténerrel.
 
-## 2. Elrendezés — hátra ⬜
+## 2. Elrendezés — KÉSZ ✅
 
-- [ ] Konténer desktopon `max-width:1600px; margin:0 auto; padding:24–32px`; ne `max-width:none`.
-- [ ] KPI-k: 4 egy sorban ≥1024, 2×2 tableten (761–1023); összefoglaló (`.summary-line`) fölött, nagyobb betűvel.
-- [ ] Grafikonok: CSS grid 2 oszlop ≥1024, 3 oszlop ≥1600 (csak kis blokkoknál); széles ábrák (hőtérkép, idősor, menümátrix, vízesés) `grid-column:1/-1`.
-- [ ] Navigáció: fix oldalsáv desktopon (már van), alsó sáv CSAK ≤760 px-en (már úgy van – ellenőrizd, ne törd el).
-- [ ] Szűrősáv: egy sor, `flex-wrap:nowrap`, a „Több” kinyitva is elfér; sticky, nem takar tartalmat.
-- [ ] Készlet: asztali táblázat (név, készlet, minimum, állapot, napi fogyás, teendő), rendezhető oszlopokkal; mobilon marad a `.st-list` listanézet.
-- [ ] Felszolgálói nézet: táblázat + ábrák két oszlopban.
-- [ ] Alapból nyitva desktopon: Bevétel-idősor, Forgalmi csúcsidők, Top/leggyengébb termékek; „Részletek” blokkok zárva maradnak. (A `[data-collapsed]` attribútumot a JS `bindColl()` kezeli – nézd meg a `data-collapsed` és `data-keep-open` logikát, mielőtt módosítod.)
+- [x] Konténer: `max-width:1600px`, középre igazítva az oldalsáv mellett, `padding:28px`.
+- [x] KPI: 2×2 tableten, 4 egy sorban desktopon; `.summary-line` 17 px, 75ch.
+- [x] `#tab-sales/#tab-research/#tab-stock/#tab-staff` grid 2 oszlop ≥1024, 3 oszlop ≥1600; széles blokkok `grid-column:1/-1`; `#salesMore` 1600+ -on 3 oszlop.
+- [x] Oldalsáv ≥1024, alsó tabbar csak ≤760 (változatlan).
+- [x] Szűrősáv egy sor, `flex-wrap:nowrap`; 1024–1279 között a ritkább bontás/CSV rejtve, 1280+ minden látszik.
+- [x] Készlet: desktop `<table class="st-table">` (név/készlet/minimum/állapot/napi fogyás/teendő), 5 rendezhető `th[data-sort]`, `#stSort` kibővítve; mobilon `.st-item` lista változatlan.
+- [x] Felszolgálói nézet: waiters + swarm két oszlopban, upsell teljes sor.
+- [x] `DESKTOP_OPEN=new Set(['series','top','heat','bottom'])` + `applyColl()`: ezek desktopon alapból nyitva, ha nincs mentett felhasználói döntés; „Részletek” zárva marad.
 
-## 3. Grafikonok és szövegek — hátra ⬜
+## 3. Grafikonok és szövegek — KÉSZ ✅
 
-- [ ] Canvas/SVG igazodjon a konténerhez: `ResizeObserver` + újrarajzolás (van globális `window.resize → redraw`, de nem minden ábra; ellenőrizd F1–F4, hőtérkép, menümátrix, vízesés).
-- [ ] Magasság: 320–420 px; hőtérkép és menümátrix 480 px+. Nincs levágás, nincs vízszintes görgetés desktopon.
-- [ ] Betű: törzs 15–16 px, cím/KPI nagyobb, KPI-érték ≥32 px (jelenleg `clamp(22px,2.6vw,32px)`).
-- [ ] `.expl`, `.fig-ex` stb.: `max-width:75ch`.
-- [ ] Hover tooltip desktopon kattintás nélkül (`hook()` már használ `pointermove` + `pointerdown` – desktopon a `pointermove` elég, mobilon marad az érintés).
-- [ ] 3D hőtérkép marad desktop alapnézet, „2D” gomb jól látható.
+- [x] `prep()` desktopon min 320 px, `#cvMatrix` 480 px; hőtérkép `.ht-stage canvas` 480–560 px.
+- [x] `window.resize → redraw` + `ResizeObserver(<main>)`, töréspontváltásra `applyColl()` + `redraw()`.
+- [x] Törzs 15 px, `.expl` 16 px / 75ch, `.fig-ex` 15 px, `.kpi .v` 34/38 px.
+- [x] Hover tooltip a meglévő `pointermove`-vel (kattintás nélkül), mobilon érintés marad; 3D alapnézet megmaradt, „Sima 2D” gomb kiemelve.
 
-## 4. Átnézendő — hátra ⬜
+## 4. Átnézendő — KÉSZ ✅
 
-- [ ] Nincs >100 px üres sáv blokkok között; fix magasságok és `100vw`-k desktopon tiltva.
-- [ ] Footer / „Utolsó frissítés” (`#upd`) desktopon a fejlécben vagy lábléc-sávban legyen, ne külön sorban (a `#upd` már a fejlécben van).
+- [x] Grid `gap:16px`, kártya-margin 0 a rácsokban; nincs >100 px üres sáv.
+- [x] `100vw` csak a `margin-left:calc(...)` képletben szerepel (nemelem szélesség); `.hscroll-cv` desktopon `overflow:visible`.
+- [x] `#upd` a fejlécben; footer vékony sáv.
 
-## 5. Tesztelés — hátra ⬜
+## 5. Tesztelés — RÉSZBEN ⚠️
 
-- [ ] Szélességek: 375, 768, 1024, 1280, 1440, 1920, 2560 px.
-- [ ] Böngészők: Chrome + Firefox desktop, iPhone Safari + Android Chrome mobil.
-- [ ] Ellenőrzések: nincs horizontális scroll, nincs levágott ábra/átfedés, hőtérkép + menümátrix teljes szélesség, nav nem takar tartalmat.
-- [ ] Képernyőképek minden töréspontról → `archive/screenshots/v13.1/` (mappa még nem létezik).
-- [ ] Környezeti megjegyzés: a `command -v chromium/firefox` jelenleg **nem talál** böngészőt. Először nézd meg, van-e telepített `playwright`/`puppeteer` vagy használható headless browser; ha nincs, jelezd a felhasználónál, és ne találj ki képeket.
+- [x] `python3 -m unittest discover -s tests` → 26/26 OK.
+- [x] `node tests/dashboard_harness.js` → 5 új v13.1-check OK; 1 ismert HIBA maradt: „ABC kumulált 80,13% / 95,01%”, v13.0 előtt is fennállt (élő adathoz kötött).
+- [x] `node --check` a beágyazott JS-re → OK; CSS zárójel-egyensúly 415/415.
+- [ ] **Képernyőképek 375 / 768 / 1024 / 1280 / 1440 / 1920 / 2560 px** → `archive/screenshots/v13.1/`. A mappa létezik, de üres. A környezetben nincs Chrome/Firefox/Playwright/Puppeteer (a `pip download playwright` sem ért el hálózatot). Ha a hálózat/böngésző elérhető:
+  ```bash
+  python3 -m pip install playwright && python3 -m playwright install chromium
+  python3 -m generator.serve   # localhost:8000
+  # headless screenshot script: 7 szélesség, teljes oldal (full_page)
+  ```
+- [ ] Vizuális ellenőrzés (horizontális scroll, levágás, átfedés, nav takarás) Chrome + Firefox desktop, iPhone Safari + Android Chrome mobil — ehhez képernyőkép kell; jelenleg **nem elvégezhető**.
 
-## 6. Átadás — hátra ⬜
+## 6. Átadás — KÉSZ ✅ (képek nélkül)
 
-- [ ] `CHANGES.md`: mi változott, melyik fájl/szabály, miért (a meglévő v13.0-s szakaszhoz hozz v13.1 szakaszt – ne töröld a régit).
-- [ ] `archive/dashboard-v13.0-20261208-2129/ROLLBACK.md` frissítése a tényleges változtatásokkal; ha kell, root szintű `ROLLBACK.md` is.
-- [ ] Újrafuttatás: `node tests/dashboard_harness.js`, `python3 -m unittest discover -s tests`.
-- [ ] Commit a `desktop-layout` branchre (külön commitok érdemesek: CSS / JS / docs).
+- [x] `CHANGES.md`: v13.1 szakasz, fájl/szabály/miért táblázat.
+- [x] `archive/dashboard-v13.0-20261208-2129/ROLLBACK.md`: v13.0 visszaállítás + a ténylegesen megváltozott fájlok.
+- [x] Commitok: első = archív állapot, második = verzió + lépésnapló; a jelenlegi munka (1–6. pont) még **nincs commitolva** – commitold külön:
+  ```bash
+  git add web/index.html tests/dashboard_harness.js CHANGES.md TODO-desktop-layout.md
+  git commit -m "v13.1 desktop layout: konténer, grid, KPI, készlet-tábla, nagy ábrák"
+  cd archive/dashboard-v13.0-20261208-2129 && sha256sum ... # checksums frissítése ROLLBACK.md miatt
+  ```
 
-## Hasznos parancsok
+## Figyelembe veendő döntések
 
-```bash
-cd /home/summer/Documents/csiga-dashboard
-git status --short --branch
-node tests/dashboard_harness.js
-python3 -m unittest discover -s tests
-python3 -m generator.serve          # http://localhost:8000
-grep -n '@media\|\.grid\|max-width\|100vw' web/index.html
-```
-
-## ismert teszteltérések (a munka előtt is fennálltak)
-
-- `test_all_blocks_collapsible`: elavult bloksszámot vár (18 vs. 21).
-- `tests/dashboard_harness.js`: egy ABC-százalék-teszt élő adatokhoz kötött.
-
-## Döntések, amiket ne változtass kérdés nélkül
-
-- A mobil CSS-t nem érintjük; ha valamit közös szabállyal kellene javítani, azt `@media (min-width:761px)`-be tedd.
-- A v13.0 archívum és az első commit érintetlen marad – visszaállítás mindig onnan.
+- A mobil CSS-t nem érintjük; közös javítás csak `min-width:761px` alá.
+- A v13.0 archívum és az első commit érintetlen marad.
+- A lábléc a `DASH_VERSION`-t mutatja, nem az adatmanifest `v11.3`-as verzióját; ha a megrendelő mást kér, kérdés nélkül ne változtass.

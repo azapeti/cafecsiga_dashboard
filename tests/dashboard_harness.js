@@ -229,5 +229,11 @@ vm.createContext(sb); vm.runInContext(code, sb);
   chk('tartományváltás animációt indít', rafQ.length > 0);
   sb.__now = 500; sb.__flushRAF(4);
   chk('animáció lefut, görgetés megmarad', !!sb.__scroll && sb.__scroll[1] === 444 && rafErr.length === 0);
+  // v13.1 desktop-layout
+  chk('v13.1 a fejlécben és a láblécben', /\(v13\.1\)/.test(html) && /DASH_VERSION='v13\.1'/.test(html) && /\+DASH_VERSION/.test(html));
+  chk('desktop töréspontok és 4 oszlopos KPI', /@media\s*\(min-width:761px\)/.test(html) && /@media\s*\(min-width:1024px\)/.test(html) && /@media\s*\(min-width:1600px\)/.test(html) && /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/.test(html));
+  chk('készlet desktop táblázat rendezhető oszlopokkal', /<table class="st-table">/.test(els.stTable.innerHTML) && /data-sort="name"/.test(els.stTable.innerHTML) && /data-sort="daily"/.test(els.stTable.innerHTML));
+  chk('desktopon a fő blokkok alapból nyitva', /DESKTOP_OPEN=new Set\(\['series','top','heat','bottom'\]\)/.test(html));
+  chk('ábrák újrarajzolása resize és konténer-változás esetén', /window\.addEventListener\('resize'/.test(html) && /new ResizeObserver/.test(html));
   console.log(ok ? '\nMINDEN ELLENŐRZÉS RENDBEN' : '\nVAN HIBA'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error('KIVÉTEL', e); process.exit(1); });

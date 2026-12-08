@@ -34,6 +34,30 @@ A dashboard továbbra is független a Csiga PWA-tól; a PWA-ban semmi nem válto
 - Az **Összevetés** kártyán a nagy százalékérték kap színt: növekedésnél zöld (▲ +x%), csökkenésnél piros (▼ −x%); a leírás sor már nem színezett.
 - A hőtérkép **3D domborzat** nézete visszakerült a nézetválasztóba. Desktopon ez az alapnézet, mobilon a 2D marad; a „Sima 2D” és a „Cellás” továbbra is választható. A régi, csak 2D/cellás felületről mentett beállítást egyszeri átállás semlegesíti, hogy desktopon a 3D jelenjen meg.
 
+## v13.1 – asztali / nagy kijelzős elrendezés (2026-12-08, branch `desktop-layout`)
+
+Cél: a ≥1024 px-es nézet ne „felnagyított telefon” legyen. A mobil (≤760 px) CSS-t nem érintettük: minden új szabály `@media (min-width:761px)`, `(min-width:1024px)` vagy `(min-width:1600px)` blokkban van, és a szabályok a stíluslap **végén** vannak, így felülírják a korábbi alapértelmezéseket.
+
+| Terület | Változás (fájl / szabály) | Miért |
+|---|---|---|
+| Verzió | `web/index.html`: CSS-fejléc `v13.1`; új `DASH_VERSION='v13.1'` konstans, amit a `chrome()` a láblécbe ír a `m.version` (adatverzió, `v11.3`) helyett | A kért verziószám megjelenjen a láblécben is anélkül, hogy az adatgenerátor verzióját és a manifestet megváltoztatnánk. |
+| Konténer | `@media (min-width:1024px)`: `header, main, .filterbar, footer` → `max-width:1600px`, középre igazítva a bal oldalsáv mellett (`margin-left:calc(240px + max(0px,(100vw - 240px - 1600px)/2))`), oldalt 28 px padding; a régi `max-width:none` felülírva | 1440 px felett ne nyúljon szét teljes szélességben; 24–32 px belső margó. |
+| Töréspontok | Új `min-width:761px` (tablet), `min-width:1024px` (desktop), `min-width:1600px` (nagy kijelző) szabályok | A mobilszabályok érintetlenek maradnak; a táblázat/grid csak a megfelelő szélességtől él. |
+| KPI-k | `#kpis, #stKpis` → `repeat(2,…)` tableten, `repeat(4,…)` desktopon; `.kpi .v` 34 px (1600 px felett 38 px); `.summary-line` 17 px, `max-width:75ch` | Négy kártya egy sorban, nagyobb számok, olvasható összefoglaló. |
+| Grafikon-rács | `#tab-sales, #tab-research, #tab-stock, #tab-staff` → CSS grid 2 oszlop ≥1024 px-en, 3 oszlop ≥1600 px-en; a széles blokkok (idősor, hőtérkép, kosár, ABC, vízesés, menümátrix, részletek, készlet) `grid-column:1/-1`; `#salesMore` 1600 px felett 3 oszlopos | A kis blokkok egymás mellé kerülnek, a széles ábrák teljes szélességet kapnak; nincs >100 px üres sáv (közös `gap:16px`, kártya-margin 0). |
+| Felszolgálói nézet | `#tab-staff`: összefoglaló és teljesítmény teljes sor, „Pincér-összevetés” és „Napi kosárérték” két oszlop | Táblázat és ábrák egymás mellett. |
+| Navigáció | A meglévő fix bal oldalsáv (≥1024 px) marad; az alsó tabbar továbbra is csak `@media(max-width:760px)`-ben él | Nem takarja a tartalmat, mobilon változatlan. |
+| Szűrősáv | Desktopon `.filterbar .bar{flex-wrap:nowrap}`, `#filterToggle{display:none}`, `.filter-extra` inline flex; 1024–1279 px között a bontás és a CSV rejtve | Egy sor, „Több” kinyitva is elfér; 1024 px-en a 208 px oldalsáv miatt kevesebb a hely. |
+| Készlet | `renderStock()` desktopon `<table class="st-table">`-t renderel (név, készlet, minimum, állapot, napi fogyás, teendő), mobilon változatlan `.st-item` lista; új `th[data-sort]` fejlécek (név/készlet/minimum/állapot/napi fogyás) + `#stSort` új opciói és kattintásos rendezés | Asztali gépen áttekinthető, rendezhető táblázat; mobilon marad az érintésbarát lista. |
+| Alapból nyitott blokkok | `DESKTOP_OPEN=new Set(['series','top','heat','bottom'])`, `applyColl()` desktopon ezeket nyitja, ha nincs elmentett felhasználói döntés; töréspontváltáskor újra alkalmazza | Bevétel-idősor, csúcsidők, top/leggyengébb termékek látszanak; a „Részletek” blokkok zárva maradnak. |
+| Ábrák mérete | `prep()` desktopon minimum 320 px magasság (menümátrix `#cvMatrix`: 480 px), `.ht-stage canvas` 480–560 px; `.hscroll-cv` desktopon nem görget, `canvas{min-width:0}` | Nincs levágott ábra és nincs vízszintes görgetés asztali gépen. |
+| Újrarajzolás | A meglévő `window.resize → redraw` mellé `ResizeObserver` a `<main>`-re (3 px-es változási küszöbbel, 150 ms debounce-szal); töréspontváltáskor `applyColl()` + `redraw()` | A canvas/SVG ábrák követik a konténer szélességét. |
+| Szöveg / tooltip | Desktopon törzs 15 px, `.expl` 16 px / `max-width:75ch`, `.fig-ex` 15 px; a hover tooltipot a meglévő `pointermove` kezeli kattintás nélkül; a „Sima 2D” gomb keretet és vastag betűt kap | Olvashatóság és felfedezhetőség; mobilon az érintéses tooltip marad. |
+| Lábléc | `footer` desktopon vékony, felső vonallal tagolt sáv, azonos konténer-margóval; „Utolsó frissítés” továbbra is a fejlécben | Ne lógjon külön sorba. |
+| Tesztek | `tests/dashboard_harness.js`: 5 új ellenőrzés (verzió, töréspontok/KPI-grid, rendezhető asztali táblázat, desktop alapnyitás, resize/újrarajzolás) | A desktop viselkedés is ellenőrzött marad. |
+
+Visszaállítás: `archive/dashboard-v13.0-20261208-2129/ROLLBACK.md`. Részletes lépésnapló: `TODO-desktop-layout.md`.
+
 ## Fontos döntések
 
 - **Nincs bejelentkezés.** A statikus tárhelyen a kliensoldali PIN csak látszatvédelmet ad, ezért a kérésre teljesen kimaradt. A felszolgálói adatok külön fülön vannak, de a `data/*.json` továbbra is letölthető a tárhelyről – valódi védelemhez szerveroldali auth kellene.
@@ -42,9 +66,10 @@ A dashboard továbbra is független a Csiga PWA-tól; a PWA-ban semmi nem válto
 
 ## Ellenőrzés
 
-- `python3 -m unittest discover -s tests` → 26 teszt OK.
-- `node tests/dashboard_harness.js` → minden ellenőrzés rendben.
+- `python3 -m unittest discover -s tests` → 26 teszt OK (a korábban elavultnak hitt blokkszám-teszt most is rendben).
+- `node tests/dashboard_harness.js` → az új v13.1-ellenőrzések rendben; egyetlen HIBA maradt: „ABC kumulált 80,13% / 95,01% (részleges nap nélkül)”. Ez a v13.0 archiválásakor is fennállt, élő adatokhoz kötött, nem a desktop-layout okozta.
 - `node --check` a beágyazott szkriptre → szintaktikailag tiszta.
+- A `<style>` blokk kapcsos zárójel-egyensúlya: 415/415; 14 `@media` blokk.
 - Helyi kiszolgálás: `python3 -m generator.serve` → `GET /` 200.
 
-Nem volt böngészős/telefonos vizuális ellenőrzés (a környezetben nincs Chrome); a 375/414 px-es nézetet a felhasználónak érdemes ránézésre ellenőriznie a lenti checklist szerint.
+**Nyitott pont:** a környezetben nincs telepített Chrome/Firefox/headless böngésző, ezért a 375/768/1024/1280/1440/1920/2560 px-es képernyőképek még nem készültek el. A célmappa: `archive/screenshots/v13.1/` (létrehozva). Amint böngésző elérhető, ott kell tárolni a képeket; addig a vizuális ellenőrzés (horizontális görgetés, levágott ábra, átfedés, nav takarás) nem elvégezhető.
