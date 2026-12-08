@@ -220,6 +220,7 @@ tr[data-id]:hover{background:var(--panel2)}
 .lvl i{position:absolute;left:0;top:0;bottom:0;background:var(--a1);border-radius:99px}
 .lvl b{position:absolute;top:0;bottom:0;width:2px;background:var(--warn)}
 .up{color:var(--ok)}.dn{color:var(--warn)}.d{font-size:12px}
+.kpi .v.up{color:var(--ok)}.kpi .v.dn{color:#EF4444}
 
 /* ---- csúszka */
 input[type=range]{-webkit-appearance:none;appearance:none;padding:0;width:170px;height:22px;background:transparent;border:0;cursor:pointer}
@@ -1461,11 +1462,11 @@ function kpis(){
     L.p+' '+dec(Math.abs(x),1)+'%-kal '+(x>=0?'több':'kevesebb')+' a bevétel, mint '+when+'.'}
   const cards=[
     {l:L.t,v:ft(animV('kpi:0',a.rev,0)),d:L.d,cls:''},
-    {l:'Összevetés',v:x==null?'–':(x>=0?'▲ ':'▼ ')+dec(Math.abs(x),1)+'%',d:x==null?'nincs összehasonlítás':when+' · '+ft(p.rev),cls:x==null?'':(x>=0?'up':'dn')},
+    {l:'Összevetés',v:x==null?'–':(x>=0?'▲ ':'▼ ')+dec(Math.abs(x),1)+'%',d:x==null?'nincs összehasonlítás':when+' · '+ft(p.rev),cls:'',vcls:x==null?'':(x>=0?'up':'dn')},
     {l:'Legjobb termék',v:bestId==null?'–':prodName(bestId),d:bestId==null?'nincs adat':ft(bestRev),cls:''},
     {l:'Készlet-riasztások',v:String(need),d:'RENDELNI KELL állapotú tétel',cls:'dn'}
   ];
-  $('kpis').innerHTML=cards.map(c=>'<div class="kpi"><div class="l">'+c.l+'</div><div class="v">'+c.v+'</div><span class="d '+c.cls+'">'+c.d+'</span></div>').join('');
+  $('kpis').innerHTML=cards.map(c=>'<div class="kpi"><div class="l">'+c.l+'</div><div class="v'+(c.vcls?' '+c.vcls:'')+'">'+c.v+'</div><span class="d '+c.cls+'">'+c.d+'</span></div>').join('');
   $('bsKpis').textContent=ft(a.rev)+' · '+fmt(a.pay)+' fizetés'}
 
 function granOf(){if(R.gran!=='auto')return R.gran;const n=R.to-R.from+1;return n<=2?'hour':n<=62?'day':n<=240?'week':'month'}

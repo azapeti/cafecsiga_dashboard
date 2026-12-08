@@ -31,6 +31,7 @@ A dashboard továbbra is független a Csiga PWA-tól; a PWA-ban semmi nem válto
 ## Utólagos javítás (pincérek + 3D domborzat)
 
 - A mobil-átalakításnál kikerült **Pincér-összevetés** táblázat visszakerült: a felszolgálói nézetben, a kosárérték-ábra fölött látható (név, szerep, bevétel, fizetésszám, kosárérték, tétel/fizetés; bevétel szerint csökkenő sorrendben, a kiválasztott időszakra szűrve). A `waiters()` újra lefut a felszolgálói fül megnyitásakor és az időszakváltáskor.
+- Az **Összevetés** kártyán a nagy százalékérték kap színt: növekedésnél zöld (▲ +x%), csökkenésnél piros (▼ −x%); a leírás sor már nem színezett.
 - A hőtérkép **3D domborzat** nézete visszakerült a nézetválasztóba. Desktopon ez az alapnézet, mobilon a 2D marad; a „Sima 2D” és a „Cellás” továbbra is választható. A régi, csak 2D/cellás felületről mentett beállítást egyszeri átállás semlegesíti, hogy desktopon a 3D jelenjen meg.
 
 ## Fontos döntések

@@ -86,6 +86,7 @@ vm.createContext(sb); vm.runInContext(code, sb);
   chk('KPI: 12 hó felirat', /12 havi bevétel/.test(els.kpis.innerHTML) && /az elmúlt 12 hónap/.test(els.kpis.innerHTML));
   chk('összefoglaló mondat az időszakról', /Az elmúlt 12 hónapban|nincs elég adat/.test(els.daySummary.textContent));
   chk('időszakgombok: 90 nap és 12 hó gombként', /data-q="90"/.test(html) && /data-q="365"/.test(html) && !/id="moreRange"/.test(html));
+  chk('Összevetés: a +/− érték zöld/piros osztályt kap', /class="v (up|dn)">[▲▼]/.test(els.kpis.innerHTML) && /\.kpi \.v\.up\{color:var\(--ok\)\}\.kpi \.v\.dn\{color:#EF4444\}/.test(html));
   g.setRange(g.S.last - 29, g.S.last, '30'); g.redraw();
   chk('canvas rajzolt', calls.draw > 120 && calls.text > 70);
   chk('eladatlan sor', /Eladatlan/.test(els.unsold.textContent));
