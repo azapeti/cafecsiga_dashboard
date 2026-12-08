@@ -70,12 +70,8 @@
 
 - [x] `CHANGES.md`: v13.1 szakasz, fájl/szabály/miért táblázat.
 - [x] `archive/dashboard-v13.0-20261208-2129/ROLLBACK.md`: v13.0 visszaállítás + a ténylegesen megváltozott fájlok.
-- [x] Commitok: első = archív állapot, második = verzió + lépésnapló; a jelenlegi munka (1–6. pont) még **nincs commitolva** – commitold külön:
-  ```bash
-  git add web/index.html tests/dashboard_harness.js CHANGES.md TODO-desktop-layout.md
-  git commit -m "v13.1 desktop layout: konténer, grid, KPI, készlet-tábla, nagy ábrák"
-  cd archive/dashboard-v13.0-20261208-2129 && sha256sum ... # checksums frissítése ROLLBACK.md miatt
-  ```
+- [x] Commitok a `desktop-layout` branch-en: `7741636` (archív állapot) → `93accec` (verzió + lépésnapló) → `02e4155` (1–6. pont: CSS/JS/teszt/dokumentáció).
+- [x] Az archívum `checksums.sha256` és `.tar.gz` frissítve a módosított `ROLLBACK.md` miatt; `sha256sum -c` minden fájlra OK.
 
 ## Figyelembe veendő döntések
 
