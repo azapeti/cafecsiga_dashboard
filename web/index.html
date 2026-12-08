@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ===== Café Csiga · letisztult kártyás dashboard (v13.0) ===== */
+/* ===== Café Csiga · letisztult kártyás dashboard (v13.1) ===== */
 :root{
   --bg:#F3F4F6;--panel:#FFFFFF;--panel2:#F4F5F7;--ink:#1F2124;--mute:#5B616B;--dim:#8A909A;
   --line:#1F212414;--line-strong:#C9CED6;--grid:#1F212410;
@@ -941,6 +941,7 @@ img,canvas,svg{max-width:100%}
 <div id="tip" class="tip"></div>
 <script>
 'use strict';
+const DASH_VERSION='v13.1';   // dashboard verziója (a láblécben jelenik meg; független az adatverziótól)
 /* ===== Domborzati hőtérkép · core (WebGL 1, függőség nélkül) ===== */
 const Terrain = (() => {
   'use strict';
@@ -2963,7 +2964,7 @@ function bind(){
   bindHT();bindColl()}
 function chrome(){
   const m=S.man;$('demo').hidden=!m.demo;$('upd').textContent='Utolsó frissítés: '+m.generated_at.slice(11,16);
-  $('foot').textContent=m.attribution+' · adat: '+m.first_date+' – '+m.last_payment_ts.slice(0,10)+' · '+m.version}
+  $('foot').textContent=m.attribution+' · adat: '+m.first_date+' – '+m.last_payment_ts.slice(0,10)+' · '+DASH_VERSION}
 async function refresh(first){
   try{
     if(first&&loadCached()){chrome();setRange(S.last,S.last,'today');redraw();if(S.stock)renderStock()}
