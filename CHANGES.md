@@ -89,7 +89,7 @@ A mobilos alsó sávban és az asztali oldalsávban az **Elemzések** fül kap e
 
 | Terület | Változás | Fájl |
 |---|---|---|
-| CSS | `@property --tabAng` + `nav button[data-tab=research]:not(.on)::after`: conic-gradient gyűrű `mask-composite:exclude`-dal, `tabSweep 5s linear infinite` (0–1,3 s alatt 360°-ot fut, 1,6 s-ra kifakul, majd 5 s-nél újraindul) | `web/index.html` |
+| CSS | `@property --tabAng` + `nav button[data-tab=research]:not(.on)::after`: conic-gradient gyűrű `mask-composite:exclude`-dal, `tabSweep 5s linear infinite` (0,2 s alatt beúszik, 2,3 s alatt 360°-ot fut, kifakulás közben is tovább mozog, majd 5 s-nél újraindul – nincs megállás a futás közben; v13.1.1 finomítás) | `web/index.html` |
 | Hatás | Csak díszítő elem: `pointer-events:none`, a DOM és a JS érintetlen; mobilon és desktopon a gomb saját `border-radius`-ját örökli | `web/index.html` |
 
 Ellenőrzés: `python3 -m unittest discover -s tests` → 26/26 OK; `<style>` kapcsos zárójel-egyensúly 428/428; Chromium headless képernyőképek 300/500/700/1000/1200/1600 ms-nál (mobil 380 px, asztali 1150 px) → a fény végigfut a körvonalon, 1,6 s után eltűnik. Firefox/Safari kézi ellenőrzés nem történt.

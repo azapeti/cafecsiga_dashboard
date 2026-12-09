@@ -1,5 +1,9 @@
 # Café Csiga Dashboard
 
+> ## ▶ Élő demó: **[cafecsiga.hu/dashboard](https://cafecsiga.hu/dashboard)**
+>
+> A dashboard a valós, rendszeresen frissülő adatokkal itt tekinthető meg – nem kell telepíteni semmit.
+
 Vendéglátóipari **forgalom-, készlet- és üzleti elemző dashboard** (szintetikus vagy valós Fruitsys adatokból → SQLite → JSON export → önálló, külső JS-könyvtárak nélküli statikus HTML/Canvas/WebGL felület).
 
 ---

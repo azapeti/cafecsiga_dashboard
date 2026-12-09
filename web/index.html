@@ -76,7 +76,13 @@ nav button[data-tab=research]:not(.on)::after{content:"";position:absolute;inset
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
   animation:tabSweep 5s linear infinite}
-@keyframes tabSweep{0%{--tabAng:0deg;opacity:1}26%{--tabAng:360deg;opacity:1}32%{opacity:0}100%{--tabAng:360deg;opacity:0}}
+/* A fény folyamatosan mozog, akkor is, amikor kifakul – így nem áll meg a futás közben */
+@keyframes tabSweep{
+  0%{--tabAng:0deg;opacity:0}
+  5%{opacity:1}
+  46%{--tabAng:360deg;opacity:1}
+  52%{--tabAng:398deg;opacity:0}
+  100%{--tabAng:398deg;opacity:0}}
 @media (prefers-reduced-motion:reduce){
   nav button[data-tab=research]:not(.on)::after{animation:none;--tabAng:0deg;opacity:1}
 }
