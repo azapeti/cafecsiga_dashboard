@@ -68,6 +68,18 @@ nav button:hover{color:var(--ink)}
 nav button.on{background:var(--a2);color:var(--on-a2)}
 .tab-led{width:7px;height:7px;border-radius:50%;background:var(--line-strong);flex:0 0 auto}
 nav button.on .tab-led{background:var(--a1)}
+/* „Elemzések” fül: 5 másodpercenként végigfutó fény a gomb körvonalán, hogy látszódjon: kattintható */
+@property --tabAng{syntax:"<angle>";inherits:false;initial-value:0deg}
+nav button[data-tab=research]:not(.on){position:relative}
+nav button[data-tab=research]:not(.on)::after{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--tabAng),transparent 0 62%,var(--a1) 88%,var(--on-a1) 92%,var(--a1) 96%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:tabSweep 5s linear infinite}
+@keyframes tabSweep{0%{--tabAng:0deg;opacity:1}26%{--tabAng:360deg;opacity:1}32%{opacity:0}100%{--tabAng:360deg;opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  nav button[data-tab=research]:not(.on)::after{animation:none;--tabAng:0deg;opacity:1}
+}
 #stockBadge{background:var(--a3);color:#fff;border-radius:99px;padding:2px 7px;font-size:10px;font-weight:600;line-height:1.3}
 #stockBadge:empty{display:none}
 

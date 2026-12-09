@@ -82,3 +82,14 @@ Visszaállítás: `archive/dashboard-v13.0-20261208-2129/ROLLBACK.md`. Részlete
 - Menümátrix: 480 px magas, 1070 px (1440) / 1470 px (1920) széles, teljes konténer-szélességben.
 - A mobilos `navOverlapMain=true` a fix alsó sáv miatt várható; a lábléc `padding-bottom:84px`-el és az alsó sáv nem takarja el a tartalmat.
 - Chrome/Firefox asztali és iPhone Safari/Android Chrome mobil külön kézi ellenőrzése még hátra van (a környezetben csak Chromium érhető el); a mobilos CSS változatlan, így az kockázat minimális.
+
+## v13.1 – „Elemzések” fül kiemelése (2026-12-09, branch `desktop-layout`)
+
+A mobilos alsó sávban és az asztali oldalsávban az **Elemzések** fül kap egy 5 másodpercenként ismétlődő, körbefutó fénycsíkot, hogy észrevehető legyen: kattintható fül. Csak akkor fut, ha az Elemzések fül nincs kiválasztva (`.on`), és `prefers-reduced-motion:reduce` esetén álló körvonalra vált.
+
+| Terület | Változás | Fájl |
+|---|---|---|
+| CSS | `@property --tabAng` + `nav button[data-tab=research]:not(.on)::after`: conic-gradient gyűrű `mask-composite:exclude`-dal, `tabSweep 5s linear infinite` (0–1,3 s alatt 360°-ot fut, 1,6 s-ra kifakul, majd 5 s-nél újraindul) | `web/index.html` |
+| Hatás | Csak díszítő elem: `pointer-events:none`, a DOM és a JS érintetlen; mobilon és desktopon a gomb saját `border-radius`-ját örökli | `web/index.html` |
+
+Ellenőrzés: `python3 -m unittest discover -s tests` → 26/26 OK; `<style>` kapcsos zárójel-egyensúly 428/428; Chromium headless képernyőképek 300/500/700/1000/1200/1600 ms-nál (mobil 380 px, asztali 1150 px) → a fény végigfut a körvonalon, 1,6 s után eltűnik. Firefox/Safari kézi ellenőrzés nem történt.
